@@ -11,7 +11,7 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:#F2EDE6;color:#2C2C2C;font-family:'Noto Serif SC','PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh;overflow-x:hidden}
-:root{--accent:#8B7355;--accent2:rgba(139,115,85,0.08);--card:#FDFBF7;--bg:#F2EDE6;--txt:#2C2C2C;--txt2:#666;--txt3:#999;--border:rgba(139,115,85,0.12);--shadow:0 2px 8px rgba(139,115,85,0.06)}
+:root{--accent:#8B7355;--accent2:rgba(139,115,85,0.08);--card:#FDFBF7;--bg:#F2EDE6;--txt:#1A1A1A;--txt2:#444;--txt3:#999;--border:rgba(139,115,85,0.12);--shadow:0 2px 8px rgba(139,115,85,0.06)}
 a{text-decoration:none;color:inherit}
 .page{display:none;min-height:100vh}
 .page.active{display:block}
@@ -101,7 +101,7 @@ a{text-decoration:none;color:inherit}
 .tb-wrap table{width:100%;border-collapse:collapse;font-size:0.78rem}
 .tb-wrap th{padding:7px 10px;text-align:left;font-weight:500;color:var(--txt3);font-size:0.65rem;letter-spacing:0.04em;border-bottom:1.5px solid var(--border);background:rgba(139,115,85,0.02)}
 .tb-wrap td{padding:7px 10px;border-bottom:1px solid rgba(139,115,85,0.04);color:var(--txt)}
-.tb-wrap tr:nth-child(even) td{background:rgba(139,115,85,0.015)}
+.tb-wrap tr:nth-child(even) td{background:rgba(139,115,85,0.025)}
 .tb-wrap tr:hover td{background:var(--accent2)}
 
 /* Two col */
@@ -191,6 +191,45 @@ a{text-decoration:none;color:inherit}
 .pi .pp{font-weight:500;font-size:0.72rem;color:var(--accent)}
 .pi .pt{width:100%;height:4px;background:var(--border)}
 .pi .pf{height:100%;background:var(--accent);transition:width 1s}
+
+/* Toast notifications */
+.toast{position:fixed;bottom:30px;right:30px;z-index:99999;padding:12px 20px;border-radius:8px;font-size:0.8rem;color:#fff;max-width:350px;box-shadow:0 8px 24px rgba(0,0,0,0.12);transform:translateY(20px);opacity:0;transition:all 0.3s ease;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:#2d8a4e}
+.toast.warning{background:#c97d2d}
+.toast.error{background:#c0392b}
+.toast.info{background:#5a7c9a}
+
+/* Confirmation Modal */
+.confirm-modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.confirm-modal.show{opacity:1;pointer-events:auto}
+.confirm-modal .cm-box{background:var(--card);border:1px solid var(--border);padding:24px;max-width:360px;width:90%;text-align:center}
+.confirm-modal .cm-box p{font-size:0.85rem;color:var(--txt);margin-bottom:16px}
+.confirm-modal .cm-box .cm-btns{display:flex;gap:10px;justify-content:center}
+.confirm-modal .cm-box .cm-btns button{padding:8px 20px;border:1px solid var(--border);cursor:pointer;font-size:0.75rem;transition:0.2s}
+.confirm-modal .cm-box .cm-btns .cm-cancel{background:var(--card);color:var(--txt2)}
+.confirm-modal .cm-box .cm-btns .cm-cancel:hover{background:var(--accent2)}
+.confirm-modal .cm-box .cm-btns .cm-ok{background:var(--accent);color:#fff;border-color:var(--accent)}
+.confirm-modal .cm-box .cm-btns .cm-ok:hover{opacity:0.85}
+
+/* Empty state */
+.empty-state{padding:40px 20px;text-align:center;color:var(--txt3);font-size:0.8rem}
+.empty-state .icon{font-size:2rem;margin-bottom:10px;opacity:0.2}
+
+/* Page animations */
+.page{animation:fadeIn 0.25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Card elevation system */
+.card-l1{box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.card-l2{box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+.card-l3{box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+
+/* Unified spacing */
+.space-xs{margin-bottom:8px}
+.space-sm{margin-bottom:16px}
+.space-md{margin-bottom:24px}
+.space-lg{margin-bottom:32px}
 
 /* Edit modal */
 .edit-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(242,237,230,0.95);flex-direction:column;align-items:center;justify-content:center}
@@ -1464,7 +1503,7 @@ if(wr) wr.addEventListener('click',function(){try{window.open('/Applications/微
       try{ localStorage.setItem('y_edits',JSON.stringify(r)); }catch(e){}
       modal.classList.remove('open');
       aiIn.value='';
-      alert('✅ 修改需求已保存！小助手会自动检测并处理。');
+      toast('修改需求已保存！小助手会自动检测并处理。','success');
     }
   });
 
@@ -1524,7 +1563,7 @@ if(wr) wr.addEventListener('click',function(){try{window.open('/Applications/微
           try{ localStorage.setItem('y_state', JSON.stringify({})); }catch(e){}
         }
         modal.remove();
-        alert('✅ 已插入 ' + data.length + ' 行数据到当前表格！');
+        toast('已插入 ' + data.length + ' 行数据到当前表格！','success');
       };
     }
 
@@ -1556,10 +1595,10 @@ if(wr) wr.addEventListener('click',function(){try{window.open('/Applications/微
                 if(data.length > 0) {
                   showPreview(data, f.name, page);
                 } else {
-                  alert('✅ 文件已保存！没有找到可解析的数据行。');
+                  toast('文件已保存！没有找到可解析的数据行。','warning');
                 }
               } catch(err) {
-                alert('⚠️ 文件解析失败：' + err.message);
+                toast('文件解析失败：' + err.message,'error');
               }
             };
             reader.readAsArrayBuffer(f);
@@ -1583,7 +1622,7 @@ if(wr) wr.addEventListener('click',function(){try{window.open('/Applications/微
               var fl = JSON.parse(localStorage.getItem('y_files')||'[]');
               fl.push({name:f.name, size:f.size, type:f.type, content:ev.target.result.substring(0,5000), page:page, time:new Date().toLocaleString()});
               localStorage.setItem('y_files', JSON.stringify(fl));
-              alert('✅ 文件已保存！');
+              toast('文件已保存！','success');
             };
             reader.readAsText(f);
           }
@@ -1647,11 +1686,70 @@ if(ctx && typeof Chart !== 'undefined'){
   document.querySelectorAll('.tb-wrap tbody tr,.crm-table tbody tr').forEach(function(tr){
     if(tr.querySelector('.dr')||tr.classList.contains('tr')) return;
     var del = document.createElement('td'); del.className='dr'; del.textContent='✕';
-    del.addEventListener('click',function(e){e.stopPropagation();var p=tr.parentNode;if(p&&p.querySelectorAll('tr').length>1)tr.remove();});
+    del.addEventListener('click',function(e){e.stopPropagation();var p=tr.parentNode;if(p&&p.querySelectorAll('tr').length>1){showConfirm('确定要删除这条数据吗？此操作不可撤销。',function(){tr.remove();saveState();})}});
     tr.appendChild(del);
   });
   // Auto-save
-  setInterval(function(){
+  function saveState(){
+  try{
+    var state = {};
+    document.querySelectorAll('table').forEach(function(tbl,i){
+      var rows=[];
+      tbl.querySelectorAll('tbody tr').forEach(function(tr){
+        var cells=[];
+        tr.querySelectorAll('td').forEach(function(td){cells.push(td.textContent);});
+        rows.push(cells);
+      });
+      state['t'+i]=rows;
+    });
+    localStorage.setItem('y_state',JSON.stringify(state));
+  }catch(e){}
+}
+function toast(msg, type){
+  type = type || 'success';
+  var t = document.getElementById('_toast');
+  if(!t){
+    t = document.createElement('div');
+    t.id = '_toast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.className = 'toast ' + type;
+  requestAnimationFrame(function(){ t.classList.add('show'); });
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+function showConfirm(msg, onOk){
+  var m = document.getElementById('_confirm');
+  if(!m){
+    m = document.createElement('div');
+    m.id = '_confirm';
+    m.className = 'confirm-modal';
+    m.innerHTML = '<div class="cm-box"><p id="_confirmMsg"></p><div class="cm-btns"><button class="cm-cancel" id="_confirmNo">\u53d6\u6d88</button><button class="cm-ok" id="_confirmYes">\u786e\u5b9a</button></div></div>';
+    document.body.appendChild(m);
+    document.getElementById('_confirmNo').onclick = function(){ m.classList.remove('show'); };
+  }
+  document.getElementById('_confirmMsg').textContent = msg;
+  m.classList.add('show');
+  document.getElementById('_confirmYes').onclick = function(){
+    m.classList.remove('show');
+    if(onOk) onOk();
+  };
+}
+function checkEmptyTables(){
+  document.querySelectorAll('.tb-wrap tbody').forEach(function(tbody){
+    if(tbody.querySelectorAll('tr').length === 0){
+      if(!tbody.parentElement.querySelector('.empty-state')){
+        var es = document.createElement('tr');
+        es.className = 'empty-state';
+        es.innerHTML = '<td colspan="10"><div class="icon">\ud83d\udced</div><p>\u6682\u65e0\u6570\u636e\uff0c\u70b9\u51fb\u300c\ud83d\udcc1 \u6dfb\u52a0\u6587\u4ef6\u300d\u4e0a\u4f20\u6216\u76f4\u63a5\u70b9\u51fb\u8f93\u5165</p></td>';
+        tbody.appendChild(es);
+      }
+    }
+  });
+}
+setInterval(function(){
     var state = {};
     document.querySelectorAll('table').forEach(function(tbl,i){
       var rows=[];
@@ -1664,6 +1762,7 @@ if(ctx && typeof Chart !== 'undefined'){
     });
     try{localStorage.setItem('y_state',JSON.stringify(state));}catch(e){}
   },15000);
+  checkEmptyTables();
 })();
 
 })();
