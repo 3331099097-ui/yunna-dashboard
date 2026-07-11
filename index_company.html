@@ -72,7 +72,7 @@ a{text-decoration:none;color:inherit}
 /* Cards */
 .c-card{background:var(--card);border:1px solid var(--border);padding:18px;margin-bottom:14px;transition:border-color 0.25s}
 .c-card:hover{border-color:rgba(0,255,65,0.2)}
-.c-card:hover{border-color:rgba(139,115,85,0.2)}
+
 .sec-title{font-size:1rem;font-weight:400;color:var(--accent);margin-bottom:16px;padding-left:12px;position:relative;letter-spacing:0.06em}
 .sec-title::before{content:'>';position:absolute;left:0;top:0;color:var(--accent);opacity:0.4}
 .sec-title2{font-size:0.82rem;font-weight:400;color:var(--accent);margin-bottom:10px;letter-spacing:0.04em}
@@ -101,9 +101,9 @@ a{text-decoration:none;color:inherit}
 /* Tables */
 .tb-wrap{overflow-x:auto}
 .tb-wrap table{width:100%;border-collapse:collapse;font-size:0.78rem}
-.tb-wrap th{padding:7px 10px;text-align:left;font-weight:500;color:var(--txt3);font-size:0.65rem;letter-spacing:0.04em;border-bottom:1.5px solid var(--border);background:rgba(139,115,85,0.02)}
-.tb-wrap td{padding:7px 10px;border-bottom:1px solid rgba(139,115,85,0.04);color:var(--txt)}
-.tb-wrap tr:nth-child(even) td{background:rgba(139,115,85,0.015)}
+.tb-wrap th{padding:7px 10px;text-align:left;font-weight:500;color:var(--txt3);font-size:0.65rem;letter-spacing:0.04em;border-bottom:1.5px solid var(--border);background:rgba(0,255,65,0.015)}
+.tb-wrap td{padding:7px 10px;border-bottom:1px solid rgba(0,255,65,0.04);color:var(--txt)}
+.tb-wrap tr:nth-child(even) td{background:rgba(0,255,65,0.01)}
 .tb-wrap tr:hover td{background:var(--accent2)}
 
 /* Two col */
@@ -112,7 +112,7 @@ a{text-decoration:none;color:inherit}
 
 /* Badges */
 .bdg{display:inline-block;padding:1px 7px;font-size:0.6rem;border:1px solid;letter-spacing:0.03em}
-.bdg.hot{border-color:var(--accent);color:var(--accent);background:rgba(139,115,85,0.05)}
+.bdg.hot{border-color:var(--accent);color:var(--accent);background:rgba(0,255,65,0.05)}
 .bdg.new{border-color:#60a5fa;color:#60a5fa;background:rgba(96,165,250,0.04)}
 .bdg.stable{border-color:var(--txt3);color:var(--txt3);background:rgba(0,0,0,0.02)}
 
@@ -155,21 +155,21 @@ a{text-decoration:none;color:inherit}
 .sp-wrap{overflow-x:auto;width:100%}
 .sp-wrap table{width:100%;border-collapse:collapse;font-size:0.65rem;min-width:600px}
 .sp-wrap th,.sp-wrap td{padding:2px 4px;text-align:center;border:1px solid var(--border);white-space:nowrap}
-.sp-wrap thead th{background:rgba(139,115,85,0.04);color:var(--accent);font-weight:600;font-size:0.6rem;position:sticky;top:0;z-index:2}
+.sp-wrap thead th{background:rgba(0,255,65,0.04);color:var(--accent);font-weight:600;font-size:0.6rem;position:sticky;top:0;z-index:2}
 .sp-wrap thead th:first-child{background:var(--accent);color:#fff;z-index:3;left:0}
-.sp-wrap tbody th{background:rgba(139,115,85,0.03);color:var(--txt2);font-weight:500;font-size:0.6rem;text-align:center;position:sticky;left:0;z-index:1}
+.sp-wrap tbody th{background:rgba(0,255,65,0.03);color:var(--txt2);font-weight:500;font-size:0.6rem;text-align:center;position:sticky;left:0;z-index:1}
 .sp-wrap td[contenteditable]{cursor:text;min-width:30px}
-.sp-wrap td[contenteditable]:focus{background:rgba(139,115,85,0.06);outline:1px solid var(--accent)}
+.sp-wrap td[contenteditable]:focus{background:rgba(0,255,65,0.06);outline:1px solid var(--accent)}
 .sp-wrap .tr{font-weight:700;color:var(--accent)}
-.sp-wrap .tr td{background:rgba(139,115,85,0.04);border-top:2px solid var(--accent)}
-.sp-wrap .budget-row td{font-weight:600;color:var(--accent);background:rgba(139,115,85,0.02)}
-.sp-wrap .budget-label{color:var(--accent);font-weight:600;text-align:center;background:rgba(139,115,85,0.04)}
+.sp-wrap .tr td{background:rgba(0,255,65,0.04);border-top:2px solid var(--accent)}
+.sp-wrap .budget-row td{font-weight:600;color:var(--accent);background:rgba(0,255,65,0.015)}
+.sp-wrap .budget-label{color:var(--accent);font-weight:600;text-align:center;background:rgba(0,255,65,0.04)}
 .sp-wrap .budget-val{font-weight:600;color:var(--txt)}
 .sp-wrap .budget-val.pos{color:#4a8c5c}
 .sp-wrap .budget-val.neg{color:#C0392B}
 
 /* Todo */
-.todo .ti{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(139,115,85,0.03);position:relative}
+.todo .ti{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(0,255,65,0.03);position:relative}
 .todo .ti:last-child{border-bottom:none}
 .todo .ti input[type="checkbox"]{width:13px;height:13px;accent-color:var(--accent);cursor:pointer}
 .todo .ti label{flex:1;cursor:pointer;font-size:0.78rem}
@@ -195,7 +195,7 @@ a{text-decoration:none;color:inherit}
 .pi .pf{height:100%;background:var(--accent);transition:width 1s}
 
 /* Edit modal */
-.edit-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(242,237,230,0.95);flex-direction:column;align-items:center;justify-content:center}
+.edit-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(5,5,5,0.95);flex-direction:column;align-items:center;justify-content:center}
 .edit-modal.open{display:flex}
 .edit-modal .em{background:var(--card);border:1px solid var(--accent);padding:24px;max-width:460px;width:90%;text-align:center}
 .edit-modal .em h3{font-size:0.95rem;color:var(--accent);margin-bottom:12px}
@@ -209,7 +209,7 @@ a{text-decoration:none;color:inherit}
 .edit-modal .em .em-hint{font-size:0.6rem;color:var(--txt3);margin-top:10px}
 
 /* Browser modal */
-.bm{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(242,237,230,0.97);flex-direction:column}
+.bm{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(5,5,5,0.97);flex-direction:column}
 .bm.open{display:flex}
 .bm .bm-h{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border)}
 .bm .bm-h input{flex:1;padding:6px 10px;background:var(--card);border:1px solid var(--border);color:var(--txt);font-size:0.75rem;outline:none}
@@ -271,12 +271,17 @@ a{text-decoration:none;color:inherit}
       <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">销售数据</span></div>
       <div class="sb-item active" data-t="s-ov"><span>▸</span>概览</div>
       <div class="sb-item" data-t="s-tr"><span>▦</span>月度趋势</div>
+      <div class="sb-item" data-t="s-client"><span>📇</span>客户资料</div>
+      <div class="sb-item" data-t="s-payback"><span>💰</span>回款明细</div>
+      <div class="sb-item" data-t="s-perf"><span>📈</span>销售业绩</div>
+      <div class="sb-item" data-t="s-detail"><span>📋</span>每月开单明细</div>
     </div>
     <div class="cp-main">
       <div class="tb-group">
         <button class="tb-btn" data-ai="sales">✏️ 修改本页</button>
         <button class="tb-btn" data-file="sales">📁 添加文件</button>
       </div>
+      <!-- 概览 -->
       <div class="cp-section active" id="s-ov">
         <div class="sec-title">OVERVIEW</div>
         <div class="s4">
@@ -286,11 +291,95 @@ a{text-decoration:none;color:inherit}
           <div class="c-card s4c"><div class="s4l">转化率</div><div class="s4v">4.28%</div><span class="s4chg up">↑ 0.6%</span></div>
         </div>
       </div>
+      <!-- 月度趋势 -->
       <div class="cp-section" id="s-tr">
         <div class="sec-title">MONTHLY TREND</div>
         <div class="c-card chart-c">
           <div class="ch-h"><h3>销售额（万元）</h3><select id="ys"><option value="2026">2026</option><option value="2025">2025</option></select></div>
           <div class="chart-w"><canvas id="sc"></canvas></div>
+        </div>
+      </div>
+      <!-- 客户资料 -->
+      <div class="cp-section" id="s-client">
+        <div class="sec-title">客户资料</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table>
+              <thead><tr><th>客户名称</th><th>联系人</th><th>产品</th><th>金额</th><th>状态</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>康恩萃药业</td><td contenteditable>张经理</td><td contenteditable>软糖/口服液</td><td contenteditable>¥128,000</td><td contenteditable><span style="color:var(--accent)">合作中</span></td></tr>
+                <tr><td contenteditable>海外A客户</td><td contenteditable>John</td><td contenteditable>VC软糖</td><td contenteditable>¥49,600</td><td contenteditable><span style="color:var(--accent)">合作中</span></td></tr>
+                <tr><td contenteditable>国内B客户</td><td contenteditable>李总</td><td contenteditable>胶原蛋白饮</td><td contenteditable>¥36,000</td><td contenteditable><span style="color:#60a5fa">跟进中</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<5;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button><button class="tb-btn" style="margin-left:4px">📁 添加文件</button></div>
+        </div>
+      </div>
+      <!-- 回款明细 -->
+      <div class="cp-section" id="s-payback">
+        <div class="sec-title">回款明细</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table>
+              <thead><tr><th>日期</th><th>客户</th><th>金额</th><th>到账银行</th><th>备注</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>2026-06-30</td><td contenteditable>康恩萃药业</td><td contenteditable>¥128,000</td><td contenteditable>招商银行</td><td contenteditable>Q2回款</td></tr>
+                <tr><td contenteditable>2026-05-15</td><td contenteditable>海外A客户</td><td contenteditable>¥49,600</td><td contenteditable>中国银行</td><td contenteditable>首单VC软糖</td></tr>
+                <tr><td contenteditable>2026-07-05</td><td contenteditable>国内B客户</td><td contenteditable>¥18,000</td><td contenteditable>工商银行</td><td contenteditable>预付款</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<5;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button><button class="tb-btn" style="margin-left:4px">📁 添加文件</button></div>
+        </div>
+      </div>
+      <!-- 销售业绩 -->
+      <div class="cp-section" id="s-perf">
+        <div class="sec-title">销售业绩</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table>
+              <thead><tr><th>月份</th><th>销售额</th><th>订单数</th><th>客单价</th><th>利润率</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>2026-01</td><td contenteditable>¥320,000</td><td contenteditable>1,520</td><td contenteditable>¥210.53</td><td contenteditable>32%</td></tr>
+                <tr><td contenteditable>2026-02</td><td contenteditable>¥350,000</td><td contenteditable>1,680</td><td contenteditable>¥208.33</td><td contenteditable>31%</td></tr>
+                <tr><td contenteditable>2026-03</td><td contenteditable>¥330,000</td><td contenteditable>1,590</td><td contenteditable>¥207.55</td><td contenteditable>33%</td></tr>
+                <tr><td contenteditable>2026-04</td><td contenteditable>¥370,000</td><td contenteditable>1,750</td><td contenteditable>¥211.43</td><td contenteditable>34%</td></tr>
+                <tr><td contenteditable>2026-05</td><td contenteditable>¥380,000</td><td contenteditable>1,810</td><td contenteditable>¥209.94</td><td contenteditable>32%</td></tr>
+                <tr><td contenteditable>2026-06</td><td contenteditable>¥420,000</td><td contenteditable>1,980</td><td contenteditable>¥212.12</td><td contenteditable>35%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<5;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button><button class="tb-btn" style="margin-left:4px">📁 添加文件</button></div>
+        </div>
+        <div class="c-card chart-c" style="margin-top:12px">
+          <div class="ch-h"><h3>月度业绩趋势</h3></div>
+          <div class="chart-w"><canvas id="perfChart"></canvas></div>
+        </div>
+      </div>
+      <!-- 每月开单明细 -->
+      <div class="cp-section" id="s-detail">
+        <div class="sec-title">每月开单明细</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table id="invoiceTbl">
+              <thead><tr><th>日期</th><th>客户</th><th>产品</th><th>数量</th><th>单价</th><th>金额</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>2026-06-01</td><td contenteditable>康恩萃药业</td><td contenteditable>高钙软糖</td><td contenteditable>500</td><td contenteditable>¥120</td><td contenteditable style="font-weight:600">¥60,000</td></tr>
+                <tr><td contenteditable>2026-06-05</td><td contenteditable>海外A客户</td><td contenteditable>VC软糖</td><td contenteditable>200</td><td contenteditable>¥248</td><td contenteditable style="font-weight:600">¥49,600</td></tr>
+                <tr><td contenteditable>2026-06-12</td><td contenteditable>国内B客户</td><td contenteditable>胶原蛋白饮</td><td contenteditable>300</td><td contenteditable>¥120</td><td contenteditable style="font-weight:600">¥36,000</td></tr>
+                <tr><td contenteditable>2026-06-20</td><td contenteditable>康恩萃药业</td><td contenteditable>褪黑素软糖</td><td contenteditable>400</td><td contenteditable>¥95</td><td contenteditable style="font-weight:600">¥38,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+            <button class="tb-btn" onclick="(function(){var t=document.getElementById('invoiceTbl').querySelector('tbody');var r=t.insertRow();for(var i=0;i<6;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';if(i===5)c.style.fontWeight='600';}}).call(this)">➕ 添加行</button>
+            <button class="tb-btn">📁 添加文件</button>
+            <span style="font-size:0.65rem;color:var(--accent);margin-left:8px;line-height:24px" id="invoiceTotal">总金额: ¥183,600</span>
+          </div>
+        </div>
+        <div class="c-card" style="padding:10px;font-size:0.65rem;color:var(--txt2);text-align:center">
+          提示: 修改数量或单价后, 金额列自动计算 (数量 × 单价)
         </div>
       </div>
     </div>
@@ -303,8 +392,7 @@ a{text-decoration:none;color:inherit}
   <div class="cp-layout">
     <div class="cp-sidebar">
       <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">产品分析</span></div>
-      <div class="sb-item active" data-t="p-ls"><span>▸</span>产品列表</div>
-      <div class="sb-item" data-t="p-need"><span>▣</span>产品需求</div>
+      <div class="sb-item active" data-t="p-need"><span>▣</span>产品需求</div>
       <div class="sb-item" data-t="p-oem"><span>⚙</span>OEM产品</div>
     </div>
     <div class="cp-main">
@@ -312,51 +400,77 @@ a{text-decoration:none;color:inherit}
         <button class="tb-btn" data-ai="products">✏️ 修改本页</button>
         <button class="tb-btn" data-file="products">📁 添加文件</button>
       </div>
-      <div class="cp-section active" id="p-ls">
-        <div class="sec-title">PRODUCT LIST</div>
-        <div class="g2">
-          <div class="c-card" style="padding:0;overflow:hidden">
+      <div class="cp-section active" id="p-need">
+        <div class="sec-title">产品需求</div>
+        <div id="pNeedList" class="c-card" style="padding:10px">
+          <div class="sec-title2" style="margin-bottom:8px">产品列表</div>
+          <div class="plist">
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('need','高钙软糖','康恩萃','HIGH','打样中')"><div class="pn" style="color:var(--accent)">高钙软糖</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 康恩萃 · 优先级: <span class="bdg hot">HIGH</span> · 状态: 打样中</div></div>
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('need','褪黑素软糖','美国客户','MED','配方确认')"><div class="pn" style="color:var(--accent)">褪黑素软糖</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 美国客户 · 优先级: <span class="bdg new">MED</span> · 状态: 配方确认</div></div>
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('need','益生菌粉剂','国内新客户','LOW','询价')"><div class="pn" style="color:var(--accent)">益生菌粉剂</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 国内新客户 · 优先级: <span class="bdg stable">LOW</span> · 状态: 询价</div></div>
+          </div>
+        </div>
+        <div id="pNeedDetail" class="c-card" style="padding:10px;display:none">
+          <div style="margin-bottom:10px"><button class="tb-btn" onclick="document.getElementById('pNeedDetail').style.display='none';document.getElementById('pNeedList').style.display='block'">← 返回产品列表</button><span style="margin-left:8px;font-size:0.8rem;color:var(--accent);font-weight:600" id="needProdName"></span></div>
+          <div style="display:flex;gap:6px;margin-bottom:12px">
+            <button class="tb-btn active" id="ntab1" onclick="switchProdTab('need',1)">📋 客户资料</button>
+            <button class="tb-btn" id="ntab2" onclick="switchProdTab('need',2)">📝 对接记录</button>
+          </div>
+          <div id="needTab1">
             <div class="tb-wrap">
-              <table><thead><tr><th>产品名称</th><th>销量</th><th>销售额</th><th>状态</th></tr></thead>
+              <table>
+                <thead><tr><th>客户</th><th>联系人</th><th>优先级</th><th>状态</th></tr></thead>
                 <tbody>
-                  <tr><td>维生素C软糖</td><td>2,480</td><td>¥49,600</td><td><span class="bdg hot">HOT</span></td></tr>
-                  <tr><td>胶原蛋白肽口服液</td><td>1,820</td><td>¥72,800</td><td><span class="bdg hot">HOT</span></td></tr>
-                  <tr><td>益生菌固体饮料</td><td>1,350</td><td>¥33,750</td><td><span class="bdg new">NEW</span></td></tr>
-                  <tr><td>辅酶Q10胶囊</td><td>980</td><td>¥39,200</td><td><span class="bdg stable">STABLE</span></td></tr>
-                  <tr><td>蓝莓叶黄素软糖</td><td>720</td><td>¥21,600</td><td><span class="bdg stable">STABLE</span></td></tr>
+                  <tr><td contenteditable id="needClient"></td><td contenteditable id="needContact"></td><td contenteditable id="needPri"></td><td contenteditable id="needStatus"></td></tr>
                 </tbody>
               </table>
             </div>
+            <div style="margin-top:6px;font-size:0.6rem;color:var(--txt3)">点击单元格直接编辑</div>
           </div>
-          <div class="t3">
-            <div class="c-card t3i"><div class="t3r g">#1</div><div class="t3if"><div class="t3n">维生素C软糖</div><div class="t3m">月销 2,480 件</div></div><div class="t3st"><div class="n">¥49.6K</div><div class="u">营收</div></div></div>
-            <div class="c-card t3i"><div class="t3r s">#2</div><div class="t3if"><div class="t3n">胶原蛋白肽口服液</div><div class="t3m">月销 1,820 件</div></div><div class="t3st"><div class="n">¥72.8K</div><div class="u">营收</div></div></div>
-            <div class="c-card t3i"><div class="t3r b">#3</div><div class="t3if"><div class="t3n">益生菌固体饮料</div><div class="t3m">月销 1,350 件</div></div><div class="t3st"><div class="n">¥33.8K</div><div class="u">营收</div></div></div>
+          <div id="needTab2" style="display:none">
+            <div class="tl" id="needTimeline">
+              <div class="tl-i"><div class="tt">2026-06-01</div><div class="tx" contenteditable>初次接触, 发送产品资料</div></div>
+              <div class="tl-i"><div class="tt">2026-06-15</div><div class="tx" contenteditable>确认配方需求, 安排打样</div></div>
+              <div class="tl-i"><div class="tt">2026-07-01</div><div class="tx" contenteditable>打样跟进中, 预计下周出样</div></div>
+              <div class="tl-add" onclick="(function(){var t=document.getElementById('needTimeline');var d=document.createElement('div');d.className='tl-i';d.innerHTML='<div class=\'tt\' contenteditable>新日期</div><div class=\'tx\' contenteditable>新记录</div>';t.insertBefore(d,this);}).call(this)">+ 添加记录</div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="cp-section" id="p-need">
-        <div class="sec-title">PRODUCT DEMAND</div>
-        <div class="c-card" style="padding:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
-            <thead><tr style="color:var(--txt3);font-size:0.62rem;border-bottom:1.5px solid var(--border)"><th style="padding:6px 8px;text-align:left">需求</th><th style="padding:6px 8px;text-align:left">客户</th><th style="padding:6px 8px;text-align:left">优先级</th><th style="padding:6px 8px;text-align:left">状态</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">高钙软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">康恩萃</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="bdg hot">HIGH</span></td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">打样中</td></tr>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">褪黑素软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">美国客户</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="bdg new">MED</span></td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">配方确认</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
       <div class="cp-section" id="p-oem">
-        <div class="sec-title">OEM PRODUCTS</div>
-        <div class="c-card" style="padding:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
-            <thead><tr style="color:var(--txt3);font-size:0.62rem;border-bottom:1.5px solid var(--border)"><th style="padding:6px 8px;text-align:left">产品</th><th style="padding:6px 8px;text-align:left">客户</th><th style="padding:6px 8px;text-align:left">规格</th><th style="padding:6px 8px;text-align:left">交付</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">VC软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">海外A客户</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">60粒/瓶</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">2026-08</td></tr>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">胶原蛋白饮</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">国内B客户</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">10ml*30</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">2026-07</td></tr>
-            </tbody>
-          </table>
+        <div class="sec-title">OEM产品</div>
+        <div id="pOemList" class="c-card" style="padding:10px">
+          <div class="sec-title2" style="margin-bottom:8px">产品列表</div>
+          <div class="plist">
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('oem','VC软糖','海外A客户','60粒/瓶','2026-08')"><div class="pn" style="color:var(--accent)">VC软糖</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 海外A客户 · 规格: 60粒/瓶 · 交付: 2026-08</div></div>
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('oem','胶原蛋白饮','国内B客户','10ml*30','2026-07')"><div class="pn" style="color:var(--accent)">胶原蛋白饮</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 国内B客户 · 规格: 10ml*30 · 交付: 2026-07</div></div>
+          </div>
+        </div>
+        <div id="pOemDetail" class="c-card" style="padding:10px;display:none">
+          <div style="margin-bottom:10px"><button class="tb-btn" onclick="document.getElementById('pOemDetail').style.display='none';document.getElementById('pOemList').style.display='block'">← 返回产品列表</button><span style="margin-left:8px;font-size:0.8rem;color:var(--accent);font-weight:600" id="oemProdName"></span></div>
+          <div style="display:flex;gap:6px;margin-bottom:12px">
+            <button class="tb-btn active" id="otab1" onclick="switchProdTab('oem',1)">📋 客户资料</button>
+            <button class="tb-btn" id="otab2" onclick="switchProdTab('oem',2)">📝 对接记录</button>
+          </div>
+          <div id="oemTab1">
+            <div class="tb-wrap">
+              <table>
+                <thead><tr><th>客户</th><th>规格</th><th>交付日期</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><td contenteditable id="oemClient"></td><td contenteditable id="oemSpec"></td><td contenteditable id="oemDelivery"></td><td contenteditable id="oemStatus"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:6px;font-size:0.6rem;color:var(--txt3)">点击单元格直接编辑</div>
+          </div>
+          <div id="oemTab2" style="display:none">
+            <div class="tl" id="oemTimeline">
+              <div class="tl-i"><div class="tt">2026-05-01</div><div class="tx" contenteditable>收到询盘, 发送报价</div></div>
+              <div class="tl-i"><div class="tt">2026-05-20</div><div class="tx" contenteditable>确认订单, 安排生产</div></div>
+              <div class="tl-i"><div class="tt">2026-06-15</div><div class="tx" contenteditable>样品确认, 大货生产中</div></div>
+              <div class="tl-add" onclick="(function(){var t=this.closest('.tl');var d=document.createElement('div');d.className='tl-i';d.innerHTML='<div class=\'tt\' contenteditable>新日期</div><div class=\'tx\' contenteditable>新记录</div>';t.insertBefore(d,this);}).call(this)">+ 添加记录</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -513,6 +627,95 @@ a{text-decoration:none;color:inherit}
 (function(){
 'use strict';
 
+
+// ===== Product Detail Functions =====
+function showProdDetail(type,name,client,p1,p2){
+  if(type==='need'){
+    document.getElementById('pNeedList').style.display='none';
+    document.getElementById('pNeedDetail').style.display='block';
+    document.getElementById('needProdName').textContent=name;
+    document.getElementById('needClient').textContent=client;
+    document.getElementById('needContact').textContent='待补充';
+    document.getElementById('needPri').textContent=p1;
+    document.getElementById('needStatus').textContent=p2;
+    switchProdTab('need',1);
+  } else {
+    document.getElementById('pOemList').style.display='none';
+    document.getElementById('pOemDetail').style.display='block';
+    document.getElementById('oemProdName').textContent=name;
+    document.getElementById('oemClient').textContent=client;
+    document.getElementById('oemSpec').textContent=p1;
+    document.getElementById('oemDelivery').textContent=p2;
+    document.getElementById('oemStatus').textContent='生产中';
+    switchProdTab('oem',1);
+  }
+}
+function switchProdTab(type,num){
+  var t1=document.getElementById(type+'Tab1'),t2=document.getElementById(type+'Tab2');
+  var b1=document.getElementById(type+'tab1'),b2=document.getElementById(type+'tab2');
+  if(!t1||!t2) return;
+  t1.style.display=(num===1?'block':'none');
+  t2.style.display=(num===2?'block':'none');
+  if(b1) b1.className='tb-btn'+(num===1?' active':'');
+  if(b2) b2.className='tb-btn'+(num===2?' active':'');
+}
+
+// ===== Monthly Plan Generator =====
+function genMonthPlan(){
+  var now=new Date();
+  var days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  var tbody=document.getElementById('monthPlanBody');
+  if(!tbody) return;
+  tbody.innerHTML='';
+  for(var d=1;d<=days;d++){
+    var tr=document.createElement('tr');
+    var td1=document.createElement('td');td1.contentEditable='true';td1.textContent=now.getMonth()+1+'/'+d;
+    var td2=document.createElement('td');td2.contentEditable='true';td2.textContent='';
+    var td3=document.createElement('td');td3.contentEditable='true';td3.textContent='';
+    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);
+    tbody.appendChild(tr);
+  }
+  calcPlanStats();
+}
+function calcPlanStats(){
+  var rows=document.querySelectorAll('#monthPlanBody tr');
+  var total=rows.length,totalDone=0;
+  rows.forEach(function(r){
+    var c=r.cells;
+    if(c.length>=3&&(c[2].textContent==='✅'||c[2].textContent==='✓'||c[2].textContent==='是')) totalDone++;
+  });
+  var rate=total>0?Math.round(totalDone/total*100):0;
+  var el=document.getElementById('mpRate');if(el)el.textContent=rate+'%';
+  var el2=document.getElementById('mpDone');if(el2)el.textContent=totalDone;
+  var el3=document.getElementById('mpUndone');if(el3)el.textContent=total-totalDone;
+  var bar=document.getElementById('mpBar');
+  if(bar){bar.style.width=rate+'%';bar.style.background=rate>=80?'#4a8c5c':rate>=50?'#d4a017':'#C0392B';}
+}
+document.addEventListener('input',function(e){
+  var target=e.target;
+  if(target.closest('#monthPlanTbl')){calcPlanStats();}
+});
+
+// ===== Mood Counter =====
+(function(){
+  function countMoods(){
+    var table=document.querySelector('#l-mood table');
+    if(!table) return;
+    var moods={开心:0,平静:0,生气:0,焦虑:0};
+    table.querySelectorAll('tbody td').forEach(function(td){
+      var txt=td.textContent.trim();
+      if(moods[txt]!==undefined) moods[txt]++;
+    });
+    var h=document.getElementById('moodHappy');if(h)h.textContent=moods['开心'];
+    var c=document.getElementById('moodCalm');if(c)c.textContent=moods['平静'];
+    var a=document.getElementById('moodAngry');if(a)a.textContent=moods['生气'];
+    var ax=document.getElementById('moodAnxious');if(ax)ax.textContent=moods['焦虑'];
+  }
+  countMoods();
+  document.addEventListener('input',function(e){
+    if(e.target.closest('#l-mood table')) countMoods();
+  });
+})();
 // ===== Page Switching =====
 var pages = document.querySelectorAll('.page');
 function showPage(id){
@@ -794,7 +997,7 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
   tbody.querySelectorAll('tr').forEach(function(tr){
     var th = tr.querySelector('th');
     if(th && parseInt(th.textContent) === today){
-      tr.style.background = 'rgba(139,115,85,0.06)';
+      tr.style.background = 'rgba(0,255,65,0.06)';
     }
   });
 
@@ -875,7 +1078,7 @@ if(ctx){
     data:{
       labels:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
       datasets:[{label:'销售额(万元)',data:gd('2026'),
-        backgroundColor:function(c){var a=c.chart.chartArea;if(!a)return 'rgba(139,115,85,0.3)';var g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,'rgba(139,115,85,0.35)');g.addColorStop(1,'rgba(139,115,85,0.05)');return g},
+        backgroundColor:function(c){var a=c.chart.chartArea;if(!a)return 'rgba(139,115,85,0.3)';var g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,'rgba(139,115,85,0.35)');g.addColorStop(1,'rgba(0,255,65,0.05)');return g},
         borderColor:'rgba(139,115,85,0.2)',borderWidth:1.5,borderRadius:0,barPercentage:0.5
       }]
     },
@@ -886,7 +1089,7 @@ if(ctx){
           callbacks:{label:function(c){return '¥'+c.parsed.y+' 万'}}}
       },
       scales:{
-        y:{beginAtZero:true,grid:{color:'rgba(139,115,85,0.04)'},
+        y:{beginAtZero:true,grid:{color:'rgba(0,255,65,0.04)'},
           ticks:{callback:function(v){return '¥'+v},color:'rgba(139,115,85,0.2)',font:{size:9}}},
         x:{grid:{display:false},ticks:{color:'rgba(139,115,85,0.2)',font:{size:9}}}
       }

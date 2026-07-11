@@ -267,12 +267,17 @@ a{text-decoration:none;color:inherit}
       <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">销售数据</span></div>
       <div class="sb-item active" data-t="s-ov"><span>▸</span>概览</div>
       <div class="sb-item" data-t="s-tr"><span>▦</span>月度趋势</div>
+      <div class="sb-item" data-t="s-client"><span>📇</span>客户资料</div>
+      <div class="sb-item" data-t="s-payback"><span>💰</span>回款明细</div>
+      <div class="sb-item" data-t="s-perf"><span>📈</span>销售业绩</div>
+      <div class="sb-item" data-t="s-detail"><span>📋</span>每月开单明细</div>
     </div>
     <div class="cp-main">
       <div class="tb-group">
         <button class="tb-btn" data-ai="sales">✏️ 修改本页</button>
         <button class="tb-btn" data-file="sales">📁 添加文件</button>
       </div>
+      <!-- 概览 -->
       <div class="cp-section active" id="s-ov">
         <div class="sec-title">OVERVIEW</div>
         <div class="s4">
@@ -282,11 +287,95 @@ a{text-decoration:none;color:inherit}
           <div class="c-card s4c"><div class="s4l">转化率</div><div class="s4v">4.28%</div><span class="s4chg up">↑ 0.6%</span></div>
         </div>
       </div>
+      <!-- 月度趋势 -->
       <div class="cp-section" id="s-tr">
         <div class="sec-title">MONTHLY TREND</div>
         <div class="c-card chart-c">
           <div class="ch-h"><h3>销售额（万元）</h3><select id="ys"><option value="2026">2026</option><option value="2025">2025</option></select></div>
           <div class="chart-w"><canvas id="sc"></canvas></div>
+        </div>
+      </div>
+      <!-- 客户资料 -->
+      <div class="cp-section" id="s-client">
+        <div class="sec-title">客户资料</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table>
+              <thead><tr><th>客户名称</th><th>联系人</th><th>产品</th><th>金额</th><th>状态</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>康恩萃药业</td><td contenteditable>张经理</td><td contenteditable>软糖/口服液</td><td contenteditable>¥128,000</td><td contenteditable><span style="color:var(--accent)">合作中</span></td></tr>
+                <tr><td contenteditable>海外A客户</td><td contenteditable>John</td><td contenteditable>VC软糖</td><td contenteditable>¥49,600</td><td contenteditable><span style="color:var(--accent)">合作中</span></td></tr>
+                <tr><td contenteditable>国内B客户</td><td contenteditable>李总</td><td contenteditable>胶原蛋白饮</td><td contenteditable>¥36,000</td><td contenteditable><span style="color:#60a5fa">跟进中</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<5;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button><button class="tb-btn" style="margin-left:4px">📁 添加文件</button></div>
+        </div>
+      </div>
+      <!-- 回款明细 -->
+      <div class="cp-section" id="s-payback">
+        <div class="sec-title">回款明细</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table>
+              <thead><tr><th>日期</th><th>客户</th><th>金额</th><th>到账银行</th><th>备注</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>2026-06-30</td><td contenteditable>康恩萃药业</td><td contenteditable>¥128,000</td><td contenteditable>招商银行</td><td contenteditable>Q2回款</td></tr>
+                <tr><td contenteditable>2026-05-15</td><td contenteditable>海外A客户</td><td contenteditable>¥49,600</td><td contenteditable>中国银行</td><td contenteditable>首单VC软糖</td></tr>
+                <tr><td contenteditable>2026-07-05</td><td contenteditable>国内B客户</td><td contenteditable>¥18,000</td><td contenteditable>工商银行</td><td contenteditable>预付款</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<5;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button><button class="tb-btn" style="margin-left:4px">📁 添加文件</button></div>
+        </div>
+      </div>
+      <!-- 销售业绩 -->
+      <div class="cp-section" id="s-perf">
+        <div class="sec-title">销售业绩</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table>
+              <thead><tr><th>月份</th><th>销售额</th><th>订单数</th><th>客单价</th><th>利润率</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>2026-01</td><td contenteditable>¥320,000</td><td contenteditable>1,520</td><td contenteditable>¥210.53</td><td contenteditable>32%</td></tr>
+                <tr><td contenteditable>2026-02</td><td contenteditable>¥350,000</td><td contenteditable>1,680</td><td contenteditable>¥208.33</td><td contenteditable>31%</td></tr>
+                <tr><td contenteditable>2026-03</td><td contenteditable>¥330,000</td><td contenteditable>1,590</td><td contenteditable>¥207.55</td><td contenteditable>33%</td></tr>
+                <tr><td contenteditable>2026-04</td><td contenteditable>¥370,000</td><td contenteditable>1,750</td><td contenteditable>¥211.43</td><td contenteditable>34%</td></tr>
+                <tr><td contenteditable>2026-05</td><td contenteditable>¥380,000</td><td contenteditable>1,810</td><td contenteditable>¥209.94</td><td contenteditable>32%</td></tr>
+                <tr><td contenteditable>2026-06</td><td contenteditable>¥420,000</td><td contenteditable>1,980</td><td contenteditable>¥212.12</td><td contenteditable>35%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<5;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button><button class="tb-btn" style="margin-left:4px">📁 添加文件</button></div>
+        </div>
+        <div class="c-card chart-c" style="margin-top:12px">
+          <div class="ch-h"><h3>月度业绩趋势</h3></div>
+          <div class="chart-w"><canvas id="perfChart"></canvas></div>
+        </div>
+      </div>
+      <!-- 每月开单明细 -->
+      <div class="cp-section" id="s-detail">
+        <div class="sec-title">每月开单明细</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table id="invoiceTbl">
+              <thead><tr><th>日期</th><th>客户</th><th>产品</th><th>数量</th><th>单价</th><th>金额</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>2026-06-01</td><td contenteditable>康恩萃药业</td><td contenteditable>高钙软糖</td><td contenteditable>500</td><td contenteditable>¥120</td><td contenteditable style="font-weight:600">¥60,000</td></tr>
+                <tr><td contenteditable>2026-06-05</td><td contenteditable>海外A客户</td><td contenteditable>VC软糖</td><td contenteditable>200</td><td contenteditable>¥248</td><td contenteditable style="font-weight:600">¥49,600</td></tr>
+                <tr><td contenteditable>2026-06-12</td><td contenteditable>国内B客户</td><td contenteditable>胶原蛋白饮</td><td contenteditable>300</td><td contenteditable>¥120</td><td contenteditable style="font-weight:600">¥36,000</td></tr>
+                <tr><td contenteditable>2026-06-20</td><td contenteditable>康恩萃药业</td><td contenteditable>褪黑素软糖</td><td contenteditable>400</td><td contenteditable>¥95</td><td contenteditable style="font-weight:600">¥38,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+            <button class="tb-btn" onclick="(function(){var t=document.getElementById('invoiceTbl').querySelector('tbody');var r=t.insertRow();for(var i=0;i<6;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';if(i===5)c.style.fontWeight='600';}}).call(this)">➕ 添加行</button>
+            <button class="tb-btn">📁 添加文件</button>
+            <span style="font-size:0.65rem;color:var(--accent);margin-left:8px;line-height:24px" id="invoiceTotal">总金额: ¥183,600</span>
+          </div>
+        </div>
+        <div class="c-card" style="padding:10px;font-size:0.65rem;color:var(--txt2);text-align:center">
+          提示: 修改数量或单价后, 金额列自动计算 (数量 × 单价)
         </div>
       </div>
     </div>
@@ -299,8 +388,7 @@ a{text-decoration:none;color:inherit}
   <div class="cp-layout">
     <div class="cp-sidebar">
       <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">产品分析</span></div>
-      <div class="sb-item active" data-t="p-ls"><span>▸</span>产品列表</div>
-      <div class="sb-item" data-t="p-need"><span>▣</span>产品需求</div>
+      <div class="sb-item active" data-t="p-need"><span>▣</span>产品需求</div>
       <div class="sb-item" data-t="p-oem"><span>⚙</span>OEM产品</div>
     </div>
     <div class="cp-main">
@@ -308,51 +396,77 @@ a{text-decoration:none;color:inherit}
         <button class="tb-btn" data-ai="products">✏️ 修改本页</button>
         <button class="tb-btn" data-file="products">📁 添加文件</button>
       </div>
-      <div class="cp-section active" id="p-ls">
-        <div class="sec-title">PRODUCT LIST</div>
-        <div class="g2">
-          <div class="c-card" style="padding:0;overflow:hidden">
+      <div class="cp-section active" id="p-need">
+        <div class="sec-title">产品需求</div>
+        <div id="pNeedList" class="c-card" style="padding:10px">
+          <div class="sec-title2" style="margin-bottom:8px">产品列表</div>
+          <div class="plist">
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('need','高钙软糖','康恩萃','HIGH','打样中')"><div class="pn" style="color:var(--accent)">高钙软糖</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 康恩萃 · 优先级: <span class="bdg hot">HIGH</span> · 状态: 打样中</div></div>
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('need','褪黑素软糖','美国客户','MED','配方确认')"><div class="pn" style="color:var(--accent)">褪黑素软糖</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 美国客户 · 优先级: <span class="bdg new">MED</span> · 状态: 配方确认</div></div>
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('need','益生菌粉剂','国内新客户','LOW','询价')"><div class="pn" style="color:var(--accent)">益生菌粉剂</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 国内新客户 · 优先级: <span class="bdg stable">LOW</span> · 状态: 询价</div></div>
+          </div>
+        </div>
+        <div id="pNeedDetail" class="c-card" style="padding:10px;display:none">
+          <div style="margin-bottom:10px"><button class="tb-btn" onclick="document.getElementById('pNeedDetail').style.display='none';document.getElementById('pNeedList').style.display='block'">← 返回产品列表</button><span style="margin-left:8px;font-size:0.8rem;color:var(--accent);font-weight:600" id="needProdName"></span></div>
+          <div style="display:flex;gap:6px;margin-bottom:12px">
+            <button class="tb-btn active" id="ntab1" onclick="switchProdTab('need',1)">📋 客户资料</button>
+            <button class="tb-btn" id="ntab2" onclick="switchProdTab('need',2)">📝 对接记录</button>
+          </div>
+          <div id="needTab1">
             <div class="tb-wrap">
-              <table><thead><tr><th>产品名称</th><th>销量</th><th>销售额</th><th>状态</th></tr></thead>
+              <table>
+                <thead><tr><th>客户</th><th>联系人</th><th>优先级</th><th>状态</th></tr></thead>
                 <tbody>
-                  <tr><td>维生素C软糖</td><td>2,480</td><td>¥49,600</td><td><span class="bdg hot">HOT</span></td></tr>
-                  <tr><td>胶原蛋白肽口服液</td><td>1,820</td><td>¥72,800</td><td><span class="bdg hot">HOT</span></td></tr>
-                  <tr><td>益生菌固体饮料</td><td>1,350</td><td>¥33,750</td><td><span class="bdg new">NEW</span></td></tr>
-                  <tr><td>辅酶Q10胶囊</td><td>980</td><td>¥39,200</td><td><span class="bdg stable">STABLE</span></td></tr>
-                  <tr><td>蓝莓叶黄素软糖</td><td>720</td><td>¥21,600</td><td><span class="bdg stable">STABLE</span></td></tr>
+                  <tr><td contenteditable id="needClient"></td><td contenteditable id="needContact"></td><td contenteditable id="needPri"></td><td contenteditable id="needStatus"></td></tr>
                 </tbody>
               </table>
             </div>
+            <div style="margin-top:6px;font-size:0.6rem;color:var(--txt3)">点击单元格直接编辑</div>
           </div>
-          <div class="t3">
-            <div class="c-card t3i"><div class="t3r g">#1</div><div class="t3if"><div class="t3n">维生素C软糖</div><div class="t3m">月销 2,480 件</div></div><div class="t3st"><div class="n">¥49.6K</div><div class="u">营收</div></div></div>
-            <div class="c-card t3i"><div class="t3r s">#2</div><div class="t3if"><div class="t3n">胶原蛋白肽口服液</div><div class="t3m">月销 1,820 件</div></div><div class="t3st"><div class="n">¥72.8K</div><div class="u">营收</div></div></div>
-            <div class="c-card t3i"><div class="t3r b">#3</div><div class="t3if"><div class="t3n">益生菌固体饮料</div><div class="t3m">月销 1,350 件</div></div><div class="t3st"><div class="n">¥33.8K</div><div class="u">营收</div></div></div>
+          <div id="needTab2" style="display:none">
+            <div class="tl" id="needTimeline">
+              <div class="tl-i"><div class="tt">2026-06-01</div><div class="tx" contenteditable>初次接触, 发送产品资料</div></div>
+              <div class="tl-i"><div class="tt">2026-06-15</div><div class="tx" contenteditable>确认配方需求, 安排打样</div></div>
+              <div class="tl-i"><div class="tt">2026-07-01</div><div class="tx" contenteditable>打样跟进中, 预计下周出样</div></div>
+              <div class="tl-add" onclick="(function(){var t=document.getElementById('needTimeline');var d=document.createElement('div');d.className='tl-i';d.innerHTML='<div class=\'tt\' contenteditable>新日期</div><div class=\'tx\' contenteditable>新记录</div>';t.insertBefore(d,this);}).call(this)">+ 添加记录</div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="cp-section" id="p-need">
-        <div class="sec-title">PRODUCT DEMAND</div>
-        <div class="c-card" style="padding:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
-            <thead><tr style="color:var(--txt3);font-size:0.62rem;border-bottom:1.5px solid var(--border)"><th style="padding:6px 8px;text-align:left">需求</th><th style="padding:6px 8px;text-align:left">客户</th><th style="padding:6px 8px;text-align:left">优先级</th><th style="padding:6px 8px;text-align:left">状态</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">高钙软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">康恩萃</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="bdg hot">HIGH</span></td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">打样中</td></tr>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">褪黑素软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">美国客户</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="bdg new">MED</span></td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">配方确认</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
       <div class="cp-section" id="p-oem">
-        <div class="sec-title">OEM PRODUCTS</div>
-        <div class="c-card" style="padding:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
-            <thead><tr style="color:var(--txt3);font-size:0.62rem;border-bottom:1.5px solid var(--border)"><th style="padding:6px 8px;text-align:left">产品</th><th style="padding:6px 8px;text-align:left">客户</th><th style="padding:6px 8px;text-align:left">规格</th><th style="padding:6px 8px;text-align:left">交付</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">VC软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">海外A客户</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">60粒/瓶</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">2026-08</td></tr>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">胶原蛋白饮</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">国内B客户</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">10ml*30</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">2026-07</td></tr>
-            </tbody>
-          </table>
+        <div class="sec-title">OEM产品</div>
+        <div id="pOemList" class="c-card" style="padding:10px">
+          <div class="sec-title2" style="margin-bottom:8px">产品列表</div>
+          <div class="plist">
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('oem','VC软糖','海外A客户','60粒/瓶','2026-08')"><div class="pn" style="color:var(--accent)">VC软糖</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 海外A客户 · 规格: 60粒/瓶 · 交付: 2026-08</div></div>
+            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('oem','胶原蛋白饮','国内B客户','10ml*30','2026-07')"><div class="pn" style="color:var(--accent)">胶原蛋白饮</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 国内B客户 · 规格: 10ml*30 · 交付: 2026-07</div></div>
+          </div>
+        </div>
+        <div id="pOemDetail" class="c-card" style="padding:10px;display:none">
+          <div style="margin-bottom:10px"><button class="tb-btn" onclick="document.getElementById('pOemDetail').style.display='none';document.getElementById('pOemList').style.display='block'">← 返回产品列表</button><span style="margin-left:8px;font-size:0.8rem;color:var(--accent);font-weight:600" id="oemProdName"></span></div>
+          <div style="display:flex;gap:6px;margin-bottom:12px">
+            <button class="tb-btn active" id="otab1" onclick="switchProdTab('oem',1)">📋 客户资料</button>
+            <button class="tb-btn" id="otab2" onclick="switchProdTab('oem',2)">📝 对接记录</button>
+          </div>
+          <div id="oemTab1">
+            <div class="tb-wrap">
+              <table>
+                <thead><tr><th>客户</th><th>规格</th><th>交付日期</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><td contenteditable id="oemClient"></td><td contenteditable id="oemSpec"></td><td contenteditable id="oemDelivery"></td><td contenteditable id="oemStatus"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:6px;font-size:0.6rem;color:var(--txt3)">点击单元格直接编辑</div>
+          </div>
+          <div id="oemTab2" style="display:none">
+            <div class="tl" id="oemTimeline">
+              <div class="tl-i"><div class="tt">2026-05-01</div><div class="tx" contenteditable>收到询盘, 发送报价</div></div>
+              <div class="tl-i"><div class="tt">2026-05-20</div><div class="tx" contenteditable>确认订单, 安排生产</div></div>
+              <div class="tl-i"><div class="tt">2026-06-15</div><div class="tx" contenteditable>样品确认, 大货生产中</div></div>
+              <div class="tl-add" onclick="(function(){var t=this.closest('.tl');var d=document.createElement('div');d.className='tl-i';d.innerHTML='<div class=\'tt\' contenteditable>新日期</div><div class=\'tx\' contenteditable>新记录</div>';t.insertBefore(d,this);}).call(this)">+ 添加记录</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -375,19 +489,27 @@ a{text-decoration:none;color:inherit}
       </div>
       <div class="cp-section active" id="r-all">
         <div class="sec-title">BOOK LIST</div>
-        <div class="bk-g">
-          <div class="c-card bk-c"><div class="bk-cv">H</div><div class="bk-t">人类简史</div><div class="bk-a">[以] 尤瓦尔·赫拉利</div><div class="bk-p"><div class="f" style="width:85%"></div></div><div class="bk-pl"><span>85%</span><span>在读</span></div></div>
-          <div class="c-card bk-c"><div class="bk-cv">DK</div><div class="bk-t">设计心理学</div><div class="bk-a">[美] 唐纳德·诺曼</div><div class="bk-p"><div class="f" style="width:62%"></div></div><div class="bk-pl"><span>62%</span><span>在读</span></div></div>
-          <div class="c-card bk-c"><div class="bk-cv">S</div><div class="bk-t">思考，快与慢</div><div class="bk-a">[以] 丹尼尔·卡尼曼</div><div class="bk-p"><div class="f" style="width:40%"></div></div><div class="bk-pl"><span>40%</span><span>在读</span></div></div>
-          <div class="c-card bk-c"><div class="bk-cv">N</div><div class="bk-t">纳瓦尔宝典</div><div class="bk-a">[美] 埃里克·乔根森</div><div class="bk-p"><div class="f" style="width:100%"></div></div><div class="bk-pl"><span>100%</span><span>已读完</span></div></div>
-          <div class="c-card bk-c"><div class="bk-cv">ST</div><div class="bk-t">故事力</div><div class="bk-a">[中] 高琳</div><div class="bk-p"><div class="f" style="width:30%"></div></div><div class="bk-pl"><span>30%</span><span>在读</span></div></div>
-          <div class="c-card bk-c"><div class="bk-cv">S2</div><div class="bk-t">硅谷增长黑客</div><div class="bk-a">[美] 埃利斯·布朗</div><div class="bk-p"><div class="f" style="width:18%"></div></div><div class="bk-pl"><span>18%</span><span>在读</span></div></div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <select id="bkFilter" style="padding:3px 8px;background:var(--bg);border:1px solid var(--border);color:var(--accent);font-size:0.65rem;outline:none;cursor:pointer;font-family:'Noto Serif SC',serif">
+            <option value="all">全部书籍</option>
+            <option value="reading">在读</option>
+            <option value="done">已读完</option>
+          </select>
+          <input type="date" id="noteDate" style="padding:3px 8px;background:var(--bg);border:1px solid var(--border);color:var(--accent);font-size:0.65rem;outline:none;font-family:'Noto Serif SC',serif" placeholder="按日期筛选">
+        </div>
+        <div class="bk-g" id="bkGrid">
+          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('人类简史')"><div class="bk-cv" style="background:linear-gradient(135deg,#667eea,#764ba2)">H</div><div class="bk-t">人类简史</div><div class="bk-a">[以] 尤瓦尔·赫拉利</div><div class="bk-p"><div class="f" style="width:85%"></div></div><div class="bk-pl"><span>85%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">认知革命使智人能够大规模协作...</div></div>
+          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('设计心理学')"><div class="bk-cv" style="background:linear-gradient(135deg,#f093fb,#f5576c)">DK</div><div class="bk-t">设计心理学</div><div class="bk-a">[美] 唐纳德·诺曼</div><div class="bk-p"><div class="f" style="width:62%"></div></div><div class="bk-pl"><span>62%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">好设计不需要用户思考——示能、能指、映射、反馈</div></div>
+          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('思考快与慢')"><div class="bk-cv" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">S</div><div class="bk-t">思考，快与慢</div><div class="bk-a">[以] 丹尼尔·卡尼曼</div><div class="bk-p"><div class="f" style="width:40%"></div></div><div class="bk-pl"><span>40%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">系统1和系统2——快思考与慢思考...</div></div>
+          <div class="c-card bk-c" data-status="done" onclick="showBookNotes('纳瓦尔宝典')"><div class="bk-cv" style="background:linear-gradient(135deg,#fa709a,#fee140)">N</div><div class="bk-t">纳瓦尔宝典</div><div class="bk-a">[美] 埃里克·乔根森</div><div class="bk-p"><div class="f" style="width:100%"></div></div><div class="bk-pl"><span>100%</span><span>已读完</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">财富=专长×杠杆×责任感。把自己产品化。</div></div>
+          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('故事力')"><div class="bk-cv" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">ST</div><div class="bk-t">故事力</div><div class="bk-a">[中] 高琳</div><div class="bk-p"><div class="f" style="width:30%"></div></div><div class="bk-pl"><span>30%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">用故事思维沟通——讲故事比讲道理更有效</div></div>
+          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('硅谷增长黑客')"><div class="bk-cv" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">S2</div><div class="bk-t">硅谷增长黑客</div><div class="bk-a">[美] 埃利斯·布朗</div><div class="bk-p"><div class="f" style="width:18%"></div></div><div class="bk-pl"><span>18%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">AARRR模型——获取、激活、留存、推荐、收入</div></div>
         </div>
       </div>
       <div class="cp-section" id="r-note">
         <div class="sec-title">NOTES</div>
         <div class="c-card" style="padding:14px">
-          <div class="tl">
+          <div class="tl" id="bookNotes">
             <div class="tl-i"><div class="tt">人类简史</div><div class="tx">认知革命使智人能够大规模协作，这是从动物到上帝的转折点。</div></div>
             <div class="tl-i"><div class="tt">设计心理学</div><div class="tx">好的设计不需要用户思考——示能、能指、映射、反馈四要素。</div></div>
             <div class="tl-i"><div class="tt">纳瓦尔宝典</div><div class="tx">财富=专长×杠杆×责任感。把自己产品化。</div></div>
@@ -405,16 +527,13 @@ a{text-decoration:none;color:inherit}
   <div class="cp-layout">
     <div class="cp-sidebar">
       <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">人生复盘</span></div>
-      <div class="sb-item active" data-t="l-ov"><span>▸</span>概览</div>
-      <div class="sb-item" data-t="l-wish"><span>☆</span>愿望清单</div>
+      <div class="sb-item active" data-t="l-wish"><span>☆</span>人生愿望清单</div>
       <div class="sb-item" data-t="l-spend"><span>￥</span>每日花费</div>
-      <div class="sb-item" data-t="l-mood"><span>♥</span>心情记录</div>
-      <div class="sb-item" data-t="l-daily"><span>◈</span>日复盘</div>
+      <div class="sb-item" data-t="l-plan"><span>📅</span>每月计划</div>
+      <div class="sb-item" data-t="l-diet"><span>🥗</span>每日饮食推荐</div>
+      <div class="sb-item" data-t="l-daily"><span>◈</span>每日复盘</div>
+      <div class="sb-item" data-t="l-mood"><span>♥</span>每日心情</div>
       <div class="sb-item" data-t="l-year"><span>◉</span>年度复盘</div>
-      <div class="sb-item" data-t="l-core"><span>◎</span>底层逻辑</div>
-      <div class="sb-item" data-t="l-monthly"><span>◈</span>月复盘</div>
-      <div class="sb-item" data-t="l-analyze"><span>◎</span>愿望分析</div>
-      <div class="sb-item" data-t="l-network"><span>◆</span>人脉</div>
     </div>
     <div class="cp-main">
       <div class="tb-group">
@@ -439,40 +558,45 @@ a{text-decoration:none;color:inherit}
         </div>
       </div>
 
-      <div class="cp-section" id="l-wish">
-        <div class="sec-title">愿望清单</div>
+      <!-- 人生愿望清单 (active) -->
+      <div class="cp-section active" id="l-wish">
+        <div class="sec-title">人生愿望清单</div>
         <div class="c-card" style="padding:10px;overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse;font-size:0.7rem">
-            <thead><tr style="color:var(--txt3);font-size:0.6rem;border-bottom:1.5px solid var(--border)"><th style="padding:4px 6px;text-align:left">#</th><th style="padding:4px 6px;text-align:left">愿望</th><th style="padding:4px 6px">2025</th><th style="padding:4px 6px">2026</th><th style="padding:4px 6px;text-align:left">备注</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:3px 6px;color:var(--accent)">1</td><td style="padding:3px 6px">拔智齿</td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">四颗全拔，报销后自费约1300</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">2</td><td style="padding:3px 6px">约拍/拍黑暗千金风</td><td style="padding:3px 6px;text-align:center">❌</td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px">AI生成了满意的照片</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">3</td><td style="padding:3px 6px">独自出国/坐飞机</td><td style="padding:3px 6px;text-align:center">❌</td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px">去了香港</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">4</td><td style="padding:3px 6px">参加不同体验课</td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">钢琴、射箭、网球</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">5</td><td style="padding:3px 6px">拥有工作室或小店</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">药膳药食方向</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">6</td><td style="padding:3px 6px">考驾照</td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">报名科目一已过</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">7</td><td style="padding:3px 6px">有一台车</td><td style="padding:3px 6px;text-align:center">❌</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px"></td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">8</td><td style="padding:3px 6px">买属于自己的房子</td><td style="padding:3px 6px;text-align:center">❌</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px"></td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">9</td><td style="padding:3px 6px">存款到100w</td><td style="padding:3px 6px;text-align:center">❌</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">目前两万</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">10</td><td style="padding:3px 6px">每月保养一千</td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">花一万保养，痘印淡了很多</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">11</td><td style="padding:3px 6px">25年还清欠款</td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">已用社保钱还完</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">12</td><td style="padding:3px 6px">有一门技能</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">钢琴</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">13</td><td style="padding:3px 6px">减肥到100斤/塑形</td><td style="padding:3px 6px;text-align:center">❌</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">差14斤</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">14</td><td style="padding:3px 6px">成为气质型女</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">培养中</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">15</td><td style="padding:3px 6px">每月读一本书</td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">已读完12本</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">16</td><td style="padding:3px 6px">持续更新自媒体</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px">正在进行</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">17</td><td style="padding:3px 6px">学会一门外语</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">英语初级阶段</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">18</td><td style="padding:3px 6px">整理医疗器械资料</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">小进展</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">19</td><td style="padding:3px 6px">27岁有一个对象</td><td style="padding:3px 6px;text-align:center">❌</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px"></td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">20</td><td style="padding:3px 6px">成为高情商大方自信人</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">培养中</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">21</td><td style="padding:3px 6px">改名字</td><td style="padding:3px 6px;text-align:center">✅</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px">成功更名杨梦沄</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">22</td><td style="padding:3px 6px">26年还清一万</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px"></td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">23</td><td style="padding:3px 6px">变白变漂亮有风格</td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px;text-align:center"></td><td style="padding:3px 6px"></td></tr>
-            </tbody>
-          </table>
+          <div class="tb-wrap">
+            <table>
+              <thead><tr><th>愿望内容</th><th>目标时间</th><th>完成状态</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>拔智齿</td><td contenteditable>2025</td><td contenteditable>✅ 已全部完成</td></tr>
+                <tr><td contenteditable>约拍/拍黑暗千金风</td><td contenteditable>2025-26</td><td contenteditable>✅ AI生成</td></tr>
+                <tr><td contenteditable>独自出国/坐飞机</td><td contenteditable>2025-26</td><td contenteditable>✅ 去了香港</td></tr>
+                <tr><td contenteditable>参加不同体验课</td><td contenteditable>2025</td><td contenteditable>✅ 钢琴/射箭/网球</td></tr>
+                <tr><td contenteditable>拥有工作室或小店</td><td contenteditable>长期</td><td contenteditable>❌ 药膳药食方向</td></tr>
+                <tr><td contenteditable>考驾照</td><td contenteditable>2025</td><td contenteditable>✅ 科目一已过</td></tr>
+                <tr><td contenteditable>有一台车</td><td contenteditable>长期</td><td contenteditable>❌</td></tr>
+                <tr><td contenteditable>买属于自己的房子</td><td contenteditable>长期</td><td contenteditable>❌</td></tr>
+                <tr><td contenteditable>存款到100w</td><td contenteditable>长期</td><td contenteditable>❌ 目前两万</td></tr>
+                <tr><td contenteditable>每月保养一千</td><td contenteditable>2025</td><td contenteditable>✅ 花一万保养</td></tr>
+                <tr><td contenteditable>25年还清欠款</td><td contenteditable>2025</td><td contenteditable>✅ 已还清</td></tr>
+                <tr><td contenteditable>有一门技能</td><td contenteditable>长期</td><td contenteditable>❌ 钢琴培养中</td></tr>
+                <tr><td contenteditable>减肥到100斤/塑形</td><td contenteditable>2025</td><td contenteditable>❌ 差14斤</td></tr>
+                <tr><td contenteditable>成为气质型女</td><td contenteditable>长期</td><td contenteditable>❌ 培养中</td></tr>
+                <tr><td contenteditable>每月读一本书</td><td contenteditable>2025</td><td contenteditable>✅ 已读完12本</td></tr>
+                <tr><td contenteditable>持续更新自媒体</td><td contenteditable>2026</td><td contenteditable>✅ 正在进行</td></tr>
+                <tr><td contenteditable>学会一门外语</td><td contenteditable>长期</td><td contenteditable>❌ 英语初级阶段</td></tr>
+                <tr><td contenteditable>整理医疗器械资料</td><td contenteditable>长期</td><td contenteditable>❌ 小进展</td></tr>
+                <tr><td contenteditable>27岁有一个对象</td><td contenteditable>2027</td><td contenteditable>❌</td></tr>
+                <tr><td contenteditable>成为高情商大方自信人</td><td contenteditable>长期</td><td contenteditable>❌ 培养中</td></tr>
+                <tr><td contenteditable>改名字</td><td contenteditable>2025</td><td contenteditable>✅ 更名杨梦沄</td></tr>
+                <tr><td contenteditable>26年还清一万</td><td contenteditable>2026</td><td contenteditable>❌</td></tr>
+                <tr><td contenteditable>变白变漂亮有风格</td><td contenteditable>长期</td><td contenteditable>❌ 培养中</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<3;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加愿望</button></div>
         </div>
       </div>
 
+      <!-- 每日花费 -->
       <div class="cp-section" id="l-spend">
         <div class="sec-title">每日花费 · 资金安排</div>
         <div class="c-card" style="padding:8px">
@@ -481,8 +605,112 @@ a{text-decoration:none;color:inherit}
         </div>
       </div>
 
+      <!-- 每月计划 -->
+      <div class="cp-section" id="l-plan">
+        <div class="sec-title">每月计划</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table id="monthPlanTbl">
+              <thead><tr><th>日期</th><th>计划内容</th><th>完成</th></tr></thead>
+              <tbody id="monthPlanBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="genMonthPlan()">📅 生成本月计划</button></div>
+        </div>
+        <div class="c-card" style="padding:12px">
+          <div class="sec-title2">完成统计</div>
+          <div style="display:flex;gap:16px;font-size:0.72rem;color:var(--txt2)">
+            <span>完成率: <strong id="mpRate" style="color:var(--accent)">0%</strong></span>
+            <span>已完成: <strong id="mpDone" style="color:#4a8c5c">0</strong></span>
+            <span>未完成: <strong id="mpUndone" style="color:#C0392B">0</strong></span>
+          </div>
+          <div style="margin-top:8px;height:8px;background:var(--border);border-radius:0">
+            <div id="mpBar" style="height:100%;width:0%;background:#4a8c5c;transition:width 0.5s;border-radius:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 每日饮食推荐 -->
+      <div class="cp-section" id="l-diet">
+        <div class="sec-title">每日饮食推荐</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="tb-wrap">
+            <table>
+              <thead><tr><th>日期</th><th>早餐</th><th>午餐</th><th>晚餐</th><th>预估花费</th><th>营养方向</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable>7/1</td><td contenteditable>燕麦蓝莓</td><td contenteditable>鸡胸肉沙拉</td><td contenteditable>清蒸鱼+西兰花</td><td contenteditable>¥35</td><td contenteditable>高蛋白低脂</td></tr>
+                <tr><td contenteditable>7/2</td><td contenteditable>全麦面包+鸡蛋</td><td contenteditable>牛肉糙米饭</td><td contenteditable>番茄豆腐汤</td><td contenteditable>¥40</td><td contenteditable>高蛋白养胃</td></tr>
+                <tr><td contenteditable>7/3</td><td contenteditable>杂粮粥+坚果</td><td contenteditable>虾仁芦笋</td><td contenteditable>菌菇鸡肉汤</td><td contenteditable>¥38</td><td contenteditable>低糖高纤</td></tr>
+                <tr><td contenteditable>7/4</td><td contenteditable>酸奶+水果</td><td contenteditable>三文鱼沙拉</td><td contenteditable>蒸蛋+青菜</td><td contenteditable>¥42</td><td contenteditable>低油养胃</td></tr>
+                <tr><td contenteditable>7/5</td><td contenteditable>豆浆+包子</td><td contenteditable>番茄牛肉</td><td contenteditable>清炒时蔬</td><td contenteditable>¥36</td><td contenteditable>高蛋白</td></tr>
+                <tr><td contenteditable>7/6</td><td contenteditable>小米粥+蛋</td><td contenteditable>烤鸡胸+藜麦</td><td contenteditable>冬瓜排骨汤</td><td contenteditable>¥40</td><td contenteditable>养胃低脂</td></tr>
+                <tr><td contenteditable>7/7</td><td contenteditable>牛奶+燕麦</td><td contenteditable>豆腐煲</td><td contenteditable>清蒸鲈鱼+菠菜</td><td contenteditable>¥45</td><td contenteditable>高蛋白低糖</td></tr>
+                <tr><td contenteditable>7/8</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable>7/9</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable>7/10</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable>7/11</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable>7/12</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable>7/13</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable>7/14</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable>7/15</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<6;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button></div>
+        </div>
+      </div>
+
+      <!-- 每日复盘 -->
+      <div class="cp-section" id="l-daily">
+        <div class="sec-title">每日复盘</div>
+        <div class="c-card" style="padding:10px;overflow-x:auto">
+          <div class="sec-title2">今日复盘填写</div>
+          <div class="tb-wrap">
+            <table>
+              <thead><tr><th>日期</th><th>今日事项</th><th>收获</th><th>待改进</th></tr></thead>
+              <tbody>
+                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<4;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button></div>
+        </div>
+        <div class="sec-title2" style="margin-top:16px">历史复盘记录</div>
+        <div class="c-card" style="padding:14px">
+          <div class="tl">
+            <div class="tl-i"><div class="tt">2025.10.29 · 如何打破无激情阶段</div><div class="tx">公司和老板都不满意，但我内心毫无波澜。问题是我没有其他收入来源，需要副业</div></div>
+            <div class="tl-i"><div class="tt">2025.10.30 · 产品问题处理</div><div class="tx">学会从根本了解一件事，用策略方案解决而不是焦虑</div></div>
+            <div class="tl-i"><div class="tt">2025.11.04 · 分析自我</div><div class="tx">创业比上班更严格，不上班不等于不工作。频繁换工作不可怕，关键是复盘</div></div>
+            <div class="tl-i"><div class="tt">2025.11.05 · 复盘2024/2025心境</div><div class="tx">两年都在焦虑无意义，但回头看一切困难都克服了</div></div>
+            <div class="tl-i"><div class="tt">2025.11.06 · 婚姻观</div><div class="tx">婚姻需要共同经营。先以自我为中心，把自己活成光才能吸引人</div></div>
+            <div class="tl-i"><div class="tt">2025.11.07 · 如何找到天赋</div><div class="tx">不要找有热情的（热情会消耗），要找天赋点</div></div>
+            <div class="tl-i"><div class="tt">2025.11.13 · 好好照顾自己感受</div><div class="tx">更确定不喜欢医药代表的销售模式。生命短暂</div></div>
+            <div class="tl-i"><div class="tt">2025.11.19 · 提出离职</div><div class="tx">向老板提离职，醒悟我一直困在过程思维里</div></div>
+            <div class="tl-i"><div class="tt">2025.11.28 · 那些觉得无法度过的事</div><div class="tx">每件过不去的坎都过去了</div></div>
+            <div class="tl-i"><div class="tt">2025.12.08 · 掌控情绪</div><div class="tx">学会分析对方目的而不是深陷情绪</div></div>
+            <div class="tl-i"><div class="tt">2025.12.12 · 不要焦虑未发生</div><div class="tx">人只要在合适年龄做合适的事</div></div>
+            <div class="tl-i"><div class="tt">2025.12.23 · 日落感悟</div><div class="tx">地铁看到日落唤醒童年记忆</div></div>
+            <div class="tl-i"><div class="tt">2025.12.28 · 人生主题</div><div class="tx">想明白家庭婚姻事业</div></div>
+            <div class="tl-i"><div class="tt">2026.04.13 · 目标生活</div><div class="tx">改名成功、驾照一把过</div></div>
+            <div class="tl-i"><div class="tt">2026.05.03 · 苦难是幸福</div><div class="tx">回望26年比想象中坚强</div></div>
+            <div class="tl-i"><div class="tt">2026.06 · 搬家觉醒</div><div class="tx">1500大阳台房超幸运</div></div>
+            <div class="tl-i"><div class="tt">2026.07 · 工作节奏</div><div class="tx">改PPT对账中找到节奏</div></div>
+          </div>
+        </div>
+        <div class="c-card" style="padding:12px">
+          <div class="sec-title2">周/月汇总</div>
+          <div style="font-size:0.68rem;color:var(--txt2)">周汇总: 已完成 <strong>0</strong> 项, 待改进 <strong>0</strong> 项</div>
+          <div style="font-size:0.68rem;color:var(--txt2);margin-top:4px">月汇总: 本月已完成 <strong>0</strong> 项, 平均收获率 <strong>0%</strong></div>
+        </div>
+      </div>
+
+      <!-- 每日心情 -->
       <div class="cp-section" id="l-mood">
-        <div class="sec-title">心情记录</div>
+        <div class="sec-title">每日心情</div>
         <div class="c-card" style="padding:10px;overflow-x:auto">
           <table style="width:100%;border-collapse:collapse;font-size:0.62rem">
             <thead><tr style="color:var(--txt3);border-bottom:1.5px solid var(--border)"><th style="padding:3px 5px">日</th><th style="padding:3px 5px">1月</th><th style="padding:3px 5px">2月</th><th style="padding:3px 5px">4月</th><th style="padding:3px 5px">5月</th><th style="padding:3px 5px">6月</th><th style="padding:3px 5px">7月</th></tr></thead>
@@ -501,28 +729,16 @@ a{text-decoration:none;color:inherit}
               <tr><td style="padding:2px 5px;color:var(--accent)">27</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td></tr>
             </tbody>
           </table>
-          <div style="font-size:0.55rem;color:var(--txt3);text-align:center;margin-top:6px">开心 / 平静 / 生气 / 焦虑</div>
-        </div>
-      </div>
-
-      <div class="cp-section" id="l-daily">
-        <div class="sec-title">日复盘</div>
-        <div class="c-card" style="padding:14px">
-          <div class="tl">
-            <div class="tl-i"><div class="tt">2025.10.29 · 打破无激情</div><div class="tx">公司和老板都不满意，但我内心毫无波澜。问题是我没有其他收入来源，需要副业而不是指望公司给成长。</div></div>
-            <div class="tl-i"><div class="tt">2025.11.04 · 分析自我</div><div class="tx">创业比上班更严格，不上班不等于不工作。频繁换工作不可怕，关键是复盘。老板是资源提供者，我在给自己的人生打工。</div></div>
-            <div class="tl-i"><div class="tt">2025.11.05 · 复盘心境</div><div class="tx">两年都在焦虑无意义，但回头看一切困难都克服了。我已经是小时候想成为的样子。</div></div>
-            <div class="tl-i"><div class="tt">2025.11.19 · 提出离职</div><div class="tx">向老板提离职，和杨总深谈后醒悟：我一直困在过程思维里，而不是结果思维。情绪最没必要。</div></div>
-            <div class="tl-i"><div class="tt">2025.11.28 · 那些无法度过的事</div><div class="tx">从怕考不上初中→压线高中→贷款大专→实习内耗→分手低谷，每一件过不去的坎都过了。</div></div>
-            <div class="tl-i"><div class="tt">2025.12.23 · 日落感悟</div><div class="tx">地铁看到日落唤醒童年记忆。原来每一天都有意义。向往的不是高楼大厦而是平静自然。</div></div>
-            <div class="tl-i"><div class="tt">2025.12.28 · 人生主题</div><div class="tx">想明白家庭婚姻事业。最好的选择是不在瑞金，在喜欢的城市拼技能。</div></div>
-            <div class="tl-i"><div class="tt">2026.04.13 · 目标生活</div><div class="tx">改名成功、退费抗争成功、驾照一把过。确认目标：采购→事业编→自媒体。</div></div>
-            <div class="tl-i"><div class="tt">2026.05.03 · 苦难是幸福</div><div class="tx">回望26年：猥亵、同学跳楼、高考落榜、负债、爷爷去世、职场背刺...比想象中坚强。</div></div>
-            <div class="tl-i"><div class="tt">2026.07 · 工作节奏</div><div class="tx">改PPT对账中找到节奏。发现小龙虾工具+FastMoss抓取。瘦到100斤+穿搭提升计划启动。</div></div>
+          <div style="display:flex;gap:10px;margin-top:8px;font-size:0.6rem;flex-wrap:wrap">
+            <span>😊 开心: <strong id="moodHappy">0</strong></span>
+            <span>😐 平静: <strong id="moodCalm">0</strong></span>
+            <span>😠 生气: <strong id="moodAngry">0</strong></span>
+            <span>😰 焦虑: <strong id="moodAnxious">0</strong></span>
           </div>
         </div>
       </div>
 
+      <!-- 年度复盘 -->
       <div class="cp-section" id="l-year">
         <div class="sec-title">年度复盘</div>
         <div class="c-card" style="padding:14px">
@@ -555,64 +771,20 @@ a{text-decoration:none;color:inherit}
             <div class="tl-i"><div class="tx">不要后悔当初没选的路及想太遥远的未来</div></div>
           </div>
         </div>
-      </div>
-
-      <div class="cp-section" id="l-core">
-        <div class="sec-title">底层逻辑</div>
-        <div class="c-card" style="padding:14px">
-          <div class="tl">
-            <div class="tl-i"><div class="tt">金钱观</div><div class="tx">预算50万应对疾病，先提升自己再是房子车子</div></div>
-            <div class="tl-i"><div class="tt">价值观</div><div class="tx">保持对美好的向往，真诚自由热烈。不被任何人价值观定义</div></div>
-            <div class="tl-i"><div class="tt">人际观</div><div class="tx">保持距离，接受所有人的离去。人本就是孤单的</div></div>
-            <div class="tl-i"><div class="tt">婚姻观</div><div class="tx">理解沟通包容，先做好自己才能被吸引</div></div>
-            <div class="tl-i"><div class="tt">生命观</div><div class="tx">体验生命的无限可能，专注当下</div></div>
-            <div class="tl-i"><div class="tt">工作</div><div class="tx">想成功就要复盘；社交是价值交换；犯错不等于失败；情绪和工作分离</div></div>
+        <div class="c-card" style="padding:12px">
+          <div class="sec-title2">自动汇总</div>
+          <div style="font-size:0.68rem;color:var(--txt2)">
+            <p>📊 愿望完成率: <strong>30%</strong> (7/23)</p>
+            <p>💡 记录复盘条目: <strong>17</strong> 条</p>
+            <p>🎯 年度计划完成度: <strong>85%</strong></p>
           </div>
-        </div>
-      </div>
-
-      <div class="cp-section" id="l-monthly">
-        <div class="sec-title">月复盘</div>
-        <div class="c-card" style="padding:14px">
-          <div class="sec-title2">2026.04 习惯</div>
-          <div style="font-size:0.65rem;color:var(--txt2)">运动: (10日起)✅✅✅❌❌❌❌❌❌❌❌❌ | 阅读:✅✅❌❌❌❌❌❌❌❌❌ | 英语:✅❌❌❌❌❌❌❌❌❌</div>
-          <div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">标签：焦虑的一个月</div>
-        </div>
-      </div>
-
-      <div class="cp-section" id="l-analyze">
-        <div class="sec-title">愿望分析</div>
-        <div class="c-card" style="padding:14px">
-          <div class="sec-title2">对象标准</div>
-          <table style="width:100%;border-collapse:collapse;font-size:0.7rem">
-            <thead><tr style="color:var(--txt3);font-size:0.6rem;border-bottom:1.5px solid var(--border)"><th style="padding:4px 6px;text-align:left">维度</th><th style="padding:4px 6px">分数</th><th style="padding:4px 6px;text-align:left">要求</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:3px 6px;color:var(--accent)">学历</td><td style="padding:3px 6px;text-align:center">5</td><td style="padding:3px 6px">本科以上</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">身高</td><td style="padding:3px 6px;text-align:center">4</td><td style="padding:3px 6px">175以上</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">财富</td><td style="padding:3px 6px;text-align:center">8</td><td style="padding:3px 6px">2w起</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">性格</td><td style="padding:3px 6px;text-align:center">9</td><td style="padding:3px 6px">认真/稳定/浪漫</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">容貌</td><td style="padding:3px 6px;text-align:center">5</td><td style="padding:3px 6px">五官顺眼</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="cp-section" id="l-network">
-        <div class="sec-title">人脉</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse;font-size:0.7rem">
-            <thead><tr style="color:var(--txt3);font-size:0.6rem;border-bottom:1.5px solid var(--border)"><th style="padding:4px 6px;text-align:left">姓名</th><th style="padding:4px 6px;text-align:left">性别</th><th style="padding:4px 6px;text-align:left">职位</th><th style="padding:4px 6px;text-align:left">背景</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:3px 6px;color:var(--accent)">杨碾零</td><td style="padding:3px 6px">女</td><td style="padding:3px 6px">人力资源总监</td><td style="padding:3px 6px">国外研究生</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ===== HR ===== -->
+<!-- ===== HR ===== --><!-- ===== HR ===== -->
 <div class="page" id="p-hr">
   <button class="back-home" data-home>← 首页</button>
   <div class="cp-layout">
@@ -761,6 +933,38 @@ a{text-decoration:none;color:inherit}
 <script>
 (function(){
 'use strict';
+
+// ===== Product Detail Functions =====
+function showProdDetail(type,name,client,p1,p2){
+  if(type==='need'){
+    document.getElementById('pNeedList').style.display='none';
+    document.getElementById('pNeedDetail').style.display='block';
+    document.getElementById('needProdName').textContent=name;
+    document.getElementById('needClient').textContent=client;
+    document.getElementById('needContact').textContent='待补充';
+    document.getElementById('needPri').textContent=p1;
+    document.getElementById('needStatus').textContent=p2;
+    switchProdTab('need',1);
+  } else {
+    document.getElementById('pOemList').style.display='none';
+    document.getElementById('pOemDetail').style.display='block';
+    document.getElementById('oemProdName').textContent=name;
+    document.getElementById('oemClient').textContent=client;
+    document.getElementById('oemSpec').textContent=p1;
+    document.getElementById('oemDelivery').textContent=p2;
+    document.getElementById('oemStatus').textContent='生产中';
+    switchProdTab('oem',1);
+  }
+}
+function switchProdTab(type,num){
+  var t1=document.getElementById(type+'Tab1'),t2=document.getElementById(type+'Tab2');
+  var b1=document.getElementById(type+'tab1'),b2=document.getElementById(type+'tab2');
+  if(!t1||!t2) return;
+  t1.style.display=(num===1?'block':'none');
+  t2.style.display=(num===2?'block':'none');
+  if(b1) b1.className='tb-btn'+(num===1?' active':'');
+  if(b2) b2.className='tb-btn'+(num===2?' active':'');
+}
 
 // ===== Page Switching =====
 var pages = document.querySelectorAll('.page');
@@ -1047,6 +1251,94 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
     }
   });
 
+})();
+
+// ===== Book Functions =====
+function showBookNotes(name){
+  var s=document.querySelector('.sb-item[data-t="r-note"]');
+  if(s) s.click();
+}
+(function(){
+  var filter=document.getElementById('bkFilter');
+  if(!filter) return;
+  filter.addEventListener('change',function(){
+    var v=this.value;
+    document.querySelectorAll('#bkGrid .bk-c').forEach(function(c){
+      var st=c.getAttribute('data-status');
+      if(v==='all'||st===v) c.style.display='flex';
+      else c.style.display='none';
+    });
+  });
+  var dt=document.getElementById('noteDate');
+  if(dt) dt.addEventListener('change',function(){
+    var v=this.value;
+    if(!v) return;
+    document.querySelectorAll('#bookNotes .tl-i').forEach(function(i){
+      var t=i.querySelector('.tt');
+      if(t&&t.textContent.includes(v)) i.style.display='block';
+      else i.style.display='none';
+    });
+  });
+})();
+
+
+// ===== Monthly Plan Generator =====
+function genMonthPlan(){
+  var now=new Date();
+  var days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  var tbody=document.getElementById('monthPlanBody');
+  if(!tbody) return;
+  tbody.innerHTML='';
+  for(var d=1;d<=days;d++){
+    var tr=document.createElement('tr');
+    var td1=document.createElement('td');td1.contentEditable='true';td1.textContent=now.getMonth()+1+'/'+d;
+    var td2=document.createElement('td');td2.contentEditable='true';td2.textContent='';
+    var td3=document.createElement('td');td3.contentEditable='true';td3.textContent='';
+    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);
+    tbody.appendChild(tr);
+  }
+  calcPlanStats();
+}
+function calcPlanStats(){
+  var rows=document.querySelectorAll('#monthPlanBody tr');
+  var total=rows.length,totalDone=0;
+  rows.forEach(function(r){
+    var c=r.cells;
+    if(c.length>=3&&(c[2].textContent==='✅'||c[2].textContent==='✓'||c[2].textContent==='是')) totalDone++;
+  });
+  var rate=total>0?Math.round(totalDone/total*100):0;
+  var el=document.getElementById('mpRate');if(el)el.textContent=rate+'%';
+  var el2=document.getElementById('mpDone');if(el2)el2.textContent=totalDone;
+  var el3=document.getElementById('mpUndone');if(el3)el3.textContent=total-totalDone;
+  var bar=document.getElementById('mpBar');
+  if(bar){bar.style.width=rate+'%';bar.style.background=rate>=80?'#4a8c5c':rate>=50?'#d4a017':'#C0392B';}
+}
+// Listen for edits
+document.addEventListener('input',function(e){
+  var target=e.target;
+  if(target.closest('#monthPlanTbl')){calcPlanStats();}
+});
+
+
+// ===== Mood Counter =====
+(function(){
+  function countMoods(){
+    var table=document.querySelector('#l-mood table');
+    if(!table) return;
+    var moods={开心:0,平静:0,生气:0,焦虑:0};
+    table.querySelectorAll('tbody td').forEach(function(td){
+      var txt=td.textContent.trim();
+      if(moods[txt]!==undefined) moods[txt]++;
+    });
+    var h=document.getElementById('moodHappy');if(h)h.textContent=moods['开心'];
+    var c=document.getElementById('moodCalm');if(c)c.textContent=moods['平静'];
+    var a=document.getElementById('moodAngry');if(a)a.textContent=moods['生气'];
+    var ax=document.getElementById('moodAnxious');if(ax)ax.textContent=moods['焦虑'];
+  }
+  countMoods();
+  document.addEventListener('input',function(e){
+    if(e.target.closest('#l-mood table')) countMoods();
+  });
 })();
 
 // ===== WeChat Reading =====
