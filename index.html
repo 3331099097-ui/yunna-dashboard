@@ -159,6 +159,11 @@ a{text-decoration:none;color:inherit}
 .sp-wrap td[contenteditable]:focus{background:rgba(139,115,85,0.06);outline:1px solid var(--accent)}
 .sp-wrap .tr{font-weight:700;color:var(--accent)}
 .sp-wrap .tr td{background:rgba(139,115,85,0.04);border-top:2px solid var(--accent)}
+.sp-wrap .budget-row td{font-weight:600;color:var(--accent);background:rgba(139,115,85,0.02)}
+.sp-wrap .budget-label{color:var(--accent);font-weight:600;text-align:center;background:rgba(139,115,85,0.04)}
+.sp-wrap .budget-val{font-weight:600;color:var(--txt)}
+.sp-wrap .budget-val.pos{color:#4a8c5c}
+.sp-wrap .budget-val.neg{color:#C0392B}
 
 /* Todo */
 .todo .ti{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(139,115,85,0.03);position:relative}
@@ -929,6 +934,92 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
   }
   calcTotals();
 
+  // ===== Add budget summary rows below total =====
+  var budgetLabels = ['每日预算','工资','房租','杂费','支付宝','京东','每日','剩余','余','存'];
+  var budgetRowVals = [150, 3800, 1200, 500, 0, 0, 0, 0, 0, 0];
+  var budgetRows = [];
+
+  for(var b = 0; b < budgetLabels.length; b++){
+    (function(bIdx){
+      var tr = document.createElement('tr');
+      tr.className = 'budget-row';
+      var labelTd = document.createElement('th');
+      labelTd.className = 'budget-label';
+      labelTd.textContent = budgetLabels[bIdx];
+      tr.appendChild(labelTd);
+
+      for(var m = 0; m < 13; m++){
+        (function(mIdx){
+          var td = document.createElement('td');
+          td.className = 'budget-val';
+          td.contentEditable = 'true';
+          // Default values for each category
+          var defaults = {0:'150',1:'3800',2:'1200',3:'500',4:'',5:'',6:'',7:'',8:'',9:''};
+          td.textContent = defaults[bIdx] || '';
+          if(bIdx >= 6) td.style.color = 'var(--txt3)';
+          if(bIdx === 7 || bIdx === 8 || bIdx === 9) td.style.fontWeight = '700';
+          tr.appendChild(td);
+        })(m);
+      }
+      tbody.appendChild(tr);
+      budgetRows.push(tr);
+    })(b);
+  }
+
+  // Update budget rows when data changes
+  function calcBudget(){
+    var monthTotals = [];
+    for(var m = 0; m < 13; m++){
+      var sum = 0;
+      tbody.querySelectorAll('tr:not(.tr):not(.budget-row)').forEach(function(tr){
+        var tds = tr.querySelectorAll('td');
+        if(tds.length > m){
+          var v = parseFloat(tds[m].textContent);
+          if(!isNaN(v)) sum += v;
+        }
+      });
+      monthTotals.push(sum);
+    }
+
+    budgetRows.forEach(function(tr, idx){
+      var tds = tr.querySelectorAll('td');
+      var label = budgetLabels[idx];
+      for(var m = 0; m < 13; m++){
+        if(tds.length <= m+1) continue;
+        var td = tds[m+1]; // skip first (label)
+        var spendTotal = monthTotals[m] || 0;
+        var budget = parseFloat(budgetRows[0].querySelectorAll('td')[m+1].textContent) * 30 || 0;
+        var salary = parseFloat(budgetRows[1].querySelectorAll('td')[m+1].textContent) || 0;
+        var rent = parseFloat(budgetRows[2].querySelectorAll('td')[m+1].textContent) || 0;
+        var misc = parseFloat(budgetRows[3].querySelectorAll('td')[m+1].textContent) || 0;
+
+        if(label === '每日'){
+          td.textContent = (spendTotal > 0 ? '¥' + (spendTotal/30).toFixed(2) : '¥0');
+        } else if(label === '剩余'){
+          var income = salary + rent;
+          var remaining = income - spendTotal;
+          td.textContent = '¥' + (remaining > 0 ? remaining.toFixed(2) : '0.00');
+          td.className = 'budget-val' + (remaining >= 0 ? ' pos' : ' neg');
+        } else if(label === '余'){
+          var income2 = salary + rent;
+          var rem2 = income2 - spendTotal;
+          td.textContent = rem2 > 0 ? '¥' + rem2.toFixed(2) : '¥0';
+          td.className = 'budget-val' + (rem2 >= 0 ? ' pos' : ' neg');
+        } else if(label === '存'){
+          var income3 = salary + rent;
+          var rem3 = income3 - spendTotal;
+          td.textContent = rem3 > 0 ? '¥' + (rem3 * 0.3).toFixed(0) : '¥0';
+        }
+      }
+    });
+  }
+
+  // Recalc budget whenever input changes
+  table.addEventListener('input', function(){
+    calcBudget();
+  });
+  calcBudget();
+
   // Save on input
   var saveTimer = null;
   table.addEventListener('input', function(e){
@@ -967,6 +1058,18 @@ if(wr) wr.addEventListener('click',function(){open('/Applications/微信读书.a
   modal.innerHTML='<div class="em"><h3>✏️ 修改内容</h3><textarea id="aiIn" placeholder="告诉我你想怎么修改...\n例如：删除第二行 / 添加一条数据 / 修改标题为..."></textarea><div class="em-b"><button class="emc" id="aiCa">取消</button><button class="ems" id="aiSb">提交</button></div><div class="em-hint">提交后需求会保存，下次与小助手沟通时自动处理</div></div>';
   document.body.appendChild(modal);
   var curP='';
+    var pendingDot = document.createElement('span');
+  pendingDot.style.cssText = 'display:none;width:6px;height:6px;border-radius:50%;background:#C0392B;margin-left:4px';
+  pendingDot.id = 'pendingDot';
+  document.querySelector('.tb-group') && document.querySelector('.tb-group').appendChild(pendingDot);
+
+  function checkPending(){
+    var r = JSON.parse(localStorage.getItem('y_edits')||'[]');
+    if(r.length > 0){pendingDot.style.display='inline-block';}else{pendingDot.style.display='none';}
+  }
+  checkPending();
+  setInterval(checkPending, 5000);
+
   document.querySelectorAll('[data-ai]').forEach(function(b){
     b.addEventListener('click',function(){curP=this.getAttribute('data-ai');modal.classList.add('open');document.getElementById('aiIn').focus();});
   });
