@@ -1015,16 +1015,9 @@ a{text-decoration:none;color:inherit}
 (function(){
 'use strict';
 
-// Global JS error handler - catches errors silently
-window.onerror = function(msg, url, line, col, err) {
-  try {
-    var errors = JSON.parse(localStorage.getItem('y_js_errors')||'[]');
-    errors.push({msg:msg,url:url,line:line,col:col,time:new Date().toISOString()});
-    if(errors.length>50) errors=errors.slice(-50);
-    localStorage.setItem('y_js_errors',JSON.stringify(errors));
-  }catch(e){}
-  return true; // suppress default browser error handling
-};
+// ===== 0. Error capture (must be first!) =====
+window.__errors = [];
+window.onerror = function(m,s,l){ window.__errors.push({m:m,l:l}); return true; };
 
 // ===== Product Detail Functions =====
 function showProdDetail(type,name,client,p1,p2){
@@ -1067,6 +1060,7 @@ function showPage(id){
   window.scrollTo({top:0});
 }
 
+try {
 document.querySelectorAll('[data-m]').forEach(function(el){
   el.addEventListener('click',function(e){
     e.preventDefault();
@@ -1077,8 +1071,10 @@ document.querySelectorAll('[data-m]').forEach(function(el){
 document.querySelectorAll('[data-home]').forEach(function(el){
   el.addEventListener('click',function(){showPage('page-landing');});
 });
+} catch(e){ window.__errors.push({m:'Page Switching: '+e.message}); }
 
 // ===== Sidebar Tab Switching =====
+try {
 document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
   item.addEventListener('click',function(){
     var parent = this.closest('.cp-layout');
@@ -1090,6 +1086,7 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
     if(target) target.classList.add('active');
   });
 });
+} catch(e){ window.__errors.push({m:'Sidebar Tabs: '+e.message}); }
 
 // ===== Browser Modal =====
 (function(){
@@ -1355,6 +1352,7 @@ function showBookNotes(name){
   var s=document.querySelector('.sb-item[data-t="r-note"]');
   if(s) s.click();
 }
+try {
 (function(){
   var filter=document.getElementById('bkFilter');
   if(!filter) return;
@@ -1377,6 +1375,7 @@ function showBookNotes(name){
     });
   });
 })();
+} catch(e){ window.__errors.push({m:'Book Functions: '+e.message}); }
 
 // ===== Perf Chart =====
 (function(){
@@ -1436,10 +1435,12 @@ function calcPlanStats(){
   if(bar){bar.style.width=rate+'%';bar.style.background=rate>=80?'#4a8c5c':rate>=50?'#d4a017':'#C0392B';}
 }
 // Listen for edits
+try {
 document.addEventListener('input',function(e){
   var target=e.target;
   if(target.closest('#monthPlanTbl')){calcPlanStats();}
 });
+} catch(e){ window.__errors.push({m:'Monthly Plan listener: '+e.message}); }
 
 
 // ===== Mood Counter =====
@@ -1463,10 +1464,12 @@ document.addEventListener('input',function(e){
   });
 })();
 
+try {
 // ===== WeChat Reading =====
 var wr = document.getElementById('wrBtn');
 if(wr) wr.addEventListener('click',function(){try{window.open('/Applications/微信读书.app');}catch(e){}});
 
+} catch(e){ window.__errors.push({m:'WeChat Reading: '+e.message}); }
 // ===== AI Edit + File Add =====
 (function(){
   var modal = document.createElement('div'); modal.className='edit-modal'; modal.id='aiM';
@@ -1632,6 +1635,7 @@ if(wr) wr.addEventListener('click',function(){try{window.open('/Applications/微
     });
   })();
 
+try {
 // ===== FastMoss =====
 var fm = document.getElementById('fmBtn');
 if(fm) fm.addEventListener('click',function(){
@@ -1645,6 +1649,8 @@ if(fm) fm.addEventListener('click',function(){
   }
 });
 
+} catch(e){ window.__errors.push({m:'FastMoss: '+e.message}); }
+try {
 // ===== Chart.js =====
 var ctx = document.getElementById('sc');
 if(ctx && typeof Chart !== 'undefined'){
@@ -1676,6 +1682,7 @@ if(ctx && typeof Chart !== 'undefined'){
   if(sel) sel.addEventListener('change',function(){ch.data.datasets[0].data=gd(this.value);ch.update();});
 }
 
+} catch(e){ window.__errors.push({m:'Chart.js: '+e.message}); }
 // ===== Init Edit (contenteditable + add/delete) =====
 (function(){
   // Make all table data cells editable
@@ -1765,6 +1772,17 @@ setInterval(function(){
   checkEmptyTables();
 })();
 
+
+// ===== Diagnostics =====
+setTimeout(function(){
+  var modules = document.querySelectorAll('[data-m]').length;
+  var homes = document.querySelectorAll('[data-home]').length;
+  var tabs = document.querySelectorAll('.sb-item[data-t]').length;
+  console.log('\u2705 Dashboard loaded: '+modules+' modules, '+homes+' home buttons, '+tabs+' sidebar tabs');
+  if(window.__errors.length > 0){
+    console.warn('\u26a0\ufe0f Errors:', JSON.stringify(window.__errors));
+  }
+}, 500);
 })();
 </script>
 </body>
