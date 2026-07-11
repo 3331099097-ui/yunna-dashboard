@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Yunna 个人数据台</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.7/chart.umd.min.js';document.head.appendChild(s)"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600;700&display=swap');
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -221,6 +222,9 @@ a{text-decoration:none;color:inherit}
 /* Del row */
 .dr{cursor:pointer;color:rgba(192,57,43,0.15);font-size:0.55rem;text-align:center;width:18px;transition:0.2s}
 .dr:hover{color:#C0392B}
+/* File preview */
+.preview-table{width:100%;border-collapse:collapse;font-size:0.7rem}
+.preview-table td{padding:3px 6px;border:1px solid var(--border);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1427,26 +1431,130 @@ if(wr) wr.addEventListener('click',function(){try{window.open('/Applications/微
     }
   });
 
-  // File upload
-  document.querySelectorAll('[data-file]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var inp = document.createElement('input'); inp.type='file'; inp.accept='.txt,.csv,.xlsx,.docx,.md,.json,.html';
-      inp.addEventListener('change',function(e){
-        var f = e.target.files[0]; if(!f) return;
-        var r = new FileReader();
-        r.onload=function(ev){
-          var fl = [];
-          try{ fl = JSON.parse(localStorage.getItem('y_files')||'[]'); }catch(e){ fl=[]; }
-          fl.push({name:f.name,size:f.size,type:f.type,content:ev.target.result.substring(0,5000),page:b.getAttribute('data-file'),time:new Date().toLocaleString()});
-          try{ localStorage.setItem('y_files',JSON.stringify(fl)); }catch(e){}
-          alert('✅ 文件已添加！内容已保存。');
-        };
-        r.readAsText(f);
+  // ===== Enhanced File Upload & Auto-Parse =====
+  (function(){
+    function showPreview(data, fileName, page) {
+      var modal = document.createElement('div');
+      modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(242,237,230,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center';
+      modal.innerHTML = '<div style="background:var(--card);border:1px solid var(--accent);padding:20px;max-width:600px;width:90%;max-height:80vh;overflow:auto">' +
+        '<h3 style="font-size:0.9rem;color:var(--accent);margin-bottom:10px">📄 ' + fileName + '</h3>' +
+        '<p style="font-size:0.7rem;color:var(--txt3);margin-bottom:10px">找到 ' + data.length + ' 行数据，点击插入到当前页面表格</p>' +
+        '<div style="max-height:300px;overflow:auto;border:1px solid var(--border);margin-bottom:12px">' +
+        '<table class="preview-table">' +
+        data.slice(0,20).map(function(row){
+          return '<tr>' + row.map(function(cell){
+            return '<td>' + (cell || '') + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</table></div>' +
+        '<div style="display:flex;gap:8px;justify-content:center">' +
+        '<button id="previewCancel" style="padding:6px 16px;border:1px solid var(--border);background:var(--card);color:var(--txt2);cursor:pointer;font-size:0.7rem">取消</button>' +
+        '<button id="previewInsert" style="padding:6px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;font-size:0.7rem">插入到当前表格</button>' +
+        '</div></div>';
+      document.body.appendChild(modal);
+
+      document.getElementById('previewCancel').onclick = function(){ modal.remove(); };
+      document.getElementById('previewInsert').onclick = function(){
+        var visibleTables = document.querySelectorAll('.tb-wrap table, .c-card table, .sp-wrap table');
+        var targetTable = null;
+        visibleTables.forEach(function(t){
+          if(t.offsetParent !== null && t.closest('.cp-section.active, .cp-section')) {
+            var section = t.closest('.cp-section');
+            if(section && section.classList.contains('active')) {
+              targetTable = t;
+            }
+          }
+        });
+        
+        if(targetTable) {
+          var tbody = targetTable.querySelector('tbody');
+          if(tbody) {
+            data.forEach(function(row, ri){
+              var tr = document.createElement('tr');
+              row.forEach(function(cell, ci){
+                var td = document.createElement('td');
+                td.textContent = cell || '';
+                td.contentEditable = 'true';
+                tr.appendChild(td);
+              });
+              var delTd = document.createElement('td');
+              delTd.className = 'dr';
+              delTd.textContent = '✕';
+              delTd.onclick = function(){ tr.remove(); };
+              tr.appendChild(delTd);
+              tbody.appendChild(tr);
+            });
+          }
+          try{ localStorage.setItem('y_state', JSON.stringify({})); }catch(e){}
+        }
+        modal.remove();
+        alert('✅ 已插入 ' + data.length + ' 行数据到当前表格！');
+      };
+    }
+
+    document.querySelectorAll('[data-file]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var page = this.getAttribute('data-file');
+        var inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = '.txt,.csv,.xlsx,.xls,.json';
+        
+        inp.addEventListener('change', function(e){
+          var f = e.target.files[0];
+          if(!f) return;
+          var reader = new FileReader();
+          var ext = f.name.split('.').pop().toLowerCase();
+          
+          if(ext === 'xlsx' || ext === 'xls') {
+            reader.onload = function(ev){
+              try {
+                var wb = XLSX.read(ev.target.result, {type: 'array'});
+                var ws = wb.Sheets[wb.SheetNames[0]];
+                var data = XLSX.utils.sheet_to_json(ws, {header:1});
+                data = data.filter(function(r){ return r.some(function(c){ return c !== undefined && c !== ''; }); });
+                
+                var fl = JSON.parse(localStorage.getItem('y_files')||'[]');
+                fl.push({name:f.name, size:f.size, type:f.type, data:JSON.stringify(data), page:page, time:new Date().toLocaleString()});
+                localStorage.setItem('y_files', JSON.stringify(fl));
+                
+                if(data.length > 0) {
+                  showPreview(data, f.name, page);
+                } else {
+                  alert('✅ 文件已保存！没有找到可解析的数据行。');
+                }
+              } catch(err) {
+                alert('⚠️ 文件解析失败：' + err.message);
+              }
+            };
+            reader.readAsArrayBuffer(f);
+          } else if(ext === 'csv' || ext === 'txt') {
+            reader.onload = function(ev){
+              var text = ev.target.result;
+              var lines = text.split('\n').filter(function(l){ return l.trim(); });
+              var data = lines.map(function(line){ return line.split(',').map(function(c){ return c.trim(); }); });
+              
+              var fl = JSON.parse(localStorage.getItem('y_files')||'[]');
+              fl.push({name:f.name, size:f.size, type:f.type, data:JSON.stringify(data), page:page, time:new Date().toLocaleString()});
+              localStorage.setItem('y_files', JSON.stringify(fl));
+              
+              if(data.length > 0) {
+                showPreview(data, f.name, page);
+              }
+            };
+            reader.readAsText(f);
+          } else {
+            reader.onload = function(ev){
+              var fl = JSON.parse(localStorage.getItem('y_files')||'[]');
+              fl.push({name:f.name, size:f.size, type:f.type, content:ev.target.result.substring(0,5000), page:page, time:new Date().toLocaleString()});
+              localStorage.setItem('y_files', JSON.stringify(fl));
+              alert('✅ 文件已保存！');
+            };
+            reader.readAsText(f);
+          }
+        });
+        inp.click();
       });
-      inp.click();
     });
-  });
-})();
+  })();
 
 // ===== FastMoss =====
 var fm = document.getElementById('fmBtn');
