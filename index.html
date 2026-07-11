@@ -252,6 +252,7 @@ a{text-decoration:none;color:inherit}
       <a class="module-card" data-m="hr"><div class="icon">👥</div><div class="en">人力资源</div><div class="cn">HR</div></a>
       <a class="module-card" data-m="clients"><div class="icon">📇</div><div class="en">客户资料</div><div class="cn">Clients</div></a>
       <a class="module-card" data-m="tiktok"><div class="icon">🎵</div><div class="en">TikTok</div><div class="cn">TikTok</div></a>
+      <a class="module-card" data-m="work"><div class="icon">⚡</div><div class="en">工作进度</div><div class="cn">Progress</div></a>
     </div>
   </div>
 </div>
@@ -1175,5 +1176,41 @@ if(ctx){
 
 })();
 </script>
+
+<!-- ===== WORK PROGRESS ===== -->
+<div class="page" id="p-work">
+  <button class="back-home" data-home>← 首页</button>
+  <div class="cp-layout">
+    <div class="cp-sidebar">
+      <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">工作进度</span></div>
+      <div class="sb-item active" data-t="w-proj"><span>▸</span>项目进度</div>
+      <div class="sb-item" data-t="w-todo"><span>☐</span>待办事项</div>
+    </div>
+    <div class="cp-main">
+      <div class="tb-group">
+        <button class="tb-btn" data-ai="work">✏️ 修改本页</button>
+        <button class="tb-btn" data-file="work">📁 添加文件</button>
+      </div>
+      <div class="cp-section active" id="w-proj">
+        <div class="sec-title">PROJECTS</div>
+        <div class="plist">
+          <div class="c-card pi"><div class="ph"><span class="pn">Q3 新品上市计划</span><span class="pp">75%</span></div><div class="pt"><div class="pf" style="width:75%"></div></div></div>
+          <div class="c-card pi"><div class="ph"><span class="pn">TikTok 客户开发</span><span class="pp">45%</span></div><div class="pt"><div class="pf" style="width:45%"></div></div></div>
+          <div class="c-card pi"><div class="ph"><span class="pn">产品宣传PPT制作</span><span class="pp">90%</span></div><div class="pt"><div class="pf" style="width:90%"></div></div></div>
+        </div>
+      </div>
+      <div class="cp-section" id="w-todo">
+        <div class="sec-title">TODO</div>
+        <div class="c-card todo" style="padding:14px">
+          <div class="ti"><input type="checkbox" id="wt1" checked><label for="wt1">整理康恩萃月底回款明细</label><span class="tt done">已完成</span></div>
+          <div class="ti"><input type="checkbox" id="wt2"><label for="wt2">回复客户询盘（胶原蛋白肽）</label><span class="tt urg">紧急</span></div>
+          <div class="ti"><input type="checkbox" id="wt3"><label for="wt3">更新7月销售数据汇总表</label><span class="tt nor">普通</span></div>
+          <div class="ti"><input type="checkbox" id="wt4"><label for="wt4">预约TikTok短视频拍摄</label><span class="tt nor">普通</span></div>
+          <div class="ti"><input type="checkbox" id="wt5"><label for="wt5">Boss直聘筛选外贸候选人</label><span class="tt urg">紧急</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
