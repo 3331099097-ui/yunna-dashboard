@@ -1050,7 +1050,7 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
 // ===== AI Edit + File Add =====
 (function(){
   var modal = document.createElement('div'); modal.className='edit-modal'; modal.id='aiM';
-  modal.innerHTML='<div class="em"><h3>✏️ 修改内容</h3><textarea id="aiIn" placeholder="告诉我你想怎么修改...\n例如：删除第二行 / 添加一条数据 / 修改标题为..."></textarea><div class="em-b"><button class="emc" id="aiCa">取消</button><button class="ems" id="aiSb">提交</button></div><div class="em-hint">提交后需求会保存，下次与小助手沟通时自动处理</div></div>';
+  modal.innerHTML='<div class="em"><h3>✏️ 修改内容</h3><textarea id="aiIn" placeholder="告诉我你想怎么修改...\n例如：删除第二行 / 添加一条数据 / 修改标题为..."></textarea><div class="em-b"><button class="emc" id="aiCa">取消</button><button class="ems" id="aiSb">提交修改</button></div><div class="em-hint">提交后告诉小助手「执行修改」，小助手会立刻处理你的需求</div></div>';
   document.body.appendChild(modal);
   var curP='';
     var pendingDot = document.createElement('span');
@@ -1083,7 +1083,7 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
       try{ localStorage.setItem('y_edits',JSON.stringify(r)); }catch(e){}
       modal.classList.remove('open');
       aiIn.value='';
-      alert('✅ 已保存！下次与小助手沟通时将处理。');
+      alert('✅ 修改需求已保存！现在告诉小助手「执行修改」即可立刻处理。');
     }
   });
 
