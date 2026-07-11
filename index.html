@@ -4,1786 +4,469 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Yunna 个人数据台</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.7/chart.umd.min.js';document.head.appendChild(s)"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600;700&display=swap');
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#F2EDE6;color:#2C2C2C;font-family:'Noto Serif SC','PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh;overflow-x:hidden}
-:root{--accent:#8B7355;--accent2:rgba(139,115,85,0.08);--card:#FDFBF7;--bg:#F2EDE6;--txt:#1A1A1A;--txt2:#444;--txt3:#999;--border:rgba(139,115,85,0.12);--shadow:0 2px 8px rgba(139,115,85,0.06)}
-a{text-decoration:none;color:inherit}
-.page{display:none;min-height:100vh}
-.page.active{display:block}
-.container{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+body{background:#F2EDE6;color:#1A1A1A;font-family:'Noto Serif SC','PingFang SC',sans-serif;min-height:100vh;overflow-x:hidden}
+:root{--a:#8B7355;--a2:rgba(139,115,85,0.06);--c:#FDFBF7;--bg:#F2EDE6;--t:#1A1A1A;--t2:#555;--t3:#999;--b:rgba(139,115,85,0.1);--sh:0 2px 8px rgba(139,115,85,0.04)}
+.p{display:none;min-height:100vh}.p.active{display:block;animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ct{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 
-/* Top Bar */
-.top-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0 0;position:relative;z-index:1}
-.top-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--border);background:var(--card);color:var(--txt2);font-size:0.6rem;cursor:pointer;transition:0.25s;letter-spacing:0.04em}
-.top-btn:hover{background:var(--accent2);color:var(--accent);border-color:var(--accent)}
-.top-btn svg{width:13px;height:13px;stroke:var(--txt2)}
-.top-btn:hover svg{stroke:var(--accent)}
+.tb{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0 0}.tbb{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--b);background:var(--c);color:var(--t2);font-size:0.6rem;cursor:pointer;transition:0.25s;text-decoration:none}.tbb:hover{background:var(--a2);color:var(--a);border-color:var(--a)}
+.lh{text-align:center;padding:28px 0 18px}.lh h1{font-family:'ZCOOL XiaoWei',serif;font-size:2rem;font-weight:400;color:var(--a);letter-spacing:0.08em}.lh .sub{font-size:0.65rem;color:var(--t3);letter-spacing:0.2em;margin-top:4px}.lh::after{content:'';display:block;margin:12px auto 0;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--a),transparent);opacity:0.3}
 
-/* Landing */
-.landing-header{text-align:center;padding:28px 0 18px}
-.landing-header h1{font-family:'ZCOOL XiaoWei','STXingkai',serif;font-size:2rem;font-weight:400;color:var(--accent);letter-spacing:0.08em}
-.landing-header .sub{font-size:0.65rem;color:var(--txt3);letter-spacing:0.2em;margin-top:4px}
-.landing-header::after{content:'';display:block;margin:12px auto 0;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.3}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:10px 0 40px}.mc{min-height:130px;background:var(--c);border:1.5px solid var(--b);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px 14px;transition:all 0.25s}.mc:hover{border-color:var(--a);transform:translateY(-2px);box-shadow:0 4px 12px rgba(139,115,85,0.05)}.mc .ic{font-size:1.4rem}.mc .en{font-size:0.88rem;font-weight:600;color:var(--t)}.mc .cn{font-size:0.68rem;color:var(--a);letter-spacing:0.04em}
 
-/* Module Grid */
-.module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:10px 0 40px}
-@media(max-width:900px){.module-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){.module-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:400px){.module-grid{grid-template-columns:1fr}}
+.cl{display:flex;min-height:100vh}.cs{width:150px;flex-shrink:0;background:rgba(139,115,85,0.015);border-right:1px solid var(--b);padding:10px 0;position:sticky;top:0;height:100vh;overflow-y:auto}.cs .csh{display:flex;align-items:center;gap:6px;padding:6px 12px 10px;border-bottom:1px solid var(--b);margin-bottom:6px}.cs .csh .csb{width:22px;height:22px;border:1px solid var(--b);background:var(--c);color:var(--a);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.6rem;transition:0.2s}.cs .csh .csb:hover{background:var(--a2)}.cs .csh .cst{font-size:0.7rem;color:var(--a);letter-spacing:0.04em}
+.si{padding:7px 12px;cursor:pointer;font-size:0.75rem;color:var(--t2);border-left:2px solid transparent;transition:all 0.2s;display:flex;align-items:center;gap:6px}.si:hover{color:var(--t);background:var(--a2)}.si.act{color:var(--a);border-left-color:var(--a);background:rgba(139,115,85,0.03)}
+.cm{flex:1;padding:18px 22px;overflow-y:auto;max-height:100vh}
+.csect{display:none}.csect.act{display:block}
 
-.module-card{min-height:140px;background:var(--card);border:1.5px solid var(--border);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px 14px;transition:all 0.3s;position:relative;overflow:hidden}
-.module-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 16px rgba(139,115,85,0.06)}
-.module-card .icon{font-size:1.5rem}
-.module-card .en{font-size:0.9rem;font-weight:600;color:var(--txt);letter-spacing:0.04em}
-.module-card .cn{font-size:0.7rem;color:var(--accent);letter-spacing:0.04em}
+.cc{background:var(--c);border:1px solid var(--b);padding:16px;margin-bottom:12px;transition:border-color 0.2s}.cc:hover{border-color:rgba(139,115,85,0.18)}
+.st{font-size:0.95rem;font-weight:400;color:var(--a);margin-bottom:14px;padding-left:10px;position:relative;letter-spacing:0.05em}.st::before{content:'>';position:absolute;left:0;top:0;color:var(--a);opacity:0.4}
+.tg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tgb{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--b);background:var(--c);color:var(--t2);font-size:0.55rem;cursor:pointer;transition:0.2s;letter-spacing:0.04em}.tgb:hover{background:var(--a2);color:var(--a);border-color:var(--a)}
+.bh{position:fixed;top:12px;right:16px;z-index:20;padding:4px 12px;background:var(--c);border:1px solid var(--b);color:var(--a);font-size:0.55rem;cursor:pointer;transition:0.2s;letter-spacing:0.05em}.bh:hover{background:var(--a2);border-color:var(--a)}
 
-/* Content Layout */
-.cp-layout{display:flex;min-height:100vh}
-.cp-sidebar{width:160px;flex-shrink:0;background:rgba(139,115,85,0.02);border-right:1px solid var(--border);padding:12px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
-.cp-sidebar .sb-h{display:flex;align-items:center;gap:8px;padding:8px 14px 12px;border-bottom:1px solid var(--border);margin-bottom:6px}
-.cp-sidebar .sb-h .sb-back{width:24px;height:24px;border:1px solid var(--border);background:var(--card);color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.65rem;transition:0.25s}
-.cp-sidebar .sb-h .sb-back:hover{background:var(--accent2)}
-.cp-sidebar .sb-h .sb-title{font-size:0.72rem;color:var(--accent);letter-spacing:0.04em}
-.sb-item{padding:8px 14px;cursor:pointer;font-size:0.78rem;color:var(--txt2);border-left:2px solid transparent;transition:all 0.2s;display:flex;align-items:center;gap:6px}
-.sb-item:hover{color:var(--txt);background:var(--accent2)}
-.sb-item.active{color:var(--accent);border-left-color:var(--accent);background:rgba(139,115,85,0.04)}
-.cp-main{flex:1;padding:20px 24px;overflow-y:auto;max-height:100vh}
-.cp-section{display:none}
-.cp-section.active{display:block}
+.s4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.s4c{padding:12px 14px}.s4l{font-size:0.62rem;color:var(--t3);letter-spacing:0.04em;margin-bottom:4px}.s4v{font-size:1.15rem;font-weight:600;color:var(--a);margin-bottom:2px}.s4chg{font-size:0.62rem}.s4chg.up{color:#4a8c5c}.s4chg.down{color:#C0392B}
+
+.tw{overflow-x:auto}.tw table{width:100%;border-collapse:collapse;font-size:0.75rem}.tw th{padding:6px 8px;text-align:left;font-weight:500;color:var(--t3);font-size:0.62rem;letter-spacing:0.04em;border-bottom:1.5px solid var(--b);background:rgba(139,115,85,0.02)}.tw td{padding:6px 8px;border-bottom:1px solid rgba(139,115,85,0.03);color:var(--t)}.tw tr:nth-child(even) td{background:rgba(139,115,85,0.015)}.tw tr:hover td{background:var(--a2)}td[ce]{cursor:text;outline:none}td[ce]:focus{background:rgba(139,115,85,0.05)}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ch{position:relative;height:180px}.dr{cursor:pointer;color:rgba(192,57,43,0.15);font-size:0.5rem;text-align:center;width:16px;transition:0.2s}.dr:hover{color:#C0392B}
+.es{padding:30px 16px;text-align:center;color:var(--t3);font-size:0.75rem}.es .eic{font-size:1.8rem;margin-bottom:8px;opacity:0.2}
+.toast{position:fixed;bottom:24px;right:24px;z-index:99999;padding:10px 18px;border-radius:6px;font-size:0.75rem;color:#fff;max-width:320px;box-shadow:0 6px 20px rgba(0,0,0,0.1);transform:translateY(20px);opacity:0;transition:all 0.3s;pointer-events:none}.toast.show{transform:translateY(0);opacity:1}.toast.ok{background:#2d8a4e}.toast.err{background:#c0392b}.toast.info{background:#5a7c9a}
+.cfm{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;pointer-events:none}.cfm.show{opacity:1;pointer-events:auto}.cfm .cb{background:var(--c);border:1px solid var(--b);padding:22px;max-width:340px;width:90%;text-align:center}.cfm .cb p{font-size:0.82rem;color:var(--t);margin-bottom:14px}.cfm .cb .cbb{display:flex;gap:8px;justify-content:center}.cfm .cb .cbb button{padding:7px 18px;border:1px solid var(--b);cursor:pointer;font-size:0.72rem;transition:0.2s}.cfm .cb .cbb .cc{background:var(--c);color:var(--t2)}.cfm .cb .cbb .cc:hover{background:var(--a2)}.cfm .cb .cbb .co{background:var(--a);color:#fff;border-color:var(--a)}.cfm .cb .cbb .co:hover{opacity:0.85}
+
 @media(max-width:650px){
-  .cp-layout{flex-direction:column}
-  .cp-sidebar{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:3px;padding:6px 10px;border-right:none;border-bottom:1px solid var(--border)}
-  .cp-sidebar .sb-h{width:100%;padding:4px 0 6px;margin-bottom:4px}
-  .sb-item{padding:5px 10px;font-size:0.7rem;border-left:none;border-bottom:2px solid transparent}
-  .sb-item.active{border-left:none;border-bottom-color:var(--accent)}
-  .cp-main{padding:12px;max-height:none}
+  .cl{flex-direction:column}.cs{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:2px;padding:4px 8px;border-right:none;border-bottom:1px solid var(--b)}
+  .cs .csh{width:100%;padding:3px 0 5px;margin-bottom:2px}.si{padding:4px 8px;font-size:0.68rem;border-left:none;border-bottom:2px solid transparent}.si.act{border-left:none;border-bottom-color:var(--a)}
+  .cm{padding:10px;max-height:none}.mg{grid-template-columns:repeat(3,1fr);gap:10px}.s4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}
 }
-
-/* Back Home */
-.back-home{position:fixed;top:14px;right:18px;z-index:20;padding:5px 12px;background:var(--card);border:1px solid var(--border);color:var(--accent);font-size:0.58rem;cursor:pointer;transition:0.25s;letter-spacing:0.06em}
-.back-home:hover{background:var(--accent2);border-color:var(--accent)}
-
-/* Cards */
-.c-card{background:var(--card);border:1px solid var(--border);padding:18px;margin-bottom:14px;transition:border-color 0.25s}
-.c-card:hover{border-color:rgba(139,115,85,0.2)}
-.sec-title{font-size:1rem;font-weight:400;color:var(--accent);margin-bottom:16px;padding-left:12px;position:relative;letter-spacing:0.06em}
-.sec-title::before{content:'>';position:absolute;left:0;top:0;color:var(--accent);opacity:0.4}
-.sec-title2{font-size:0.82rem;font-weight:400;color:var(--accent);margin-bottom:10px;letter-spacing:0.04em}
-
-/* Toolbar */
-.tb-group{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.tb-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid var(--border);background:var(--card);color:var(--txt2);font-size:0.58rem;cursor:pointer;transition:0.25s;letter-spacing:0.04em}
-.tb-btn:hover{background:var(--accent2);color:var(--accent);border-color:var(--accent)}
-
-/* Sales */
-.s4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.s4c{padding:14px 16px}
-.s4l{font-size:0.65rem;color:var(--txt3);letter-spacing:0.04em;margin-bottom:5px}
-.s4v{font-size:1.2rem;font-weight:600;color:var(--accent);margin-bottom:2px}
-.s4chg{font-size:0.65rem}
-.s4chg.up{color:#4a8c5c}
-.s4chg.down{color:#C0392B}
-.chart-c{padding:14px 16px}
-.chart-c .ch-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.chart-c .ch-h h3{font-size:0.72rem;color:var(--txt2)}
-.chart-c .ch-h select{padding:2px 8px;background:var(--bg);border:1px solid var(--border);color:var(--accent);font-size:0.65rem;outline:none;cursor:pointer;font-family:'Noto Serif SC',serif}
-.chart-w{position:relative;height:200px}
-@media(max-width:650px){.s4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:400px){.s4{grid-template-columns:1fr}}
-
-/* Tables */
-.tb-wrap{overflow-x:auto}
-.tb-wrap table{width:100%;border-collapse:collapse;font-size:0.78rem}
-.tb-wrap th{padding:7px 10px;text-align:left;font-weight:500;color:var(--txt3);font-size:0.65rem;letter-spacing:0.04em;border-bottom:1.5px solid var(--border);background:rgba(139,115,85,0.02)}
-.tb-wrap td{padding:7px 10px;border-bottom:1px solid rgba(139,115,85,0.04);color:var(--txt)}
-.tb-wrap tr:nth-child(even) td{background:rgba(139,115,85,0.025)}
-.tb-wrap tr:hover td{background:var(--accent2)}
-
-/* Two col */
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:800px){.g2{grid-template-columns:1fr}}
-
-/* Badges */
-.bdg{display:inline-block;padding:1px 7px;font-size:0.6rem;border:1px solid;letter-spacing:0.03em}
-.bdg.hot{border-color:var(--accent);color:var(--accent);background:rgba(139,115,85,0.05)}
-.bdg.new{border-color:#60a5fa;color:#60a5fa;background:rgba(96,165,250,0.04)}
-.bdg.stable{border-color:var(--txt3);color:var(--txt3);background:rgba(0,0,0,0.02)}
-
-/* Top3 */
-.t3{display:flex;flex-direction:column;gap:10px}
-.t3i{padding:12px 14px;display:flex;align-items:center;gap:10px}
-.t3r{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.62rem;flex-shrink:0;border:1.5px solid var(--border);color:var(--accent)}
-.t3r.g{border-color:#facc15;color:#b8860b}
-.t3r.s{border-color:#94a3b8;color:#64748b}
-.t3r.b{border-color:#fb923c;color:#d2691e}
-.t3if{flex:1;min-width:0}
-.t3n{font-weight:500;font-size:0.8rem;margin-bottom:1px}
-.t3m{font-size:0.65rem;color:var(--txt3)}
-.t3st{text-align:right;flex-shrink:0}
-.t3st .n{font-weight:600;font-size:0.85rem;color:var(--accent)}
-.t3st .u{font-size:0.6rem;color:var(--txt3)}
-
-/* Book Grid */
-.bk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.bk-c{padding:12px;display:flex;flex-direction:column}
-.bk-cv{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#d4c5a9,#c4b59a);margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:rgba(255,255,255,0.5);border:1px solid var(--border)}
-.bk-t{font-weight:500;font-size:0.78rem;margin-bottom:2px}
-.bk-a{font-size:0.65rem;color:var(--txt3);margin-bottom:8px}
-.bk-p{width:100%;height:3px;background:var(--border);margin-top:auto}
-.bk-p .f{height:100%;background:var(--accent);transition:width 0.8s}
-.bk-pl{display:flex;justify-content:space-between;font-size:0.6rem;color:var(--txt3);margin-top:3px}
-
-/* Timeline */
-.tl{display:flex;flex-direction:column;gap:8px}
-.tl-i{padding-left:14px;position:relative;border-left:1px solid var(--border);padding-bottom:10px}
-.tl-i::before{content:'>';position:absolute;left:-7px;top:0;color:var(--accent);font-size:0.5rem}
-.tl-i .tt{font-size:0.65rem;color:var(--txt3);margin-bottom:2px}
-.tl-i .tx{font-size:0.78rem;color:var(--txt)}
-.tl-i .del-tl{position:absolute;right:0;top:0;cursor:pointer;color:rgba(192,57,43,0.15);font-size:0.5rem;transition:0.2s}
-.tl-i .del-tl:hover{color:#C0392B}
-.tl-add{cursor:pointer;color:var(--txt3);font-size:0.65rem;text-align:center;padding:4px;transition:0.2s}
-.tl-add:hover{color:var(--accent);background:var(--accent2)}
-
-/* Spending Matrix */
-.sp-wrap{overflow-x:auto;width:100%}
-.sp-wrap table{width:100%;border-collapse:collapse;font-size:0.65rem;min-width:600px}
-.sp-wrap th,.sp-wrap td{padding:2px 4px;text-align:center;border:1px solid var(--border);white-space:nowrap}
-.sp-wrap thead th{background:rgba(139,115,85,0.04);color:var(--accent);font-weight:600;font-size:0.6rem;position:sticky;top:0;z-index:2}
-.sp-wrap thead th:first-child{background:var(--accent);color:#fff;z-index:3;left:0}
-.sp-wrap tbody th{background:rgba(139,115,85,0.03);color:var(--txt2);font-weight:500;font-size:0.6rem;text-align:center;position:sticky;left:0;z-index:1}
-.sp-wrap td[contenteditable]{cursor:text;min-width:30px}
-.sp-wrap td[contenteditable]:focus{background:rgba(139,115,85,0.06);outline:1px solid var(--accent)}
-.sp-wrap .tr{font-weight:700;color:var(--accent)}
-.sp-wrap .tr td{background:rgba(139,115,85,0.04);border-top:2px solid var(--accent)}
-.sp-wrap .budget-row td{font-weight:600;color:var(--accent);background:rgba(139,115,85,0.02)}
-.sp-wrap .budget-label{color:var(--accent);font-weight:600;text-align:center;background:rgba(139,115,85,0.04)}
-.sp-wrap .budget-val{font-weight:600;color:var(--txt)}
-.sp-wrap .budget-val.pos{color:#4a8c5c}
-.sp-wrap .budget-val.neg{color:#C0392B}
-
-/* Todo */
-.todo .ti{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(139,115,85,0.03);position:relative}
-.todo .ti:last-child{border-bottom:none}
-.todo .ti input[type="checkbox"]{width:13px;height:13px;accent-color:var(--accent);cursor:pointer}
-.todo .ti label{flex:1;cursor:pointer;font-size:0.78rem}
-.todo .ti input:checked+label{text-decoration:line-through;color:var(--txt3)}
-.todo .tt{font-size:0.55rem;padding:1px 6px;border:1px solid}
-.todo .tt.urg{border-color:#C0392B;color:#C0392B;background:rgba(192,57,43,0.04)}
-.todo .tt.nor{border-color:var(--border);color:var(--accent);background:var(--accent2)}
-.todo .tt.done{border-color:rgba(139,115,85,0.08);color:var(--txt3)}
-
-/* Life grid */
-.life-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.life-c{padding:18px;text-align:center}
-.life-c .ln{font-family:'ZCOOL XiaoWei',serif;font-size:1.8rem;font-weight:400;color:var(--accent);margin-bottom:3px}
-.life-c .ll{font-size:0.62rem;color:var(--txt3);letter-spacing:0.04em}
-
-/* Project list */
-.plist{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
-.pi{padding:14px 16px}
-.pi .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.pi .pn{font-weight:500;font-size:0.82rem}
-.pi .pp{font-weight:500;font-size:0.72rem;color:var(--accent)}
-.pi .pt{width:100%;height:4px;background:var(--border)}
-.pi .pf{height:100%;background:var(--accent);transition:width 1s}
-
-/* Toast notifications */
-.toast{position:fixed;bottom:30px;right:30px;z-index:99999;padding:12px 20px;border-radius:8px;font-size:0.8rem;color:#fff;max-width:350px;box-shadow:0 8px 24px rgba(0,0,0,0.12);transform:translateY(20px);opacity:0;transition:all 0.3s ease;pointer-events:none}
-.toast.show{transform:translateY(0);opacity:1}
-.toast.success{background:#2d8a4e}
-.toast.warning{background:#c97d2d}
-.toast.error{background:#c0392b}
-.toast.info{background:#5a7c9a}
-
-/* Confirmation Modal */
-.confirm-modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;pointer-events:none}
-.confirm-modal.show{opacity:1;pointer-events:auto}
-.confirm-modal .cm-box{background:var(--card);border:1px solid var(--border);padding:24px;max-width:360px;width:90%;text-align:center}
-.confirm-modal .cm-box p{font-size:0.85rem;color:var(--txt);margin-bottom:16px}
-.confirm-modal .cm-box .cm-btns{display:flex;gap:10px;justify-content:center}
-.confirm-modal .cm-box .cm-btns button{padding:8px 20px;border:1px solid var(--border);cursor:pointer;font-size:0.75rem;transition:0.2s}
-.confirm-modal .cm-box .cm-btns .cm-cancel{background:var(--card);color:var(--txt2)}
-.confirm-modal .cm-box .cm-btns .cm-cancel:hover{background:var(--accent2)}
-.confirm-modal .cm-box .cm-btns .cm-ok{background:var(--accent);color:#fff;border-color:var(--accent)}
-.confirm-modal .cm-box .cm-btns .cm-ok:hover{opacity:0.85}
-
-/* Empty state */
-.empty-state{padding:40px 20px;text-align:center;color:var(--txt3);font-size:0.8rem}
-.empty-state .icon{font-size:2rem;margin-bottom:10px;opacity:0.2}
-
-/* Page animations */
-.page{animation:fadeIn 0.25s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-/* Card elevation system */
-.card-l1{box-shadow:0 1px 3px rgba(0,0,0,0.04)}
-.card-l2{box-shadow:0 4px 12px rgba(0,0,0,0.06)}
-.card-l3{box-shadow:0 8px 24px rgba(0,0,0,0.08)}
-
-/* Unified spacing */
-.space-xs{margin-bottom:8px}
-.space-sm{margin-bottom:16px}
-.space-md{margin-bottom:24px}
-.space-lg{margin-bottom:32px}
-
-/* Edit modal */
-.edit-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(242,237,230,0.95);flex-direction:column;align-items:center;justify-content:center}
-.edit-modal.open{display:flex}
-.edit-modal .em{background:var(--card);border:1px solid var(--accent);padding:24px;max-width:460px;width:90%;text-align:center}
-.edit-modal .em h3{font-size:0.95rem;color:var(--accent);margin-bottom:12px}
-.edit-modal .em textarea{width:100%;height:100px;padding:10px;border:1px solid var(--border);background:var(--bg);color:var(--txt);font-family:'Noto Serif SC',serif;font-size:0.78rem;resize:vertical;outline:none}
-.edit-modal .em .em-b{display:flex;gap:10px;justify-content:center;margin-top:12px}
-.edit-modal .em .em-b button{padding:7px 20px;border:1px solid var(--accent);cursor:pointer;font-family:'Noto Serif SC',serif;font-size:0.7rem;transition:0.25s}
-.edit-modal .em .em-b .ems{background:var(--accent);color:#fff}
-.edit-modal .em .em-b .ems:hover{opacity:0.85}
-.edit-modal .em .em-b .emc{background:var(--card);color:var(--txt2)}
-.edit-modal .em .em-b .emc:hover{background:var(--accent2)}
-.edit-modal .em .em-hint{font-size:0.6rem;color:var(--txt3);margin-top:10px}
-
-/* Browser modal */
-.bm{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(242,237,230,0.97);flex-direction:column}
-.bm.open{display:flex}
-.bm .bm-h{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border)}
-.bm .bm-h input{flex:1;padding:6px 10px;background:var(--card);border:1px solid var(--border);color:var(--txt);font-size:0.75rem;outline:none}
-.bm .bm-h button{padding:6px 12px;border:1px solid var(--border);background:var(--card);color:var(--accent);cursor:pointer;font-size:0.65rem}
-.bm .bm-h button:hover{background:var(--accent2)}
-.bm iframe{flex:1;border:none;background:#fff}
-
-/* WeRead */
-.wr-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 16px;border:1px solid var(--border);background:var(--card);color:var(--accent);font-size:0.65rem;cursor:pointer;transition:0.25s}
-.wr-btn:hover{background:var(--accent2);border-color:var(--accent)}
-
-/* Del row */
-.dr{cursor:pointer;color:rgba(192,57,43,0.15);font-size:0.55rem;text-align:center;width:18px;transition:0.2s}
-.dr:hover{color:#C0392B}
-/* File preview */
-.preview-table{width:100%;border-collapse:collapse;font-size:0.7rem}
-.preview-table td{padding:3px 6px;border:1px solid var(--border);white-space:nowrap}
+@media(max-width:400px){.mg{grid-template-columns:repeat(2,1fr)}.s4{grid-template-columns:1fr}.mc{min-height:100px;padding:14px 10px}}
 </style>
-</head>
-<body>
-<div id="diag" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#333;color:#0f0;font-size:10px;padding:4px;max-height:100px;overflow:auto"></div>
+</head><body>
 
-<!-- Top Bar -->
-<div class="top-bar">
-  <div class="top-btn" id="ocBtn">
-    <svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="3" stroke-width="1.2" fill="none"/><path d="M4 13V7M8 13V3M12 13V9" stroke-width="1.5" stroke-linecap="round"/></svg>
-    OpenClaw
-  </div>
-  <a class="top-btn" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">
-    <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="8" r="2.5" fill="none" stroke-width="1.2"/></svg>
-    DeepSeek API
-  </a>
+<div class="tb">
+  <div class="tbb" id="oc">OpenClaw</div>
+  <a class="tbb" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek API</a>
 </div>
 
-<!-- Landing Page -->
-<div class="page active" id="page-landing">
-  <div class="container">
-    <div class="landing-header">
-      <h1>Yunna 数据台</h1>
-      <div class="sub">个人数据管理</div>
-    </div>
-    <div style="text-align:center;padding:2px 0 8px;font-size:0.62rem;color:var(--txt3);letter-spacing:0.04em">📢 自然元素数据库上传的数据会自动同步到这里</div>
-    <div class="module-grid" id="moduleGrid">
-      <a class="module-card" data-m="sales"><div class="icon">📊</div><div class="en">销售数据</div><div class="cn">Sales</div></a>
-      <a class="module-card" data-m="products"><div class="icon">📦</div><div class="en">产品分析</div><div class="cn">Products</div></a>
-      <a class="module-card" data-m="reading"><div class="icon">📚</div><div class="en">读书清单</div><div class="cn">Reading</div></a>
-      <a class="module-card" data-m="life"><div class="icon">✦</div><div class="en">人生复盘</div><div class="cn">Life Review</div></a>
-      <a class="module-card" data-m="hr"><div class="icon">👥</div><div class="en">人力资源</div><div class="cn">HR</div></a>
-      <a class="module-card" data-m="clients"><div class="icon">📇</div><div class="en">客户资料</div><div class="cn">Clients</div></a>
-      <a class="module-card" data-m="tiktok"><div class="icon">🎵</div><div class="en">TikTok</div><div class="cn">TikTok</div></a>
-      <a class="module-card" data-m="work"><div class="icon">⚡</div><div class="en">工作进度</div><div class="cn">Progress</div></a>
+<div class="p active" id="pg0">
+  <div class="ct">
+    <div class="lh"><h1>Yunna 数据台</h1><div class="sub">个人数据管理</div></div>
+    <div class="mg">
+      <div class="mc" x="sales"><div class="ic">📊</div><div class="en">销售数据</div><div class="cn">Sales</div></div>
+      <div class="mc" x="products"><div class="ic">📦</div><div class="en">产品分析</div><div class="cn">Products</div></div>
+      <div class="mc" x="reading"><div class="ic">📚</div><div class="en">读书清单</div><div class="cn">Reading</div></div>
+      <div class="mc" x="life"><div class="ic">✦</div><div class="en">人生复盘</div><div class="cn">Life Review</div></div>
+      <div class="mc" x="hr"><div class="ic">👥</div><div class="en">人力资源</div><div class="cn">HR</div></div>
+      <div class="mc" x="clients"><div class="ic">📇</div><div class="en">客户资料</div><div class="cn">Clients</div></div>
+      <div class="mc" x="tiktok"><div class="ic">🎵</div><div class="en">TikTok</div><div class="cn">TikTok</div></div>
+      <div class="mc" x="work"><div class="ic">⚡</div><div class="en">工作进度</div><div class="cn">Progress</div></div>
     </div>
   </div>
 </div>
 
+<div class="p" id="pgSales"><?xml version="1.0"?><div class="bh" h>← 首页</div>
+<div class="cl"><div class="cs"><div class="csh"><div class="csb" h>←</div><div class="cst">销售数据</div></div>
+<div class="si act" t="s1"><span>▸</span>概览</div><div class="si" t="s2"><span>▦</span>月度趋势</div>
+<div class="si" t="s3"><span>📇</span>客户资料</div><div class="si" t="s4"><span>💰</span>回款明细</div>
+<div class="si" t="s5"><span>📈</span>销售业绩</div><div class="si" t="s6"><span>📋</span>每月开单</div></div>
+<div class="cm">
+<div class="tg"><div class="tgb" ai="sales">✏️ 修改本页</div><div class="tgb" f="sales">📁 添加文件</div></div>
+<div class="csect act" id="s1"><div class="st">概览</div>
+<div class="s4"><div class="cc s4c"><div class="s4l">今日销售额</div><div class="s4v">¥38,420</div><span class="s4chg up">↑12.5%</span></div>
+<div class="cc s4c"><div class="s4l">订单数</div><div class="s4v">186</div><span class="s4chg up">↑8.2%</span></div>
+<div class="cc s4c"><div class="s4l">客单价</div><div class="s4v">¥206.56</div><span class="s4chg down">↓1.3%</span></div>
+<div class="cc s4c"><div class="s4l">转化率</div><div class="s4v">4.28%</div><span class="s4chg up">↑0.6%</span></div></div></div>
+<div class="csect" id="s2"><div class="st">月度趋势</div>
+<div class="cc"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:0.7rem;color:var(--t2)">销售额(万元)</span><select id="ys"><option>2026</option><option>2025</option></select></div>
+<div class="ch"><canvas id="sc"></canvas></div></div></div>
+<div class="csect" id="s3"><div class="st">客户资料</div><div class="cc" sty="padding:10px"><div class="tw"><table><thead><tr><th>客户名称</th><th>联系人</th><th>产品</th><th>金额</th><th>状态</th></tr></thead><tbody>
+<tr><td ce>康恩萃药业</td><td ce>张经理</td><td ce>软糖/口服液</td><td ce>¥128,000</td><td ce>合作中</td></tr>
+<tr><td ce>海外A客户</td><td ce>John</td><td ce>VC软糖</td><td ce>¥49,600</td><td ce>合作中</td></tr>
+<tr><td ce>国内B客户</td><td ce>李总</td><td ce>胶原蛋白饮</td><td ce>¥36,000</td><td ce>跟进中</td></tr>
+</tbody></table></div></div></div>
+<div class="csect" id="s4"><div class="st">回款明细</div><div class="cc" sty="padding:10px"><div class="tw"><table><thead><tr><th>日期</th><th>客户</th><th>金额</th><th>到账银行</th><th>备注</th></tr></thead><tbody>
+<tr><td ce>2026-06-30</td><td ce>康恩萃药业</td><td ce>¥128,000</td><td ce>招商银行</td><td ce>Q2回款</td></tr>
+<tr><td ce>2026-05-15</td><td ce>海外A客户</td><td ce>¥49,600</td><td ce>中国银行</td><td ce>首单VC软糖</td></tr>
+</tbody></table></div></div></div>
+<div class="csect" id="s5"><div class="st">销售业绩</div><div class="cc" sty="padding:10px"><div class="tw"><table><thead><tr><th>月份</th><th>销售额</th><th>订单数</th><th>客单价</th><th>利润率</th></tr></thead><tbody>
+<tr><td ce>2026-01</td><td ce>¥320,000</td><td ce>1,520</td><td ce>¥210.53</td><td ce>32%</td></tr>
+<tr><td ce>2026-02</td><td ce>¥350,000</td><td ce>1,680</td><td ce>¥208.33</td><td ce>31%</td></tr>
+<tr><td ce>2026-03</td><td ce>¥330,000</td><td ce>1,590</td><td ce>¥207.55</td><td ce>33%</td></tr>
+<tr><td ce>2026-04</td><td ce>¥370,000</td><td ce>1,750</td><td ce>¥211.43</td><td ce>34%</td></tr>
+<tr><td ce>2026-05</td><td ce>¥380,000</td><td ce>1,810</td><td ce>¥209.94</td><td ce>32%</td></tr>
+<tr><td ce>2026-06</td><td ce>¥420,000</td><td ce>1,980</td><td ce>¥212.12</td><td ce>35%</td></tr>
+</tbody></table></div></div></div>
+<div class="csect" id="s6"><div class="st">每月开单明细</div><div class="cc" sty="padding:10px"><div class="tw"><table><thead><tr><th>日期</th><th>客户</th><th>产品</th><th>数量</th><th>单价</th><th>金额</th></tr></thead><tbody>
+<tr><td ce>2026-06-01</td><td ce>康恩萃</td><td ce>高钙软糖</td><td ce>500</td><td ce>¥120</td><td ce>¥60,000</td></tr>
+<tr><td ce>2026-06-05</td><td ce>海外A客户</td><td ce>VC软糖</td><td ce>200</td><td ce>¥248</td><td ce>¥49,600</td></tr>
+</tbody></table></div></div></div></div></div></div>
 
+<div class="p" id="pgProducts"><div class="bh" h>← 首页</div>
+<div class="cl"><div class="cs"><div class="csh"><div class="csb" h>←</div><div class="cst">产品分析</div></div>
+<div class="si act" t="p1"><span>▸</span>产品列表</div><div class="si" t="p2"><span>▣</span>产品需求</div><div class="si" t="p3"><span>⚙</span>OEM产品</div></div>
+<div class="cm">
+<div class="tg"><div class="tgb" ai="products">✏️ 修改本页</div><div class="tgb" f="products">📁 添加文件</div></div>
+<div class="csect act" id="p1"><div class="st">产品列表</div>
+<div class="g2"><div class="cc" sty="padding:0;overflow:hidden"><div class="tw"><table><thead><tr><th>产品名称</th><th>销量</th><th>销售额</th><th>状态</th></tr></thead><tbody>
+<tr><td ce>维生素C软糖</td><td ce>2,480</td><td ce>¥49,600</td><td ce>热销</td></tr>
+<tr><td ce>胶原蛋白肽口服液</td><td ce>1,820</td><td ce>¥72,800</td><td ce>热销</td></tr>
+<tr><td ce>益生菌固体饮料</td><td ce>1,350</td><td ce>¥33,750</td><td ce>新品</td></tr>
+<tr><td ce>辅酶Q10胶囊</td><td ce>980</td><td ce>¥39,200</td><td ce>稳定</td></tr>
+<tr><td ce>蓝莓叶黄素软糖</td><td ce>720</td><td ce>¥21,600</td><td ce>稳定</td></tr>
+</tbody></table></div></div>
+<div><div class="cc" sty="padding:10px 14px;display:flex;align-items:center;gap:10px"><div sty="width:22px;height:22px;border:1px solid var(--a);display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:var(--a);flex-shrink:0">#1</div><div sty="flex:1"><div sty="font-weight:500;font-size:0.78rem">维生素C软糖</div><div sty="font-size:0.62rem;color:var(--t3)">月销 2,480 件</div></div><div sty="text-align:right"><div sty="font-weight:600;font-size:0.82rem;color:var(--a)">¥49.6K</div></div></div>
+<div class="cc" sty="padding:10px 14px;display:flex;align-items:center;gap:10px"><div sty="width:22px;height:22px;border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:var(--t3);flex-shrink:0">#2</div><div sty="flex:1"><div sty="font-weight:500;font-size:0.78rem">胶原蛋白肽口服液</div><div sty="font-size:0.62rem;color:var(--t3)">月销 1,820 件</div></div><div sty="text-align:right"><div sty="font-weight:600;font-size:0.82rem;color:var(--a)">¥72.8K</div></div></div>
+<div class="cc" sty="padding:10px 14px;display:flex;align-items:center;gap:10px"><div sty="width:22px;height:22px;border:1px solid #fb923c;display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:#fb923c;flex-shrink:0">#3</div><div sty="flex:1"><div sty="font-weight:500;font-size:0.78rem">益生菌固体饮料</div><div sty="font-size:0.62rem;color:var(--t3)">月销 1,350 件</div></div><div sty="text-align:right"><div sty="font-weight:600;font-size:0.82rem;color:var(--a)">¥33.8K</div></div></div></div></div></div>
+<div class="csect" id="p2"><div class="st">产品需求</div><div class="cc" sty="padding:10px"><div class="tw"><table><thead><tr><th>需求</th><th>客户</th><th>优先级</th><th>状态</th></tr></thead><tbody>
+<tr><td ce>高钙软糖</td><td ce>康恩萃</td><td ce>高</td><td ce>打样中</td></tr>
+<tr><td ce>褪黑素软糖</td><td ce>美国客户</td><td ce>中</td><td ce>配方确认</td></tr>
+</tbody></table></div></div></div>
+<div class="csect" id="p3"><div class="st">OEM产品</div><div class="cc" sty="padding:10px"><div class="tw"><table><thead><tr><th>产品</th><th>客户</th><th>规格</th><th>交付</th></tr></thead><tbody>
+<tr><td ce>VC软糖</td><td ce>海外A客户</td><td ce>60粒/瓶</td><td ce>2026-08</td></tr>
+<tr><td ce>胶原蛋白饮</td><td ce>国内B客户</td><td ce>10ml*30</td><td ce>2026-07</td></tr>
+</tbody></table></div></div></div></div></div></div>
 
-<!-- ===== SALES ===== -->
-<div class="page" id="p-sales">
-  <button class="back-home" data-home>← 首页</button>
-  <div class="cp-layout">
-    <div class="cp-sidebar">
-      <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">销售数据</span></div>
-      <div class="sb-item active" data-t="s-ov"><span>▸</span>概览</div>
-      <div class="sb-item" data-t="s-tr"><span>▦</span>月度趋势</div>
-      <div class="sb-item" data-t="s-client"><span>📇</span>客户资料</div>
-      <div class="sb-item" data-t="s-payback"><span>💰</span>回款明细</div>
-      <div class="sb-item" data-t="s-perf"><span>📈</span>销售业绩</div>
-      <div class="sb-item" data-t="s-detail"><span>📋</span>每月开单明细</div>
-    </div>
-    <div class="cp-main">
-      <div class="tb-group">
-        <button class="tb-btn" data-ai="sales">✏️ 修改本页</button>
-        <button class="tb-btn" data-file="sales">📁 添加文件</button>
-      </div>
-      <!-- 概览 -->
-      <div class="cp-section active" id="s-ov">
-        <div class="sec-title">OVERVIEW</div>
-        <div class="s4">
-          <div class="c-card s4c"><div class="s4l">今日销售额</div><div class="s4v">¥38,420</div><span class="s4chg up">↑ 12.5%</span></div>
-          <div class="c-card s4c"><div class="s4l">订单数</div><div class="s4v">186</div><span class="s4chg up">↑ 8.2%</span></div>
-          <div class="c-card s4c"><div class="s4l">客单价</div><div class="s4v">¥206.56</div><span class="s4chg down">↓ 1.3%</span></div>
-          <div class="c-card s4c"><div class="s4l">转化率</div><div class="s4v">4.28%</div><span class="s4chg up">↑ 0.6%</span></div>
-        </div>
-      </div>
-      <!-- 月度趋势 -->
-      <div class="cp-section" id="s-tr">
-        <div class="sec-title">MONTHLY TREND</div>
-        <div class="c-card chart-c">
-          <div class="ch-h"><h3>销售额（万元）</h3><select id="ys"><option value="2026">2026</option><option value="2025">2025</option></select></div>
-          <div class="chart-w"><canvas id="sc"></canvas></div>
-        </div>
-      </div>
-      <!-- 客户资料 -->
-      <div class="cp-section" id="s-client">
-        <div class="sec-title">客户资料</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <div class="tb-wrap">
-            <table>
-              <thead><tr><th>客户名称</th><th>联系人</th><th>产品</th><th>金额</th><th>状态</th></tr></thead>
-              <tbody>
-                <tr><td contenteditable>康恩萃药业</td><td contenteditable>张经理</td><td contenteditable>软糖/口服液</td><td contenteditable>¥128,000</td><td contenteditable><span style="color:var(--accent)">合作中</span></td></tr>
-                <tr><td contenteditable>海外A客户</td><td contenteditable>John</td><td contenteditable>VC软糖</td><td contenteditable>¥49,600</td><td contenteditable><span style="color:var(--accent)">合作中</span></td></tr>
-                <tr><td contenteditable>国内B客户</td><td contenteditable>李总</td><td contenteditable>胶原蛋白饮</td><td contenteditable>¥36,000</td><td contenteditable><span style="color:#60a5fa">跟进中</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<5;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button><button class="tb-btn" style="margin-left:4px">📁 添加文件</button></div>
-        </div>
-      </div>
-      <!-- 回款明细 -->
-      <div class="cp-section" id="s-payback">
-        <div class="sec-title">回款明细</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <div class="tb-wrap">
-            <table>
-              <thead><tr><th>日期</th><th>客户</th><th>金额</th><th>到账银行</th><th>备注</th></tr></thead>
-              <tbody>
-                <tr><td contenteditable>2026-06-30</td><td contenteditable>康恩萃药业</td><td contenteditable>¥128,000</td><td contenteditable>招商银行</td><td contenteditable>Q2回款</td></tr>
-                <tr><td contenteditable>2026-05-15</td><td contenteditable>海外A客户</td><td contenteditable>¥49,600</td><td contenteditable>中国银行</td><td contenteditable>首单VC软糖</td></tr>
-                <tr><td contenteditable>2026-07-05</td><td contenteditable>国内B客户</td><td contenteditable>¥18,000</td><td contenteditable>工商银行</td><td contenteditable>预付款</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<5;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button><button class="tb-btn" style="margin-left:4px">📁 添加文件</button></div>
-        </div>
-      </div>
-      <!-- 销售业绩 -->
-      <div class="cp-section" id="s-perf">
-        <div class="sec-title">销售业绩</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <div class="tb-wrap">
-            <table>
-              <thead><tr><th>月份</th><th>销售额</th><th>订单数</th><th>客单价</th><th>利润率</th></tr></thead>
-              <tbody>
-                <tr><td contenteditable>2026-01</td><td contenteditable>¥320,000</td><td contenteditable>1,520</td><td contenteditable>¥210.53</td><td contenteditable>32%</td></tr>
-                <tr><td contenteditable>2026-02</td><td contenteditable>¥350,000</td><td contenteditable>1,680</td><td contenteditable>¥208.33</td><td contenteditable>31%</td></tr>
-                <tr><td contenteditable>2026-03</td><td contenteditable>¥330,000</td><td contenteditable>1,590</td><td contenteditable>¥207.55</td><td contenteditable>33%</td></tr>
-                <tr><td contenteditable>2026-04</td><td contenteditable>¥370,000</td><td contenteditable>1,750</td><td contenteditable>¥211.43</td><td contenteditable>34%</td></tr>
-                <tr><td contenteditable>2026-05</td><td contenteditable>¥380,000</td><td contenteditable>1,810</td><td contenteditable>¥209.94</td><td contenteditable>32%</td></tr>
-                <tr><td contenteditable>2026-06</td><td contenteditable>¥420,000</td><td contenteditable>1,980</td><td contenteditable>¥212.12</td><td contenteditable>35%</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<5;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button><button class="tb-btn" style="margin-left:4px">📁 添加文件</button></div>
-        </div>
-        <div class="c-card chart-c" style="margin-top:12px">
-          <div class="ch-h"><h3>月度业绩趋势</h3></div>
-          <div class="chart-w"><canvas id="perfChart"></canvas></div>
-        </div>
-      </div>
-      <!-- 每月开单明细 -->
-      <div class="cp-section" id="s-detail">
-        <div class="sec-title">每月开单明细</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <div class="tb-wrap">
-            <table id="invoiceTbl">
-              <thead><tr><th>日期</th><th>客户</th><th>产品</th><th>数量</th><th>单价</th><th>金额</th></tr></thead>
-              <tbody>
-                <tr><td contenteditable>2026-06-01</td><td contenteditable>康恩萃药业</td><td contenteditable>高钙软糖</td><td contenteditable>500</td><td contenteditable>¥120</td><td contenteditable style="font-weight:600">¥60,000</td></tr>
-                <tr><td contenteditable>2026-06-05</td><td contenteditable>海外A客户</td><td contenteditable>VC软糖</td><td contenteditable>200</td><td contenteditable>¥248</td><td contenteditable style="font-weight:600">¥49,600</td></tr>
-                <tr><td contenteditable>2026-06-12</td><td contenteditable>国内B客户</td><td contenteditable>胶原蛋白饮</td><td contenteditable>300</td><td contenteditable>¥120</td><td contenteditable style="font-weight:600">¥36,000</td></tr>
-                <tr><td contenteditable>2026-06-20</td><td contenteditable>康恩萃药业</td><td contenteditable>褪黑素软糖</td><td contenteditable>400</td><td contenteditable>¥95</td><td contenteditable style="font-weight:600">¥38,000</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
-            <button class="tb-btn" onclick="(function(){var t=document.getElementById('invoiceTbl').querySelector('tbody');var r=t.insertRow();for(var i=0;i<6;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';if(i===5)c.style.fontWeight='600';}}).call(this)">➕ 添加行</button>
-            <button class="tb-btn">📁 添加文件</button>
-            <span style="font-size:0.65rem;color:var(--accent);margin-left:8px;line-height:24px" id="invoiceTotal">总金额: ¥183,600</span>
-          </div>
-        </div>
-        <div class="c-card" style="padding:10px;font-size:0.65rem;color:var(--txt2);text-align:center">
-          提示: 修改数量或单价后, 金额列自动计算 (数量 × 单价)
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="p" id="pgReading"><div class="bh" h>← 首页</div>
+<div class="cl"><div class="cs"><div class="csh"><div class="csb" h>←</div><div class="cst">读书清单</div></div>
+<div class="si act" t="r1"><span>▸</span>全部书籍</div><div class="si" t="r2"><span>✎</span>笔记整理</div></div>
+<div class="cm">
+<div class="tg"><div class="tgb" ai="reading">✏️ 修改本页</div><div class="tgb" f="reading">📁 添加文件</div></div>
+<div class="csect act" id="r1"><div class="st">全部书籍</div>
+<div sty="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px">
+<div class="cc" sty="padding:10px;display:flex;flex-direction:column"><div sty="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#8B7355,#6B5B4B);margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:rgba(255,255,255,0.5)">H</div><div sty="font-weight:500;font-size:0.75rem">人类简史</div><div sty="font-size:0.6rem;color:var(--t3);margin-bottom:6px">尤瓦尔·赫拉利</div><div sty="height:3px;background:var(--b)"><div sty="height:100%;width:85%;background:var(--a)"></div></div><div sty="display:flex;justify-content:space-between;font-size:0.55rem;color:var(--t3);margin-top:2px"><span>85%</span><span>在读</span></div></div>
+<div class="cc" sty="padding:10px;display:flex;flex-direction:column"><div sty="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#c9a96e,#a88950);margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:rgba(255,255,255,0.5)">DK</div><div sty="font-weight:500;font-size:0.75rem">设计心理学</div><div sty="font-size:0.6rem;color:var(--t3);margin-bottom:6px">唐纳德·诺曼</div><div sty="height:3px;background:var(--b)"><div sty="height:100%;width:62%;background:var(--a)"></div></div><div sty="display:flex;justify-content:space-between;font-size:0.55rem;color:var(--t3);margin-top:2px"><span>62%</span><span>在读</span></div></div>
+<div class="cc" sty="padding:10px;display:flex;flex-direction:column"><div sty="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#7a9a7a,#5a7a5a);margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:rgba(255,255,255,0.5)">S</div><div sty="font-weight:500;font-size:0.75rem">思考快与慢</div><div sty="font-size:0.6rem;color:var(--t3);margin-bottom:6px">丹尼尔·卡尼曼</div><div sty="height:3px;background:var(--b)"><div sty="height:100%;width:40%;background:var(--a)"></div></div><div sty="display:flex;justify-content:space-between;font-size:0.55rem;color:var(--t3);margin-top:2px"><span>40%</span><span>在读</span></div></div>
+<div class="cc" sty="padding:10px;display:flex;flex-direction:column"><div sty="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#8b6bb0,#6b4b90);margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:rgba(255,255,255,0.5)">N</div><div sty="font-weight:500;font-size:0.75rem">纳瓦尔宝典</div><div sty="font-size:0.6rem;color:var(--t3);margin-bottom:6px">埃里克·乔根森</div><div sty="height:3px;background:var(--b)"><div sty="height:100%;width:100%;background:var(--a)"></div></div><div sty="display:flex;justify-content:space-between;font-size:0.55rem;color:var(--t3);margin-top:2px"><span>100%</span><span>已读完</span></div></div>
+<div class="cc" sty="padding:10px;display:flex;flex-direction:column"><div sty="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#b07a8a,#906070);margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:rgba(255,255,255,0.5)">ST</div><div sty="font-weight:500;font-size:0.75rem">故事力</div><div sty="font-size:0.6rem;color:var(--t3);margin-bottom:6px">高琳</div><div sty="height:3px;background:var(--b)"><div sty="height:100%;width:30%;background:var(--a)"></div></div><div sty="display:flex;justify-content:space-between;font-size:0.55rem;color:var(--t3);margin-top:2px"><span>30%</span><span>在读</span></div></div>
+<div class="cc" sty="padding:10px;display:flex;flex-direction:column"><div sty="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#6a9aaa,#4a7a8a);margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:rgba(255,255,255,0.5)">S2</div><div sty="font-weight:500;font-size:0.75rem">硅谷增长黑客</div><div sty="font-size:0.6rem;color:var(--t3);margin-bottom:6px">埃利斯·布朗</div><div sty="height:3px;background:var(--b)"><div sty="height:100%;width:18%;background:var(--a)"></div></div><div sty="display:flex;justify-content:space-between;font-size:0.55rem;color:var(--t3);margin-top:2px"><span>18%</span><span>在读</span></div></div>
+</div></div>
+<div class="csect" id="r2"><div class="st">笔记整理</div><div class="cc" sty="padding:12px"><div sty="display:flex;flex-direction:column;gap:6px">
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.62rem;color:var(--t3);margin-bottom:2px">人类简史</div><div sty="font-size:0.75rem">认知革命使智人能够大规模协作，这是从动物到上帝的转折点。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.62rem;color:var(--t3);margin-bottom:2px">设计心理学</div><div sty="font-size:0.75rem">好的设计不需要用户思考——示能、能指、映射、反馈四要素。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.62rem;color:var(--t3);margin-bottom:2px">纳瓦尔宝典</div><div sty="font-size:0.75rem">财富=专长×杠杆×责任感。把自己产品化。</div></div>
+</div></div></div></div></div></div>
+
+<div class="p" id="pgLife"><div class="bh" h>← 首页</div>
+<div class="cl"><div class="cs"><div class="csh"><div class="csb" h>←</div><div class="cst">人生复盘</div></div>
+<div class="si act" t="l1"><span>▸</span>概览</div>
+<div class="si" t="l2"><span>☆</span>愿望清单</div>
+<div class="si" t="l3"><span>￥</span>每日花费</div>
+<div class="si" t="l4"><span>📅</span>每月计划</div>
+<div class="si" t="l5"><span>🥗</span>饮食推荐</div>
+<div class="si" t="l6"><span>◈</span>每日复盘</div>
+<div class="si" t="l7"><span>♥</span>每日心情</div>
+<div class="si" t="l8"><span>◉</span>年度复盘</div>
 </div>
-
-<!-- ===== PRODUCTS ===== -->
-<div class="page" id="p-products">
-  <button class="back-home" data-home>← 首页</button>
-  <div class="cp-layout">
-    <div class="cp-sidebar">
-      <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">产品分析</span></div>
-      <div class="sb-item active" data-t="p-need"><span>▣</span>产品需求</div>
-      <div class="sb-item" data-t="p-oem"><span>⚙</span>OEM产品</div>
-    </div>
-    <div class="cp-main">
-      <div class="tb-group">
-        <button class="tb-btn" data-ai="products">✏️ 修改本页</button>
-        <button class="tb-btn" data-file="products">📁 添加文件</button>
-      </div>
-      <div class="cp-section active" id="p-need">
-        <div class="sec-title">产品需求</div>
-        <div id="pNeedList" class="c-card" style="padding:10px">
-          <div class="sec-title2" style="margin-bottom:8px">产品列表</div>
-          <div class="plist">
-            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('need','高钙软糖','康恩萃','HIGH','打样中')"><div class="pn" style="color:var(--accent)">高钙软糖</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 康恩萃 · 优先级: <span class="bdg hot">HIGH</span> · 状态: 打样中</div></div>
-            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('need','褪黑素软糖','美国客户','MED','配方确认')"><div class="pn" style="color:var(--accent)">褪黑素软糖</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 美国客户 · 优先级: <span class="bdg new">MED</span> · 状态: 配方确认</div></div>
-            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('need','益生菌粉剂','国内新客户','LOW','询价')"><div class="pn" style="color:var(--accent)">益生菌粉剂</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 国内新客户 · 优先级: <span class="bdg stable">LOW</span> · 状态: 询价</div></div>
-          </div>
-        </div>
-        <div id="pNeedDetail" class="c-card" style="padding:10px;display:none">
-          <div style="margin-bottom:10px"><button class="tb-btn" onclick="document.getElementById('pNeedDetail').style.display='none';document.getElementById('pNeedList').style.display='block'">← 返回产品列表</button><span style="margin-left:8px;font-size:0.8rem;color:var(--accent);font-weight:600" id="needProdName"></span></div>
-          <div style="display:flex;gap:6px;margin-bottom:12px">
-            <button class="tb-btn active" id="ntab1" onclick="switchProdTab('need',1)">📋 客户资料</button>
-            <button class="tb-btn" id="ntab2" onclick="switchProdTab('need',2)">📝 对接记录</button>
-          </div>
-          <div id="needTab1">
-            <div class="tb-wrap">
-              <table>
-                <thead><tr><th>客户</th><th>联系人</th><th>优先级</th><th>状态</th></tr></thead>
-                <tbody>
-                  <tr><td contenteditable id="needClient"></td><td contenteditable id="needContact"></td><td contenteditable id="needPri"></td><td contenteditable id="needStatus"></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div style="margin-top:6px;font-size:0.6rem;color:var(--txt3)">点击单元格直接编辑</div>
-          </div>
-          <div id="needTab2" style="display:none">
-            <div class="tl" id="needTimeline">
-              <div class="tl-i"><div class="tt">2026-06-01</div><div class="tx" contenteditable>初次接触, 发送产品资料</div></div>
-              <div class="tl-i"><div class="tt">2026-06-15</div><div class="tx" contenteditable>确认配方需求, 安排打样</div></div>
-              <div class="tl-i"><div class="tt">2026-07-01</div><div class="tx" contenteditable>打样跟进中, 预计下周出样</div></div>
-              <div class="tl-add" onclick="(function(){var t=document.getElementById('needTimeline');var d=document.createElement('div');d.className='tl-i';d.innerHTML='<div class=\'tt\' contenteditable>新日期</div><div class=\'tx\' contenteditable>新记录</div>';t.insertBefore(d,this);}).call(this)">+ 添加记录</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="cp-section" id="p-oem">
-        <div class="sec-title">OEM产品</div>
-        <div id="pOemList" class="c-card" style="padding:10px">
-          <div class="sec-title2" style="margin-bottom:8px">产品列表</div>
-          <div class="plist">
-            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('oem','VC软糖','海外A客户','60粒/瓶','2026-08')"><div class="pn" style="color:var(--accent)">VC软糖</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 海外A客户 · 规格: 60粒/瓶 · 交付: 2026-08</div></div>
-            <div class="c-card pi" style="cursor:pointer" onclick="showProdDetail('oem','胶原蛋白饮','国内B客户','10ml*30','2026-07')"><div class="pn" style="color:var(--accent)">胶原蛋白饮</div><div style="font-size:0.68rem;color:var(--txt2)">客户: 国内B客户 · 规格: 10ml*30 · 交付: 2026-07</div></div>
-          </div>
-        </div>
-        <div id="pOemDetail" class="c-card" style="padding:10px;display:none">
-          <div style="margin-bottom:10px"><button class="tb-btn" onclick="document.getElementById('pOemDetail').style.display='none';document.getElementById('pOemList').style.display='block'">← 返回产品列表</button><span style="margin-left:8px;font-size:0.8rem;color:var(--accent);font-weight:600" id="oemProdName"></span></div>
-          <div style="display:flex;gap:6px;margin-bottom:12px">
-            <button class="tb-btn active" id="otab1" onclick="switchProdTab('oem',1)">📋 客户资料</button>
-            <button class="tb-btn" id="otab2" onclick="switchProdTab('oem',2)">📝 对接记录</button>
-          </div>
-          <div id="oemTab1">
-            <div class="tb-wrap">
-              <table>
-                <thead><tr><th>客户</th><th>规格</th><th>交付日期</th><th>状态</th></tr></thead>
-                <tbody>
-                  <tr><td contenteditable id="oemClient"></td><td contenteditable id="oemSpec"></td><td contenteditable id="oemDelivery"></td><td contenteditable id="oemStatus"></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div style="margin-top:6px;font-size:0.6rem;color:var(--txt3)">点击单元格直接编辑</div>
-          </div>
-          <div id="oemTab2" style="display:none">
-            <div class="tl" id="oemTimeline">
-              <div class="tl-i"><div class="tt">2026-05-01</div><div class="tx" contenteditable>收到询盘, 发送报价</div></div>
-              <div class="tl-i"><div class="tt">2026-05-20</div><div class="tx" contenteditable>确认订单, 安排生产</div></div>
-              <div class="tl-i"><div class="tt">2026-06-15</div><div class="tx" contenteditable>样品确认, 大货生产中</div></div>
-              <div class="tl-add" onclick="(function(){var t=this.closest('.tl');var d=document.createElement('div');d.className='tl-i';d.innerHTML='<div class=\'tt\' contenteditable>新日期</div><div class=\'tx\' contenteditable>新记录</div>';t.insertBefore(d,this);}).call(this)">+ 添加记录</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="cm">
+<div class="tg"><div class="tgb" ai="life">✏️ 修改本页</div><div class="tgb" f="life">📁 添加文件</div></div>
+<div class="csect act" id="l1"><div class="st">概览</div><div sty="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="cc" sty="padding:16px;text-align:center"><div sty="font-family:'ZCOOL XiaoWei',serif;font-size:1.6rem;font-weight:400;color:var(--a);margin-bottom:2px">26</div><div sty="font-size:0.6rem;color:var(--t3)">当前年龄</div></div>
+<div class="cc" sty="padding:16px;text-align:center"><div sty="font-family:'ZCOOL XiaoWei',serif;font-size:1.6rem;font-weight:400;color:var(--a);margin-bottom:2px">∞</div><div sty="font-size:0.6rem;color:var(--t3)">可能性</div></div>
 </div>
+<div class="st" sty="margin-top:12px">个人经历</div>
+<div class="cc" sty="padding:12px"><div sty="display:flex;flex-direction:column;gap:6px">
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3);margin-bottom:1px">2026 · 自然元素</div><div sty="font-size:0.75rem">外贸业务助理，保健品OEM销售支持</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3);margin-bottom:1px">2024-2026 · 器械销售</div><div sty="font-size:0.75rem">开拓5家公立医院，业务从2万增至200余万</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3);margin-bottom:1px">2023-2024 · 营销HRBP</div><div sty="font-size:0.75rem">招聘100%，入职124人</div></div>
+</div></div></div>
+<div class="csect" id="l2"><div class="st">愿望清单</div><div class="cc" sty="padding:8px;overflow-x:auto"><div class="tw"><table><thead><tr><th>#</th><th>愿望</th><th>状态</th><th>备注</th></tr></thead><tbody>
+<tr><td sty="color:var(--a)">1</td><td ce>拔智齿</td><td ce>✅</td><td ce>四颗全拔报销后约1300</td></tr>
+<tr><td sty="color:var(--a)">2</td><td ce>约拍/拍黑暗千金风</td><td ce>✅</td><td ce>AI生成满意照片</td></tr>
+<tr><td sty="color:var(--a)">3</td><td ce>独自出国/坐飞机</td><td ce>✅</td><td ce>一个人去了香港</td></tr>
+<tr><td sty="color:var(--a)">4</td><td ce>参加不同体验课</td><td ce>✅</td><td ce>钢琴射箭网球</td></tr>
+<tr><td sty="color:var(--a)">5</td><td ce>拥有工作室或小店</td><td ce>❌</td><td ce>药膳方向</td></tr>
+<tr><td sty="color:var(--a)">6</td><td ce>考驾照</td><td ce>✅</td><td ce>已通过</td></tr>
+<tr><td sty="color:var(--a)">7</td><td ce>有一台车</td><td ce>❌</td><td ce></td></tr>
+<tr><td sty="color:var(--a)">8</td><td ce>买属于自己的房子</td><td ce>❌</td><td ce></td></tr>
+<tr><td sty="color:var(--a)">9</td><td ce>存款到100w</td><td ce>❌</td><td ce>目前两万</td></tr>
+<tr><td sty="color:var(--a)">10</td><td ce>每月保养一千</td><td ce>✅</td><td ce>已花一万痘印淡了很多</td></tr>
+<tr><td sty="color:var(--a)">11</td><td ce>25年还清欠款</td><td ce>✅</td><td ce>用社保钱还完</td></tr>
+<tr><td sty="color:var(--a)">12</td><td ce>有一门技能</td><td ce>❌</td><td ce>钢琴培养中</td></tr>
+<tr><td sty="color:var(--a)">13</td><td ce>减肥到100斤</td><td ce>❌</td><td ce>差14斤</td></tr>
+<tr><td sty="color:var(--a)">14</td><td ce>成为气质型女</td><td ce>❌</td><td ce>培养中</td></tr>
+<tr><td sty="color:var(--a)">15</td><td ce>每月读一本书</td><td ce>✅</td><td ce>已读完12本</td></tr>
+<tr><td sty="color:var(--a)">16</td><td ce>持续更新自媒体</td><td ce>✅</td><td ce>正在进行</td></tr>
+<tr><td sty="color:var(--a)">17</td><td ce>学会一门外语</td><td ce>❌</td><td ce>英语初级阶段</td></tr>
+<tr><td sty="color:var(--a)">18</td><td ce>整理医疗器械资料</td><td ce>❌</td><td ce>小进展</td></tr>
+<tr><td sty="color:var(--a)">19</td><td ce>27岁有一个对象</td><td ce>❌</td><td ce></td></tr>
+<tr><td sty="color:var(--a)">20</td><td ce>成为高情商自信人</td><td ce>❌</td><td ce>培养中</td></tr>
+<tr><td sty="color:var(--a)">21</td><td ce>改名字</td><td ce>✅</td><td ce>成功更名杨梦沄</td></tr>
+<tr><td sty="color:var(--a)">22</td><td ce>26年还清一万</td><td ce>❌</td><td ce></td></tr>
+<tr><td sty="color:var(--a)">23</td><td ce>变白变漂亮</td><td ce>❌</td><td ce>培养中</td></tr>
+</tbody></table></div></div></div>
+<div class="csect" id="l3"><div class="st">每日花费 · 资金安排</div><div class="cc" sty="padding:10px;overflow-x:auto"><div class="tw"><table><thead><tr><th>类别</th><th>预算</th><th>已花费</th><th>剩余</th><th>占比</th></tr></thead><tbody>
+<tr><td ce>房租</td><td ce>¥1,500</td><td ce>¥1,500</td><td ce>¥0</td><td ce>100%</td></tr>
+<tr><td ce>餐饮</td><td ce>¥1,200</td><td ce>¥680</td><td ce>¥520</td><td ce>57%</td></tr>
+<tr><td ce>交通</td><td ce>¥300</td><td ce>¥120</td><td ce>¥180</td><td ce>40%</td></tr>
+<tr><td ce>购物</td><td ce>¥500</td><td ce>¥230</td><td ce>¥270</td><td ce>46%</td></tr>
+<tr><td ce>娱乐</td><td ce>¥300</td><td ce>¥100</td><td ce>¥200</td><td ce>33%</td></tr>
+<tr><td ce>学习</td><td ce>¥300</td><td ce>¥80</td><td ce>¥220</td><td ce>27%</td></tr>
+<tr><td ce>医疗保养</td><td ce>¥600</td><td ce>¥350</td><td ce>¥250</td><td ce>58%</td></tr>
+<tr><td ce>其他</td><td ce>¥300</td><td ce>¥90</td><td ce>¥210</td><td ce>30%</td></tr>
+</tbody></table></div><div sty="margin-top:8px;text-align:center;font-size:0.6rem;color:var(--t3)">点击单元格直接编辑 · 自动保存</div></div></div>
+<div class="csect" id="l4"><div class="st">每月计划</div><div class="cc" sty="padding:10px;overflow-x:auto"><div class="tw"><table id="monthPlanTbl"><thead><tr><th>日期</th><th>计划内容</th><th>完成</th></tr></thead><tbody>
+<tr><td ce>7/1</td><td ce>整理产品资料</td><td ce>✅</td></tr>
+<tr><td ce>7/2</td><td ce>更新TikTok客户清单</td><td ce>✅</td></tr>
+<tr><td ce>7/5</td><td ce>完成宣传PPT初稿</td><td ce>✅</td></tr>
+<tr><td ce>7/8</td><td ce>瘦到100斤进度检查</td><td ce>❌</td></tr>
+<tr><td ce>7/10</td><td ce>读完一本书</td><td ce>❌</td></tr>
+<tr><td ce>7/15</td><td ce>发布3条自媒体内容</td><td ce>❌</td></tr>
+</tbody></table></div><button class="tgb" sty="margin-top:8px" onclick="(function(){var t=document.querySelector('#monthPlanTbl tbody');var r=t.insertRow();for(var i=0;i<3;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加计划</button></div><div class="cc" sty="padding:12px"><div sty="display:flex;gap:16px;font-size:0.7rem;color:var(--t2)"><span>完成率: <strong sty="color:var(--a)">50%</strong></span><span>已完成: <strong sty="color:#4a8c5c">3</strong></span><span>未完成: <strong sty="color:#C0392B">3</strong></span></div><div sty="margin-top:8px;height:6px;background:var(--b);border-radius:2px;overflow:hidden"><div sty="height:100%;width:50%;background:#4a8c5c;border-radius:2px"></div></div></div></div>
+<div class="csect" id="l5"><div class="st">饮食推荐</div><div class="cc" sty="padding:10px;overflow-x:auto"><div class="tw"><table><thead><tr><th>日期</th><th>早餐</th><th>午餐</th><th>晚餐</th><th>预估花费</th><th>营养方向</th></tr></thead><tbody>
+<tr><td ce>7/1</td><td ce>燕麦蓝莓</td><td ce>鸡胸肉沙拉</td><td ce>清蒸鱼+西兰花</td><td ce>¥35</td><td ce>高蛋白低脂</td></tr>
+<tr><td ce>7/2</td><td ce>全麦面包+鸡蛋</td><td ce>牛肉糙米饭</td><td ce>番茄豆腐汤</td><td ce>¥40</td><td ce>高蛋白养胃</td></tr>
+<tr><td ce>7/3</td><td ce>杂粮粥+坚果</td><td ce>虾仁芦笋</td><td ce>菌菇鸡肉汤</td><td ce>¥38</td><td ce>低糖高纤</td></tr>
+<tr><td ce>7/4</td><td ce>酸奶+水果</td><td ce>三文鱼沙拉</td><td ce>蒸蛋+青菜</td><td ce>¥42</td><td ce>低油养胃</td></tr>
+<tr><td ce>7/5</td><td ce>豆浆+包子</td><td ce>番茄牛肉</td><td ce>清炒时蔬</td><td ce>¥36</td><td ce>高蛋白</td></tr>
+<tr><td ce>7/6</td><td ce>小米粥+蛋</td><td ce>烤鸡胸+藜麦</td><td ce>冬瓜排骨汤</td><td ce>¥40</td><td ce>养胃低脂</td></tr>
+<tr><td ce>7/7</td><td ce>牛奶+燕麦</td><td ce>豆腐煲</td><td ce>清蒸鲈鱼+菠菜</td><td ce>¥45</td><td ce>高蛋白低糖</td></tr>
+</tbody></table></div><button class="tgb" sty="margin-top:8px" onclick="(function(){var t=this.closest('.cc').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<6;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button></div></div>
+<div class="csect" id="l6"><div class="st">每日复盘</div><div class="cc" sty="padding:12px"><div sty="display:flex;flex-direction:column;gap:6px;max-height:500px;overflow-y:auto">
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.10.29 · 如何打破无激情阶段</div><div sty="font-size:0.72rem">公司和老板都不满意，但内心毫无波澜。问题是我没有其他收入来源，需要副业而不是指望公司给成长。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.10.30 · 产品问题处理</div><div sty="font-size:0.72rem">学会从根本了解一件事，用策略方案解决而不是焦虑。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.11.04 · 分析自我</div><div sty="font-size:0.72rem">创业比上班更严格，不上班不等于不工作。频繁换工作不可怕，关键是复盘。老板是资源提供者，我在给自己的人生打工。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.11.05 · 复盘心境</div><div sty="font-size:0.72rem">两年都在焦虑无意义，但回头看一切困难都克服了。我已经是小时候想成为的样子。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.11.06 · 婚姻观</div><div sty="font-size:0.72rem">婚姻需要共同经营。先以自我为中心，把自己活成光才能吸引人。不要因结婚而结婚。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.11.07 · 找到天赋</div><div sty="font-size:0.72rem">不要找有热情的（热情会消耗），要找天赋点。找产品、画画唱歌时容易达到心流。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.11.13 · 照顾自己感受</div><div sty="font-size:0.72rem">更确定不喜欢医药代表的销售模式。生命短暂，没必要一直处于不舒服中。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.11.19 · 提出离职</div><div sty="font-size:0.72rem">和杨总深谈后醒悟：我一直困在过程思维里，而不是结果思维。情绪最没必要。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.11.28 · 那些无法度过的事</div><div sty="font-size:0.72rem">从怕考不上初中→压线高中→贷款大专→实习内耗→分手低谷，每一件过不去的坎都过去了。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.12.08 · 掌控情绪</div><div sty="font-size:0.72rem">学会分析对方目的而不是深陷情绪。意识到有钱才能不纠结。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.12.12 · 不焦虑未发生</div><div sty="font-size:0.72rem">26岁想通了婚姻本质。从积极角度看就不会遗憾。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.12.23 · 日落感悟</div><div sty="font-size:0.72rem">地铁看到日落唤醒童年记忆。原来每一天都有意义。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2025.12.28 · 人生主题</div><div sty="font-size:0.72rem">想明白家庭、婚姻、事业。最好的选择是不在瑞金，在喜欢的城市拼技能。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2026.04.13 · 目标生活</div><div sty="font-size:0.72rem">改名成功、学车退费抗争成功、驾照一把过。确认目标：采购→事业编→自媒体。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2026.05.03 · 苦难是幸福</div><div sty="font-size:0.72rem">回望26年：猥亵、同学跳楼、高考落榜、负债、爷爷去世、职场背刺…比想象中坚强。预感今年后将一帆风顺。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2026.06 · 搬家觉醒</div><div sty="font-size:0.72rem">1500大阳台房超幸运。工作上手业务，尝试创业者心态。</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:8px"><div sty="font-size:0.6rem;color:var(--t3)">2026.07 · 工作节奏</div><div sty="font-size:0.72rem">改PPT对账中找到节奏。瘦到100斤+穿搭提升计划启动。</div></div>
+</div></div></div>
+<div class="csect" id="l7"><div class="st">每日心情</div><div class="cc" sty="padding:10px;overflow-x:auto"><div class="tw"><table style="font-size:0.65rem"><thead><tr><th sty="color:var(--a)">日</th><th>1月</th><th>2月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th></tr></thead><tbody>
+<tr><td sty="color:var(--a)">1</td><td>😐平静</td><td>😐平静</td><td></td><td>😊开心</td><td>😰焦虑</td><td>😰焦虑</td></tr>
+<tr><td sty="color:var(--a)">2</td><td>😐平静</td><td></td><td></td><td>😐平静</td><td>😐平静</td><td>😰焦虑</td></tr>
+<tr><td sty="color:var(--a)">3</td><td>😐平静</td><td></td><td></td><td>😐平静</td><td>😠生气</td><td>😠生气</td></tr>
+<tr><td sty="color:var(--a)">4</td><td>😊开心</td><td></td><td></td><td>😐平静</td><td>😐平静</td><td>😠生气</td></tr>
+<tr><td sty="color:var(--a)">5</td><td>😐平静</td><td></td><td></td><td>😐平静</td><td>😐平静</td><td>😐平静</td></tr>
+<tr><td sty="color:var(--a)">6</td><td>😊开心</td><td></td><td>😊开心</td><td>😐平静</td><td>😐平静</td><td>😊开心</td></tr>
+<tr><td sty="color:var(--a)">7</td><td>😰焦虑</td><td></td><td></td><td>😐平静</td><td>😊开心</td><td>😊开心</td></tr>
+<tr><td sty="color:var(--a)">10</td><td>😐平静</td><td></td><td>😐平静</td><td>😊开心</td><td>😐平静</td><td></td></tr>
+<tr><td sty="color:var(--a)">15</td><td>😐平静</td><td></td><td>😐平静</td><td>😐平静</td><td>😊开心</td><td></td></tr>
+<tr><td sty="color:var(--a)">20</td><td>😰焦虑</td><td></td><td>😐平静</td><td>😊开心</td><td>😐平静</td><td></td></tr>
+<tr><td sty="color:var(--a)">25</td><td>😐平静</td><td></td><td>😐平静</td><td>😐平静</td><td>😐平静</td><td></td></tr>
+<tr><td sty="color:var(--a)">27</td><td>😐平静</td><td></td><td>😊开心</td><td>😐平静</td><td>😐平静</td><td></td></tr>
+</tbody></table></div><div sty="display:flex;gap:12px;margin-top:8px;font-size:0.6rem;flex-wrap:wrap"><span>😊 开心: <strong sty="color:var(--a)">6</strong></span><span>😐 平静: <strong sty="color:var(--a)">20</strong></span><span>😠 生气: <strong sty="color:#C0392B">2</strong></span><span>😰 焦虑: <strong>5</strong></span></div></div></div>
+<div class="csect" id="l8"><div class="st">年度复盘</div>
+<div class="cc" sty="padding:12px"><div sty="font-size:0.72rem;color:var(--t);margin-bottom:8px">2025年：痛苦内耗的一年</div><div class="tw"><table><thead><tr><th>维度</th><th>计划</th><th>完成</th></tr></thead><tbody>
+<tr><td sty="color:var(--a)">身心健康</td><td ce>早睡早起/减到100斤/情绪稳定</td><td ce>无严重内耗</td></tr>
+<tr><td sty="color:var(--a)">学习成长</td><td ce>英语/钢琴/画画</td><td ce>钢琴学会一点</td></tr>
+<tr><td sty="color:var(--a)">全年目标</td><td ce>还清欠款/拔智齿/考驾照</td><td ce>✅全部完成</td></tr>
+</tbody></table></div></div>
+<div class="cc" sty="padding:14px"><div class="st" sty="font-size:0.82rem;margin-bottom:8px">KISS 复盘</div><div sty="display:flex;flex-direction:column;gap:6px">
+<div sty="padding-left:12px;border-left:2px solid #4a8c5c;padding-bottom:6px"><div sty="font-size:0.7rem;font-weight:500;color:#4a8c5c">保持</div><div sty="font-size:0.7rem;color:var(--t2)">情绪调节；保持高能量；勇敢开口</div></div>
+<div sty="padding-left:12px;border-left:2px solid #d4a017;padding-bottom:6px"><div sty="font-size:0.7rem;font-weight:500;color:#d4a017">改进</div><div sty="font-size:0.7rem;color:var(--t2)">情绪控制；不过于敏感猜想</div></div>
+<div sty="padding-left:12px;border-left:2px solid #C0392B;padding-bottom:6px"><div sty="font-size:0.7rem;font-weight:500;color:#C0392B">停止</div><div sty="font-size:0.7rem;color:var(--t2)">不因心情阻碍做事；不内耗；不做面销求人工作</div></div>
+<div sty="padding-left:12px;border-left:2px solid var(--a);padding-bottom:6px"><div sty="font-size:0.7rem;font-weight:500;color:var(--a)">开始</div><div sty="font-size:0.7rem;color:var(--t2)">练习专注力；每日计划；不断学习</div></div>
+</div></div>
+<div class="cc" sty="padding:14px"><div class="st" sty="font-size:0.82rem;margin-bottom:8px">五个深刻领悟</div><div sty="display:flex;flex-direction:column;gap:6px">
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:6px"><div sty="font-size:0.7rem;color:var(--t)">1. 工作中不用情绪占上风，领导的话先附和</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:6px"><div sty="font-size:0.7rem;color:var(--t)">2. 对家人朋友不要太强情感依赖，找到自己生活的主体</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:6px"><div sty="font-size:0.7rem;color:var(--t)">3. 不要太敏感太在乎别人，知道自己要成为什么样的人</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:6px"><div sty="font-size:0.7rem;color:var(--t)">4. 不要害怕选择，面临任何事情一定有解决办法</div></div>
+<div sty="padding-left:12px;border-left:1px solid var(--b);padding-bottom:6px"><div sty="font-size:0.7rem;color:var(--t)">5. 不要后悔当初没选的路及想太遥远的未来</div></div>
+</div></div>
+<div class="cc" sty="padding:12px"><div sty="display:flex;flex-direction:column;gap:4px;font-size:0.7rem;color:var(--t2)"><span>📊 愿望完成率: <strong sty="color:var(--a)">30%</strong> (7/23)</span><span>💡 记录复盘条目: <strong sty="color:var(--a)">17</strong> 条</span><span>🎯 年度计划完成度: <strong sty="color:var(--a)">85%</strong></span></div></div></div>
+</div></div></div>
 
-<!-- ===== READING ===== -->
-<div class="page" id="p-reading">
-  <button class="back-home" data-home>← 首页</button>
-  <div class="cp-layout">
-    <div class="cp-sidebar">
-      <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">读书清单</span></div>
-      <div class="sb-item active" data-t="r-all"><span>▸</span>全部书籍</div>
-      <div class="sb-item" data-t="r-note"><span>✎</span>笔记整理</div>
-    </div>
-    <div class="cp-main">
-      <div class="tb-group">
-        <button class="tb-btn" data-ai="reading">✏️ 修改本页</button>
-        <button class="tb-btn" data-file="reading">📁 添加文件</button>
-      </div>
-      <div class="cp-section active" id="r-all">
-        <div class="sec-title">BOOK LIST</div>
-        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
-          <select id="bkFilter" style="padding:3px 8px;background:var(--bg);border:1px solid var(--border);color:var(--accent);font-size:0.65rem;outline:none;cursor:pointer;font-family:'Noto Serif SC',serif">
-            <option value="all">全部书籍</option>
-            <option value="reading">在读</option>
-            <option value="done">已读完</option>
-          </select>
-          <input type="date" id="noteDate" style="padding:3px 8px;background:var(--bg);border:1px solid var(--border);color:var(--accent);font-size:0.65rem;outline:none;font-family:'Noto Serif SC',serif" placeholder="按日期筛选">
-        </div>
-        <div class="bk-g" id="bkGrid">
-          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('人类简史')"><div class="bk-cv" style="background:linear-gradient(135deg,#667eea,#764ba2)">H</div><div class="bk-t">人类简史</div><div class="bk-a">[以] 尤瓦尔·赫拉利</div><div class="bk-p"><div class="f" style="width:85%"></div></div><div class="bk-pl"><span>85%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">认知革命使智人能够大规模协作...</div></div>
-          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('设计心理学')"><div class="bk-cv" style="background:linear-gradient(135deg,#f093fb,#f5576c)">DK</div><div class="bk-t">设计心理学</div><div class="bk-a">[美] 唐纳德·诺曼</div><div class="bk-p"><div class="f" style="width:62%"></div></div><div class="bk-pl"><span>62%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">好设计不需要用户思考——示能、能指、映射、反馈</div></div>
-          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('思考快与慢')"><div class="bk-cv" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">S</div><div class="bk-t">思考，快与慢</div><div class="bk-a">[以] 丹尼尔·卡尼曼</div><div class="bk-p"><div class="f" style="width:40%"></div></div><div class="bk-pl"><span>40%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">系统1和系统2——快思考与慢思考...</div></div>
-          <div class="c-card bk-c" data-status="done" onclick="showBookNotes('纳瓦尔宝典')"><div class="bk-cv" style="background:linear-gradient(135deg,#fa709a,#fee140)">N</div><div class="bk-t">纳瓦尔宝典</div><div class="bk-a">[美] 埃里克·乔根森</div><div class="bk-p"><div class="f" style="width:100%"></div></div><div class="bk-pl"><span>100%</span><span>已读完</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">财富=专长×杠杆×责任感。把自己产品化。</div></div>
-          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('故事力')"><div class="bk-cv" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">ST</div><div class="bk-t">故事力</div><div class="bk-a">[中] 高琳</div><div class="bk-p"><div class="f" style="width:30%"></div></div><div class="bk-pl"><span>30%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">用故事思维沟通——讲故事比讲道理更有效</div></div>
-          <div class="c-card bk-c" data-status="reading" onclick="showBookNotes('硅谷增长黑客')"><div class="bk-cv" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">S2</div><div class="bk-t">硅谷增长黑客</div><div class="bk-a">[美] 埃利斯·布朗</div><div class="bk-p"><div class="f" style="width:18%"></div></div><div class="bk-pl"><span>18%</span><span>在读</span></div><div style="font-size:0.55rem;color:var(--txt3);margin-top:4px">AARRR模型——获取、激活、留存、推荐、收入</div></div>
-        </div>
-      </div>
-      <div class="cp-section" id="r-note">
-        <div class="sec-title">NOTES</div>
-        <div class="c-card" style="padding:14px">
-          <div class="tl" id="bookNotes">
-            <div class="tl-i"><div class="tt">人类简史</div><div class="tx">认知革命使智人能够大规模协作，这是从动物到上帝的转折点。</div></div>
-            <div class="tl-i"><div class="tt">设计心理学</div><div class="tx">好的设计不需要用户思考——示能、能指、映射、反馈四要素。</div></div>
-            <div class="tl-i"><div class="tt">纳瓦尔宝典</div><div class="tx">财富=专长×杠杆×责任感。把自己产品化。</div></div>
-          </div>
-        </div>
-        <div style="text-align:center;margin-top:10px"><button class="wr-btn" id="wrBtn">📖 打开微信读书</button></div>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="p" id="pgHr"><div class="bh" h>← 首页</div>
+<div class="cl"><div class="cs"><div class="csh"><div class="csb" h>←</div><div class="cst">人力资源</div></div>
+<div class="si act" t="h1"><span>▸</span>团队成员</div></div>
+<div class="cm">
+<div class="tg"><div class="tgb" ai="hr">✏️ 修改本页</div><div class="tgb" f="hr">📁 添加文件</div></div>
+<div class="csect act" id="h1"><div class="st">团队成员</div>
+<div class="cc" sty="padding:10px"><div class="tw"><table><thead><tr><th>姓名</th><th>岗位</th><th>状态</th></tr></thead><tbody>
+<tr><td ce>杨梦沄</td><td ce>业务助理</td><td ce>在职</td></tr>
+<tr><td ce>（待补充）</td><td ce>外贸业务员</td><td ce>招聘中</td></tr>
+</tbody></table></div></div></div></div></div></div>
 
-<!-- ===== LIFE REVIEW ===== -->
-<div class="page" id="p-life">
-  <button class="back-home" data-home>← 首页</button>
-  <div class="cp-layout">
-    <div class="cp-sidebar">
-      <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">人生复盘</span></div>
-      <div class="sb-item active" data-t="l-wish"><span>☆</span>人生愿望清单</div>
-      <div class="sb-item" data-t="l-spend"><span>￥</span>每日花费</div>
-      <div class="sb-item" data-t="l-plan"><span>📅</span>每月计划</div>
-      <div class="sb-item" data-t="l-diet"><span>🥗</span>每日饮食推荐</div>
-      <div class="sb-item" data-t="l-daily"><span>◈</span>每日复盘</div>
-      <div class="sb-item" data-t="l-mood"><span>♥</span>每日心情</div>
-      <div class="sb-item" data-t="l-year"><span>◉</span>年度复盘</div>
-    </div>
-    <div class="cp-main">
-      <div class="tb-group">
-        <button class="tb-btn" data-ai="life">✏️ 修改本页</button>
-        <button class="tb-btn" data-file="life">📁 添加文件</button>
-      </div>
+<div class="p" id="pgClients"><div class="bh" h>← 首页</div>
+<div class="cl"><div class="cs"><div class="csh"><div class="csb" h>←</div><div class="cst">客户资料</div></div>
+<div class="si act" t="c1"><span>▸</span>客户列表</div></div>
+<div class="cm">
+<div class="tg"><div class="tgb" ai="clients">✏️ 修改本页</div><div class="tgb" f="clients">📁 添加文件</div></div>
+<div class="csect act" id="c1"><div class="st">客户列表</div>
+<div class="cc" sty="padding:10px"><div class="tw"><table><thead><tr><th>名称</th><th>联系人</th><th>产品</th><th>状态</th></tr></thead><tbody>
+<tr><td ce>康恩萃药业</td><td ce>张经理</td><td ce>软糖/口服液</td><td ce>合作中</td></tr>
+<tr><td ce>海外A客户</td><td ce>John</td><td ce>VC软糖</td><td ce>合作中</td></tr>
+</tbody></table></div></div></div></div></div></div>
 
-      <div class="cp-section active" id="l-ov">
-        <div class="sec-title">概览</div>
-        <div class="life-g">
-          <div class="c-card life-c"><div class="ln">26</div><div class="ll">当前年龄</div></div>
-          <div class="c-card life-c"><div class="ln">∞</div><div class="ll">可能性</div></div>
-        </div>
-        <div class="sec-title" style="margin-top:16px">个人经历</div>
-        <div class="c-card" style="padding:14px">
-          <div class="tl">
-            <div class="tl-i"><div class="tt">2026 · 自然元素</div><div class="tx">外贸业务助理，保健品OEM销售支持</div></div>
-            <div class="tl-i"><div class="tt">2024-2026 · 器械销售</div><div class="tx">开拓5家公立医院，业务从2万增至200余万</div></div>
-            <div class="tl-i"><div class="tt">2023-2024 · 营销HRBP</div><div class="tx">招聘完成率100%，入职124人，搭建培训体系</div></div>
-            <div class="tl-i"><div class="tt">2022 · 叮当快药店员</div><div class="tx">药品零售经验，独立运营门店</div></div>
-          </div>
-        </div>
-      </div>
+<div class="p" id="pgTiktok"><div class="bh" h>← 首页</div>
+<div class="cl"><div class="cs"><div class="csh"><div class="csb" h>←</div><div class="cst">TikTok</div></div>
+<div class="si act" t="k1"><span>▸</span>客户查询</div></div>
+<div class="cm">
+<div class="tg"><div class="tgb" ai="tiktok">✏️ 修改本页</div><div class="tgb" f="tiktok">📁 添加文件</div></div>
+<div class="csect act" id="k1"><div class="st">客户查询</div><div class="es"><div class="eic">🔍</div><p>FastMoss 数据查询</p></div></div></div></div></div>
 
-      <!-- 人生愿望清单 (active) -->
-      <div class="cp-section active" id="l-wish">
-        <div class="sec-title">人生愿望清单</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <div class="tb-wrap">
-            <table>
-              <thead><tr><th>愿望内容</th><th>目标时间</th><th>完成状态</th></tr></thead>
-              <tbody>
-                <tr><td contenteditable>拔智齿</td><td contenteditable>2025</td><td contenteditable>✅ 已全部完成</td></tr>
-                <tr><td contenteditable>约拍/拍黑暗千金风</td><td contenteditable>2025-26</td><td contenteditable>✅ AI生成</td></tr>
-                <tr><td contenteditable>独自出国/坐飞机</td><td contenteditable>2025-26</td><td contenteditable>✅ 去了香港</td></tr>
-                <tr><td contenteditable>参加不同体验课</td><td contenteditable>2025</td><td contenteditable>✅ 钢琴/射箭/网球</td></tr>
-                <tr><td contenteditable>拥有工作室或小店</td><td contenteditable>长期</td><td contenteditable>❌ 药膳药食方向</td></tr>
-                <tr><td contenteditable>考驾照</td><td contenteditable>2025</td><td contenteditable>✅ 科目一已过</td></tr>
-                <tr><td contenteditable>有一台车</td><td contenteditable>长期</td><td contenteditable>❌</td></tr>
-                <tr><td contenteditable>买属于自己的房子</td><td contenteditable>长期</td><td contenteditable>❌</td></tr>
-                <tr><td contenteditable>存款到100w</td><td contenteditable>长期</td><td contenteditable>❌ 目前两万</td></tr>
-                <tr><td contenteditable>每月保养一千</td><td contenteditable>2025</td><td contenteditable>✅ 花一万保养</td></tr>
-                <tr><td contenteditable>25年还清欠款</td><td contenteditable>2025</td><td contenteditable>✅ 已还清</td></tr>
-                <tr><td contenteditable>有一门技能</td><td contenteditable>长期</td><td contenteditable>❌ 钢琴培养中</td></tr>
-                <tr><td contenteditable>减肥到100斤/塑形</td><td contenteditable>2025</td><td contenteditable>❌ 差14斤</td></tr>
-                <tr><td contenteditable>成为气质型女</td><td contenteditable>长期</td><td contenteditable>❌ 培养中</td></tr>
-                <tr><td contenteditable>每月读一本书</td><td contenteditable>2025</td><td contenteditable>✅ 已读完12本</td></tr>
-                <tr><td contenteditable>持续更新自媒体</td><td contenteditable>2026</td><td contenteditable>✅ 正在进行</td></tr>
-                <tr><td contenteditable>学会一门外语</td><td contenteditable>长期</td><td contenteditable>❌ 英语初级阶段</td></tr>
-                <tr><td contenteditable>整理医疗器械资料</td><td contenteditable>长期</td><td contenteditable>❌ 小进展</td></tr>
-                <tr><td contenteditable>27岁有一个对象</td><td contenteditable>2027</td><td contenteditable>❌</td></tr>
-                <tr><td contenteditable>成为高情商大方自信人</td><td contenteditable>长期</td><td contenteditable>❌ 培养中</td></tr>
-                <tr><td contenteditable>改名字</td><td contenteditable>2025</td><td contenteditable>✅ 更名杨梦沄</td></tr>
-                <tr><td contenteditable>26年还清一万</td><td contenteditable>2026</td><td contenteditable>❌</td></tr>
-                <tr><td contenteditable>变白变漂亮有风格</td><td contenteditable>长期</td><td contenteditable>❌ 培养中</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<3;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加愿望</button></div>
-        </div>
-      </div>
-
-      <!-- 每日花费 -->
-      <div class="cp-section" id="l-spend">
-        <div class="sec-title">每日花费 · 资金安排</div>
-        <div class="c-card" style="padding:8px">
-          <div class="sp-wrap" id="spMatrix"></div>
-          <div style="margin-top:6px;text-align:center;font-size:0.55rem;color:var(--txt3)">点空格直接输入 · 自动保存</div>
-        </div>
-      </div>
-
-      <!-- 每月计划 -->
-      <div class="cp-section" id="l-plan">
-        <div class="sec-title">每月计划</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <div class="tb-wrap">
-            <table id="monthPlanTbl">
-              <thead><tr><th>日期</th><th>计划内容</th><th>完成</th></tr></thead>
-              <tbody id="monthPlanBody"></tbody>
-            </table>
-          </div>
-          <div style="margin-top:8px"><button class="tb-btn" onclick="genMonthPlan()">📅 生成本月计划</button></div>
-        </div>
-        <div class="c-card" style="padding:12px">
-          <div class="sec-title2">完成统计</div>
-          <div style="display:flex;gap:16px;font-size:0.72rem;color:var(--txt2)">
-            <span>完成率: <strong id="mpRate" style="color:var(--accent)">0%</strong></span>
-            <span>已完成: <strong id="mpDone" style="color:#4a8c5c">0</strong></span>
-            <span>未完成: <strong id="mpUndone" style="color:#C0392B">0</strong></span>
-          </div>
-          <div style="margin-top:8px;height:8px;background:var(--border);border-radius:0">
-            <div id="mpBar" style="height:100%;width:0%;background:#4a8c5c;transition:width 0.5s;border-radius:0"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 每日饮食推荐 -->
-      <div class="cp-section" id="l-diet">
-        <div class="sec-title">每日饮食推荐</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <div class="tb-wrap">
-            <table>
-              <thead><tr><th>日期</th><th>早餐</th><th>午餐</th><th>晚餐</th><th>预估花费</th><th>营养方向</th></tr></thead>
-              <tbody>
-                <tr><td contenteditable>7/1</td><td contenteditable>燕麦蓝莓</td><td contenteditable>鸡胸肉沙拉</td><td contenteditable>清蒸鱼+西兰花</td><td contenteditable>¥35</td><td contenteditable>高蛋白低脂</td></tr>
-                <tr><td contenteditable>7/2</td><td contenteditable>全麦面包+鸡蛋</td><td contenteditable>牛肉糙米饭</td><td contenteditable>番茄豆腐汤</td><td contenteditable>¥40</td><td contenteditable>高蛋白养胃</td></tr>
-                <tr><td contenteditable>7/3</td><td contenteditable>杂粮粥+坚果</td><td contenteditable>虾仁芦笋</td><td contenteditable>菌菇鸡肉汤</td><td contenteditable>¥38</td><td contenteditable>低糖高纤</td></tr>
-                <tr><td contenteditable>7/4</td><td contenteditable>酸奶+水果</td><td contenteditable>三文鱼沙拉</td><td contenteditable>蒸蛋+青菜</td><td contenteditable>¥42</td><td contenteditable>低油养胃</td></tr>
-                <tr><td contenteditable>7/5</td><td contenteditable>豆浆+包子</td><td contenteditable>番茄牛肉</td><td contenteditable>清炒时蔬</td><td contenteditable>¥36</td><td contenteditable>高蛋白</td></tr>
-                <tr><td contenteditable>7/6</td><td contenteditable>小米粥+蛋</td><td contenteditable>烤鸡胸+藜麦</td><td contenteditable>冬瓜排骨汤</td><td contenteditable>¥40</td><td contenteditable>养胃低脂</td></tr>
-                <tr><td contenteditable>7/7</td><td contenteditable>牛奶+燕麦</td><td contenteditable>豆腐煲</td><td contenteditable>清蒸鲈鱼+菠菜</td><td contenteditable>¥45</td><td contenteditable>高蛋白低糖</td></tr>
-                <tr><td contenteditable>7/8</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable>7/9</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable>7/10</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable>7/11</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable>7/12</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable>7/13</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable>7/14</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable>7/15</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable>待规划</td><td contenteditable></td><td contenteditable></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<6;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button></div>
-        </div>
-      </div>
-
-      <!-- 每日复盘 -->
-      <div class="cp-section" id="l-daily">
-        <div class="sec-title">每日复盘</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <div class="sec-title2">今日复盘填写</div>
-          <div class="tb-wrap">
-            <table>
-              <thead><tr><th>日期</th><th>今日事项</th><th>收获</th><th>待改进</th></tr></thead>
-              <tbody>
-                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-                <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div style="margin-top:8px"><button class="tb-btn" onclick="(function(){var t=this.closest('.c-card').querySelector('table tbody');var r=t.insertRow();for(var i=0;i<4;i++){var c=r.insertCell();c.contentEditable='true';c.textContent='';}}).call(this)">➕ 添加行</button></div>
-        </div>
-        <div class="sec-title2" style="margin-top:16px">历史复盘记录</div>
-        <div class="c-card" style="padding:14px">
-          <div class="tl">
-            <div class="tl-i"><div class="tt">2025.10.29 · 如何打破无激情阶段</div><div class="tx">公司和老板都不满意，但我内心毫无波澜。问题是我没有其他收入来源，需要副业</div></div>
-            <div class="tl-i"><div class="tt">2025.10.30 · 产品问题处理</div><div class="tx">学会从根本了解一件事，用策略方案解决而不是焦虑</div></div>
-            <div class="tl-i"><div class="tt">2025.11.04 · 分析自我</div><div class="tx">创业比上班更严格，不上班不等于不工作。频繁换工作不可怕，关键是复盘</div></div>
-            <div class="tl-i"><div class="tt">2025.11.05 · 复盘2024/2025心境</div><div class="tx">两年都在焦虑无意义，但回头看一切困难都克服了</div></div>
-            <div class="tl-i"><div class="tt">2025.11.06 · 婚姻观</div><div class="tx">婚姻需要共同经营。先以自我为中心，把自己活成光才能吸引人</div></div>
-            <div class="tl-i"><div class="tt">2025.11.07 · 如何找到天赋</div><div class="tx">不要找有热情的（热情会消耗），要找天赋点</div></div>
-            <div class="tl-i"><div class="tt">2025.11.13 · 好好照顾自己感受</div><div class="tx">更确定不喜欢医药代表的销售模式。生命短暂</div></div>
-            <div class="tl-i"><div class="tt">2025.11.19 · 提出离职</div><div class="tx">向老板提离职，醒悟我一直困在过程思维里</div></div>
-            <div class="tl-i"><div class="tt">2025.11.28 · 那些觉得无法度过的事</div><div class="tx">每件过不去的坎都过去了</div></div>
-            <div class="tl-i"><div class="tt">2025.12.08 · 掌控情绪</div><div class="tx">学会分析对方目的而不是深陷情绪</div></div>
-            <div class="tl-i"><div class="tt">2025.12.12 · 不要焦虑未发生</div><div class="tx">人只要在合适年龄做合适的事</div></div>
-            <div class="tl-i"><div class="tt">2025.12.23 · 日落感悟</div><div class="tx">地铁看到日落唤醒童年记忆</div></div>
-            <div class="tl-i"><div class="tt">2025.12.28 · 人生主题</div><div class="tx">想明白家庭婚姻事业</div></div>
-            <div class="tl-i"><div class="tt">2026.04.13 · 目标生活</div><div class="tx">改名成功、驾照一把过</div></div>
-            <div class="tl-i"><div class="tt">2026.05.03 · 苦难是幸福</div><div class="tx">回望26年比想象中坚强</div></div>
-            <div class="tl-i"><div class="tt">2026.06 · 搬家觉醒</div><div class="tx">1500大阳台房超幸运</div></div>
-            <div class="tl-i"><div class="tt">2026.07 · 工作节奏</div><div class="tx">改PPT对账中找到节奏</div></div>
-          </div>
-        </div>
-        <div class="c-card" style="padding:12px">
-          <div class="sec-title2">周/月汇总</div>
-          <div style="font-size:0.68rem;color:var(--txt2)">周汇总: 已完成 <strong>0</strong> 项, 待改进 <strong>0</strong> 项</div>
-          <div style="font-size:0.68rem;color:var(--txt2);margin-top:4px">月汇总: 本月已完成 <strong>0</strong> 项, 平均收获率 <strong>0%</strong></div>
-        </div>
-      </div>
-
-      <!-- 每日心情 -->
-      <div class="cp-section" id="l-mood">
-        <div class="sec-title">每日心情</div>
-        <div class="c-card" style="padding:10px;overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse;font-size:0.62rem">
-            <thead><tr style="color:var(--txt3);border-bottom:1.5px solid var(--border)"><th style="padding:3px 5px">日</th><th style="padding:3px 5px">1月</th><th style="padding:3px 5px">2月</th><th style="padding:3px 5px">4月</th><th style="padding:3px 5px">5月</th><th style="padding:3px 5px">6月</th><th style="padding:3px 5px">7月</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:2px 5px;color:var(--accent)">1</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px">焦虑</td><td style="padding:2px 5px">焦虑</td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">2</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td><td style="padding:2px 5px"></td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">焦虑</td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">3</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td><td style="padding:2px 5px"></td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">生气</td><td style="padding:2px 5px">生气</td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">4</td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px"></td><td style="padding:2px 5px"></td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">生气</td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">5</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td><td style="padding:2px 5px"></td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">6</td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px"></td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">开心</td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">7</td><td style="padding:2px 5px">焦虑</td><td style="padding:2px 5px"></td><td style="padding:2px 5px"></td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px">开心</td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">10</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">15</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px"></td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">20</td><td style="padding:2px 5px">焦虑</td><td style="padding:2px 5px"></td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">25</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td></tr>
-              <tr><td style="padding:2px 5px;color:var(--accent)">27</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td><td style="padding:2px 5px">开心</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px">平静</td><td style="padding:2px 5px"></td></tr>
-            </tbody>
-          </table>
-          <div style="display:flex;gap:10px;margin-top:8px;font-size:0.6rem;flex-wrap:wrap">
-            <span>😊 开心: <strong id="moodHappy">0</strong></span>
-            <span>😐 平静: <strong id="moodCalm">0</strong></span>
-            <span>😠 生气: <strong id="moodAngry">0</strong></span>
-            <span>😰 焦虑: <strong id="moodAnxious">0</strong></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 年度复盘 -->
-      <div class="cp-section" id="l-year">
-        <div class="sec-title">年度复盘</div>
-        <div class="c-card" style="padding:14px">
-          <div class="sec-title2">2025 计划</div>
-          <table style="width:100%;border-collapse:collapse;font-size:0.68rem">
-            <thead><tr style="color:var(--txt3);font-size:0.6rem;border-bottom:1.5px solid var(--border)"><th style="padding:4px 6px;text-align:left">维度</th><th style="padding:4px 6px;text-align:left">计划</th><th style="padding:4px 6px;text-align:left">完成</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:3px 6px;color:var(--accent)">身心健康</td><td style="padding:3px 6px">早睡早起/减到100斤/情绪稳定</td><td style="padding:3px 6px">无严重内耗</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">学习成长</td><td style="padding:3px 6px">英语/钢琴/画画</td><td style="padding:3px 6px">钢琴学会一点</td></tr>
-              <tr><td style="padding:3px 6px;color:var(--accent)">全年目标</td><td style="padding:3px 6px">还清欠款/拔智齿/考驾照</td><td style="padding:3px 6px">✅全部完成</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="c-card" style="padding:14px">
-          <div class="sec-title2">KISS 复盘</div>
-          <div class="tl">
-            <div class="tl-i"><div class="tt">保持</div><div class="tx">情绪调节；高能量；勇敢开口</div></div>
-            <div class="tl-i"><div class="tt">改进</div><div class="tx">情绪控制；不过于敏感猜想</div></div>
-            <div class="tl-i"><div class="tt">停止</div><div class="tx">不因心情阻碍做事；不内耗；不做面销求人工作</div></div>
-            <div class="tl-i"><div class="tt">开始</div><div class="tx">练习专注力；每日计划；不断学习</div></div>
-          </div>
-        </div>
-        <div class="c-card" style="padding:14px">
-          <div class="sec-title2">五个领悟</div>
-          <div class="tl">
-            <div class="tl-i"><div class="tx">工作中不用情绪占上风，领导的话先附和</div></div>
-            <div class="tl-i"><div class="tx">对家人朋友不要太强情感依赖，找到自己生活的主体</div></div>
-            <div class="tl-i"><div class="tx">不要太敏感太在乎别人，知道自己要成为什么样的人</div></div>
-            <div class="tl-i"><div class="tx">不要害怕选择，面临任何事情一定有解决办法</div></div>
-            <div class="tl-i"><div class="tx">不要后悔当初没选的路及想太遥远的未来</div></div>
-          </div>
-        </div>
-        <div class="c-card" style="padding:12px">
-          <div class="sec-title2">自动汇总</div>
-          <div style="font-size:0.68rem;color:var(--txt2)">
-            <p>📊 愿望完成率: <strong>30%</strong> (7/23)</p>
-            <p>💡 记录复盘条目: <strong>17</strong> 条</p>
-            <p>🎯 年度计划完成度: <strong>85%</strong></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== HR ===== --><!-- ===== HR ===== -->
-<div class="page" id="p-hr">
-  <button class="back-home" data-home>← 首页</button>
-  <div class="cp-layout">
-    <div class="cp-sidebar">
-      <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">人力资源</span></div>
-      <div class="sb-item active" data-t="h-team"><span>▸</span>团队成员</div>
-      <div class="sb-item" data-t="h-recruit"><span>⚡</span>招聘进度</div>
-      <div class="sb-item" data-t="h-interview"><span>📅</span>面试安排</div>
-    </div>
-    <div class="cp-main">
-      <div class="tb-group">
-        <button class="tb-btn" data-ai="hr">✏️ 修改本页</button>
-        <button class="tb-btn" data-file="hr">📁 添加文件</button>
-      </div>
-      <div class="cp-section active" id="h-team">
-        <div class="sec-title">TEAM</div>
-        <div class="c-card" style="padding:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
-            <thead><tr style="color:var(--txt3);font-size:0.62rem;border-bottom:1.5px solid var(--border)"><th style="padding:6px 8px;text-align:left">姓名</th><th style="padding:6px 8px;text-align:left">岗位</th><th style="padding:6px 8px;text-align:left">状态</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">杨梦沄</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">业务助理</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span style="color:var(--accent)">在职</span></td></tr>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">（待补充）</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">外贸业务员</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span style="color:#C0392B">招聘中</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="cp-section" id="h-recruit">
-        <div class="sec-title">RECRUITMENT</div>
-        <div class="c-card" style="padding:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
-            <thead><tr style="color:var(--txt3);font-size:0.62rem;border-bottom:1.5px solid var(--border)"><th style="padding:6px 8px;text-align:left">岗位</th><th style="padding:6px 8px;text-align:left">平台</th><th style="padding:6px 8px;text-align:left">简历</th><th style="padding:6px 8px;text-align:left">进度</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">外贸业务员</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">Boss直聘</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">12</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">初筛中</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="cp-section" id="h-interview">
-        <div class="sec-title">INTERVIEWS</div>
-        <div class="c-card" style="padding:20px;text-align:center;color:var(--txt3);font-size:0.78rem">暂无待面试安排</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== CLIENTS ===== -->
-<div class="page" id="p-clients">
-  <button class="back-home" data-home>← 首页</button>
-  <div class="cp-layout">
-    <div class="cp-sidebar">
-      <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">客户资料</span></div>
-      <div class="sb-item active" data-t="c-list"><span>▸</span>客户列表</div>
-      <div class="sb-item" data-t="c-record"><span>↻</span>合作记录</div>
-    </div>
-    <div class="cp-main">
-      <div class="tb-group">
-        <button class="tb-btn" data-ai="clients">✏️ 修改本页</button>
-        <button class="tb-btn" data-file="clients">📁 添加文件</button>
-      </div>
-      <div class="cp-section active" id="c-list">
-        <div class="sec-title">CLIENT LIST</div>
-        <div class="c-card" style="padding:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
-            <thead><tr style="color:var(--txt3);font-size:0.62rem;border-bottom:1.5px solid var(--border)"><th style="padding:6px 8px;text-align:left">名称</th><th style="padding:6px 8px;text-align:left">联系人</th><th style="padding:6px 8px;text-align:left">产品</th><th style="padding:6px 8px;text-align:left">状态</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">康恩萃药业</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">张经理</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">软糖/口服液</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span style="color:var(--accent)">合作中</span></td></tr>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">海外A客户</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">John</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">VC软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span style="color:var(--accent)">合作中</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="cp-section" id="c-record">
-        <div class="sec-title">COOPERATION</div>
-        <div class="c-card" style="padding:14px">
-          <div class="tl">
-            <div class="tl-i"><div class="tt">康恩萃 · 2026.06</div><div class="tx">Q2回款 ¥128,000</div></div>
-            <div class="tl-i"><div class="tt">海外A客户 · 2026.05</div><div class="tx">首单VC软糖 ¥49,600</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== TIKTOK ===== -->
-<div class="page" id="p-tiktok">
-  <button class="back-home" data-home>← 首页</button>
-  <div class="cp-layout">
-    <div class="cp-sidebar">
-      <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">TikTok</span></div>
-      <div class="sb-item active" data-t="tk-query"><span>▸</span>客户查询</div>
-      <div class="sb-item" data-t="tk-intent"><span>☆</span>意向客户</div>
-      <div class="sb-item" data-t="tk-partner"><span>◆</span>合作客户</div>
-      <div class="sb-item" data-t="tk-sales"><span>📊</span>销售数据</div>
-    </div>
-    <div class="cp-main">
-      <div class="tb-group">
-        <button class="tb-btn" data-ai="tiktok">✏️ 修改本页</button>
-        <button class="tb-btn" data-file="tiktok">📁 添加文件</button>
-      </div>
-      <div class="cp-section active" id="tk-query">
-        <div class="sec-title">CLIENT SEARCH</div>
-        <div class="c-card" style="padding:24px;text-align:center">
-          <p style="font-size:1.5rem;margin-bottom:8px;opacity:0.15">🔍</p>
-          <button class="tb-btn" id="fmBtn" style="font-size:0.72rem;padding:8px 24px">→ 前往 FastMoss 查询</button>
-          <p style="margin-top:6px;font-size:0.6rem;color:var(--txt3)">TikTok 数据分析平台</p>
-        </div>
-      </div>
-      <div class="cp-section" id="tk-intent">
-        <div class="sec-title">INTENT CLIENTS</div>
-        <div class="c-card" style="padding:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
-            <thead><tr style="color:var(--txt3);font-size:0.62rem;border-bottom:1.5px solid var(--border)"><th style="padding:6px 8px;text-align:left">客户</th><th style="padding:6px 8px;text-align:left">来源</th><th style="padding:6px 8px;text-align:left">意向</th><th style="padding:6px 8px;text-align:left">跟进</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">US Buyer A</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">TikTok DM</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">胶原蛋白软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span style="color:var(--accent)">跟进中</span></td></tr>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">UK Distributor</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">评论</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">VC软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span style="color:#60a5fa">已发报价</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="cp-section" id="tk-partner">
-        <div class="sec-title">PARTNER CLIENTS</div>
-        <div class="c-card" style="padding:12px">
-          <table style="width:100%;border-collapse:collapse;font-size:0.78rem">
-            <thead><tr style="color:var(--txt3);font-size:0.62rem;border-bottom:1.5px solid var(--border)"><th style="padding:6px 8px;text-align:left">客户</th><th style="padding:6px 8px;text-align:left">产品</th><th style="padding:6px 8px;text-align:left">首单</th><th style="padding:6px 8px;text-align:left">复购</th></tr></thead>
-            <tbody>
-              <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">US Buyer A</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">胶原蛋白软糖</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">$3,200</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">已复购2次</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="cp-section" id="tk-sales">
-        <div class="sec-title">TIKTOK SALES</div>
-        <div class="s4">
-          <div class="c-card s4c"><div class="s4l">本月线索</div><div class="s4v">38</div><span class="s4chg up">↑ 26%</span></div>
-          <div class="c-card s4c"><div class="s4l">成交</div><div class="s4v">4</div><span class="s4chg up">↑ 2</span></div>
-          <div class="c-card s4c"><div class="s4l">营收</div><div class="s4v">$8.2K</div><span class="s4chg up">↑ 18%</span></div>
-          <div class="c-card s4c"><div class="s4l">转化率</div><div class="s4v">10.5%</div><span class="s4chg up">↑ 3.2%</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<!-- ===== WORK PROGRESS ===== -->
-<div class="page" id="p-work">
-  <button class="back-home" data-home>← 首页</button>
-  <div class="cp-layout">
-    <div class="cp-sidebar">
-      <div class="sb-h"><button class="sb-back" data-home>←</button><span class="sb-title">工作进度</span></div>
-      <div class="sb-item active" data-t="w-proj"><span>▸</span>项目进度</div>
-      <div class="sb-item" data-t="w-todo"><span>☐</span>待办事项</div>
-    </div>
-    <div class="cp-main">
-      <div class="tb-group">
-        <button class="tb-btn" data-ai="work">✏️ 修改本页</button>
-        <button class="tb-btn" data-file="work">📁 添加文件</button>
-      </div>
-      <div class="cp-section active" id="w-proj">
-        <div class="sec-title">PROJECTS</div>
-        <div class="plist">
-          <div class="c-card pi"><div class="ph"><span class="pn">Q3 新品上市计划</span><span class="pp">75%</span></div><div class="pt"><div class="pf" style="width:75%"></div></div></div>
-          <div class="c-card pi"><div class="ph"><span class="pn">TikTok 客户开发</span><span class="pp">45%</span></div><div class="pt"><div class="pf" style="width:45%"></div></div></div>
-          <div class="c-card pi"><div class="ph"><span class="pn">产品宣传PPT制作</span><span class="pp">90%</span></div><div class="pt"><div class="pf" style="width:90%"></div></div></div>
-        </div>
-      </div>
-      <div class="cp-section" id="w-todo">
-        <div class="sec-title">TODO</div>
-        <div class="c-card todo" style="padding:14px">
-          <div class="ti"><input type="checkbox" id="wt1" checked><label for="wt1">整理康恩萃月底回款明细</label><span class="tt done">已完成</span></div>
-          <div class="ti"><input type="checkbox" id="wt2"><label for="wt2">回复客户询盘（胶原蛋白肽）</label><span class="tt urg">紧急</span></div>
-          <div class="ti"><input type="checkbox" id="wt3"><label for="wt3">更新7月销售数据汇总表</label><span class="tt nor">普通</span></div>
-          <div class="ti"><input type="checkbox" id="wt4"><label for="wt4">预约TikTok短视频拍摄</label><span class="tt nor">普通</span></div>
-          <div class="ti"><input type="checkbox" id="wt5"><label for="wt5">Boss直聘筛选外贸候选人</label><span class="tt urg">紧急</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="p" id="pgWork"><div class="bh" h>← 首页</div>
+<div class="cl"><div class="cs"><div class="csh"><div class="csb" h>←</div><div class="cst">工作进度</div></div>
+<div class="si act" t="w1"><span>▸</span>项目进度</div></div>
+<div class="cm">
+<div class="tg"><div class="tgb" ai="work">✏️ 修改本页</div><div class="tgb" f="work">📁 添加文件</div></div>
+<div class="csect act" id="w1"><div class="st">项目进度</div>
+<div sty="display:flex;flex-direction:column;gap:10px">
+<div class="cc" sty="padding:14px"><div sty="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span sty="font-weight:500;font-size:0.82rem">Q3 新品上市计划</span><span sty="font-size:0.7rem;color:var(--a)">75%</span></div><div sty="width:100%;height:5px;background:var(--b)"><div sty="height:100%;width:75%;background:var(--a)"></div></div></div>
+<div class="cc" sty="padding:14px"><div sty="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span sty="font-weight:500;font-size:0.82rem">TikTok 客户开发</span><span sty="font-size:0.7rem;color:var(--a)">45%</span></div><div sty="width:100%;height:5px;background:var(--b)"><div sty="height:100%;width:45%;background:var(--a)"></div></div></div>
+<div class="cc" sty="padding:14px"><div sty="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span sty="font-weight:500;font-size:0.82rem">产品宣传PPT</span><span sty="font-size:0.7rem;color:var(--a)">90%</span></div><div sty="width:100%;height:5px;background:var(--b)"><div sty="height:100%;width:90%;background:var(--a)"></div></div></div>
+</div></div></div></div></div>
 
 <script>
 (function(){
-'use strict';
+'use strict'; var E=[];
+window.onerror=function(m,s,l){E.push({m:m,l:l});return true;};
 
-// ===== 0. Error capture (must be first!) =====
-window.__errors = [];
-window.onerror = function(m,s,l){ window.__errors.push({m:m,l:l}); return true; };
+function t(m,tp){
+  var el=document.getElementById('_tt');
+  if(!el){el=document.createElement('div');el.id='_tt';el.className='toast';document.body.appendChild(el);}
+  el.textContent=m;el.className='toast '+(tp||'ok');
+  requestAnimationFrame(function(){el.classList.add('show');});
+  clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},3000);
+}
 
-// ===== Product Detail Functions =====
-function showProdDetail(type,name,client,p1,p2){
-  if(type==='need'){
-    document.getElementById('pNeedList').style.display='none';
-    document.getElementById('pNeedDetail').style.display='block';
-    document.getElementById('needProdName').textContent=name;
-    document.getElementById('needClient').textContent=client;
-    document.getElementById('needContact').textContent='待补充';
-    document.getElementById('needPri').textContent=p1;
-    document.getElementById('needStatus').textContent=p2;
-    switchProdTab('need',1);
-  } else {
-    document.getElementById('pOemList').style.display='none';
-    document.getElementById('pOemDetail').style.display='block';
-    document.getElementById('oemProdName').textContent=name;
-    document.getElementById('oemClient').textContent=client;
-    document.getElementById('oemSpec').textContent=p1;
-    document.getElementById('oemDelivery').textContent=p2;
-    document.getElementById('oemStatus').textContent='生产中';
-    switchProdTab('oem',1);
+function cf(m,cb){
+  var el=document.getElementById('_cf');
+  if(!el){
+    el=document.createElement('div');el.id='_cf';el.className='cfm';
+    el.innerHTML='<div class="cb"><p id="_cfm"></p><div class="cbb"><button class="cc" id="_cfn">取消</button><button class="co" id="_cfy">确定</button></div></div>';
+    document.body.appendChild(el);
+    document.getElementById('_cfn').onclick=function(){el.classList.remove('show');};
   }
-}
-function switchProdTab(type,num){
-  var t1=document.getElementById(type+'Tab1'),t2=document.getElementById(type+'Tab2');
-  var b1=document.getElementById(type+'tab1'),b2=document.getElementById(type+'tab2');
-  if(!t1||!t2) return;
-  t1.style.display=(num===1?'block':'none');
-  t2.style.display=(num===2?'block':'none');
-  if(b1) b1.className='tb-btn'+(num===1?' active':'');
-  if(b2) b2.className='tb-btn'+(num===2?' active':'');
+  document.getElementById('_cfm').textContent=m;
+  el.classList.add('show');
+  document.getElementById('_cfy').onclick=function(){el.classList.remove('show');if(cb)cb();};
 }
 
-// ===== Page Switching =====
-var pages = document.querySelectorAll('.page');
-function showPage(id){
-  pages.forEach(function(p){p.classList.remove('active')});
-  var t = document.getElementById(id);
-  if(t) t.classList.add('active');
-  window.scrollTo({top:0});
-}
+// Load y_edits for AI
+try{
+  var eds=JSON.parse(localStorage.getItem('y_edits')||'[]');
+  if(eds.length>0) console.log('📝 Pending edits:',eds.length);
+}catch(e){}
 
-try {
-document.querySelectorAll('[data-m]').forEach(function(el){
-  el.addEventListener('click',function(e){
-    e.preventDefault();
-    showPage('p-'+this.getAttribute('data-m'));
-  });
-});
-
-document.querySelectorAll('[data-home]').forEach(function(el){
-  el.addEventListener('click',function(){showPage('page-landing');});
-});
-} catch(e){ window.__errors.push({m:'Page Switching: '+e.message}); }
-
-// ===== Sidebar Tab Switching =====
-try {
-document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
-  item.addEventListener('click',function(){
-    var parent = this.closest('.cp-layout');
-    parent.querySelectorAll('.sb-item').forEach(function(s){s.classList.remove('active')});
-    this.classList.add('active');
-    var id = this.getAttribute('data-t');
-    parent.querySelectorAll('.cp-section').forEach(function(s){s.classList.remove('active')});
-    var target = document.getElementById(id);
-    if(target) target.classList.add('active');
-  });
-});
-} catch(e){ window.__errors.push({m:'Sidebar Tabs: '+e.message}); }
-
-// ===== Browser Modal =====
-(function(){
-  var bm = document.createElement('div'); bm.className='bm'; bm.id='bm';
-  bm.innerHTML='<div class="bm-h"><input id="bmUrl" placeholder="输入网址..." value="https://"><button id="bmGo">GO</button><button id="bmCl">✕</button></div><iframe id="bmIframe"></iframe>';
-  document.body.appendChild(bm);
-  var oc = document.getElementById('ocBtn');
-  if(oc) oc.addEventListener('click',function(){bm.classList.add('open');var u=document.getElementById('bmUrl');if(u)u.focus();});
-  var bmCl = document.getElementById('bmCl');
-  if(bmCl) bmCl.addEventListener('click',function(){bm.classList.remove('open');});
-  var bmGo = document.getElementById('bmGo');
-  if(bmGo) bmGo.addEventListener('click',function(){
-    var u = document.getElementById('bmUrl');
-    if(!u) return;
-    var val = u.value.trim();
-    if(!val.startsWith('http')) val='https://'+val;
-    var ifr = document.getElementById('bmIframe');
-    if(ifr) ifr.src=val;
-  });
-})();
-
-// ===== 每日花费 · 资金安排矩阵 =====
-(function(){
-  var c = document.getElementById('spMatrix');
-  if(!c) return;
-
-  // Data from Excel: daily spending by month
-  // Columns: 2025.07, 2025.08, 2025.09, 2025.10, 2025.11, 2025.12, 2026.01, 2026.02, 2026.03, 2026.04, 2026.05, 2026.06, 2026.07
-  var colNames = ['日付','25.07','25.08','25.09','25.10','25.11','25.12','26.01','26.02','26.03','26.04','26.05','26.06','26.07'];
-  var shortCols = ['日','25.7','25.8','25.9','25.10','25.11','25.12','26.1','26.2','26.3','26.4','26.5','26.6','26.7'];
-
-  // Data matrix [day][month_index], 0 = header
-  var dailyData = {
-    //    25.07 25.08 25.09 25.10 25.11 25.12 26.01 26.02 26.03 26.04 26.05 26.06 26.07
-    1:  ['','390.94','282.64','0','322.46','144.72','191.79','101','','','112.39','246.95','32'],
-    2:  ['','0','23','0','29.9','166.24','0','','','','40.5','70','22.48'],
-    3:  ['','0','47.2','0','33','57.77','0','','','','10','54.16','116.56'],
-    4:  ['','0','38.49','0','78.47','85.5','34.94','','','','18.2','106.5','50.8'],
-    5:  ['','566.85','49.6','0','46.86','42.07','62.6','','','','32.58','125.61','95.69'],
-    6:  ['','240.12','23.72','0','38.45','115','84.29','','','','30.32','26.6','26.9'],
-    7:  ['','51.53','0','0','76.41','31.7','24.66','','','','34.63','91.41','222.4'],
-    8:  ['','89.21','34.56','55.27','101.2','109.18','239.01','','','','49.84','131.79','41.38'],
-    9:  ['','38.1','50.76','106.3','64.78','13.39','164.59','','','','59.56','60.29','254.9'],
-    10: ['','1.5','58.25','29.3','63.1','29.09','74.52','','','75.31','694.78','13','928.85'],
-    11: ['','29','55','124.79','101.6','56.3','33.7','','','61.7','53','162.24',''],
-    12: ['','40.8','111.88','70.67','73.7','57.07','53.01','','','36.05','426.25','28.48',''],
-    13: ['','22','136.37','466.29','52.1','82','27.6','','','42.26','318','289.84',''],
-    14: ['','67','50.62','123.91','75.56','213.7','82','','','77.8','80.61','256.03',''],
-    15: ['','121.52','63.4','98.6','74.2','52.64','52.7','','','25.78','25.38','31.4',''],
-    16: ['','43.18','72.98','237.14','79.5','134.18','50.24','','','0','44.44','4',''],
-    17: ['','28','58.99','48.49','61.7','200','35','','','91.39','81.1','102.99',''],
-    18: ['','32.29','77.9','76.12','27','115.35','61.97','','','58.63','141.69','43.4',''],
-    19: ['','34.59','60.2','144.23','204.1','97.56','25.5','','','78','58.6','54.3',''],
-    20: ['','93.91','62.5','47.75','26.74','22.31','47.3','','','70.81','47.83','0',''],
-    21: ['','28.26','65.8','43.71','97.74','40.9','51.23','','','28.09','47','120.7',''],
-    22: ['','51.84','114.27','47.75','154.5','40.6','63.8','','','49.92','47','77.07',''],
-    23: ['','50.05','148.93','109.76','76.46','79.09','122.6','','','37.89','57.5','17.5',''],
-    24: ['37.5','37.89','0','62.42','52.98','61.8','76.84','','','16.8','47','106.81',''],
-    25: ['68.7','11.3','54','69.8','40','165.18','41.4','','','46.91','277.86','26.82',''],
-    26: ['66.65','20.6','118.98','104.68','49.08','60.15','118.92','','','134.77','68','19',''],
-    27: ['22.66','23.8','147.5','54.58','60.37','43.56','30.9','','','94.8','335.9','70.4',''],
-    28: ['32.09','68.72','47.2','66','76.87','76.08','58.45','','','75.93','重新计算','159.88',''],
-    29: ['','','','','','','','','','','','',''],
-    30: ['','','','','','','','','','','','',''],
-    31: ['','','','','','','','','','','','',''],
-  };
-
-  // Build table
-  var table = document.createElement('table');
-  var thead = document.createElement('thead');
-  var htr = document.createElement('tr');
-  shortCols.forEach(function(h){
-    var th = document.createElement('th');
-    th.textContent = h;
-    if(h === '日') th.style.cssText = 'background:var(--accent);color:#fff;left:0;z-index:3;min-width:28px';
-    htr.appendChild(th);
-  });
-  thead.appendChild(htr);
-  table.appendChild(thead);
-
-  var tbody = document.createElement('tbody');
-  // Load saved data
-  function loadAll(){ try{ return JSON.parse(localStorage.getItem('y_spend_matrix')||'{}'); }catch(e){return {};} }
-  var saved = loadAll();
-
-  for(var d = 1; d <= 31; d++){
-    (function(day){
-      var tr = document.createElement('tr');
-      var dayTh = document.createElement('th');
-      dayTh.textContent = day;
-      tr.appendChild(dayTh);
-
-      var rowSaved = saved[day] || {};
-
-      for(var m = 0; m < 13; m++){
-        (function(monthIdx){
-          var td = document.createElement('td');
-          var excelVal = dailyData[day] ? (dailyData[day][monthIdx] || '') : '';
-          var savedVal = rowSaved[monthIdx];
-          var displayVal = (savedVal !== undefined && savedVal !== null && savedVal !== '') ? savedVal : excelVal;
-          td.textContent = displayVal;
-          td.contentEditable = 'true';
-          td.setAttribute('data-day', day);
-          td.setAttribute('data-m', monthIdx);
-          if(displayVal !== '') td.style.color = 'var(--txt)';
-          tr.appendChild(td);
-        })(m);
+// Event delegation
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[x]');
+  if(el){e.preventDefault();var id=el.getAttribute('x');
+    document.querySelectorAll('.p').forEach(function(p){p.classList.remove('active');});
+    var t=document.getElementById('pg'+id.charAt(0).toUpperCase()+id.slice(1));
+    if(t)t.classList.add('active');window.scrollTo({top:0});
+    return;
+  }
+  el=e.target.closest('[h]');
+  if(el){e.preventDefault();
+    document.querySelectorAll('.p').forEach(function(p){p.classList.remove('active');});
+    var t0=document.getElementById('pg0');
+    if(t0)t0.classList.add('active');window.scrollTo({top:0});
+    return;
+  }
+  el=e.target.closest('.si[t]');
+  if(el){
+    var cl=el.closest('.cl');if(!cl)return;
+    cl.querySelectorAll('.si').forEach(function(s){s.classList.remove('act');});
+    el.classList.add('act');
+    var id=el.getAttribute('t');
+    cl.querySelectorAll('.csect').forEach(function(s){s.classList.remove('act');});
+    var tar=document.getElementById(id);
+    if(tar)tar.classList.add('act');
+    return;
+  }
+  el=e.target.closest('[ai]');
+  if(el){
+    var pg=el.getAttribute('ai');
+    var ai=document.getElementById('_ai');
+    if(!ai){
+      ai=document.createElement('div');ai.id='_ai';ai.className='cfm';
+      ai.innerHTML='<div class="cb"><p style="font-size:0.85rem;color:var(--a);margin-bottom:10px">✏️ 修改内容</p><textarea id="_aiI" style="width:100%;height:70px;padding:8px;border:1px solid var(--b);background:var(--bg);color:var(--t);font-family:\'Noto Serif SC\',serif;font-size:0.75rem;resize:vertical;outline:none" placeholder="输入修改需求..."></textarea><div class="cbb" style="margin-top:8px"><button class="cc" id="_aic">取消</button><button class="co" id="_ais">提交</button></div></div>';
+      document.body.appendChild(ai);
+      document.getElementById('_aic').onclick=function(){ai.classList.remove('show');};
+    }
+    ai.classList.add('show');
+    document.getElementById('_aiI').focus();
+    document.getElementById('_ais').onclick=function(){
+      var txt=document.getElementById('_aiI').value.trim();
+      if(txt){
+        var r=JSON.parse(localStorage.getItem('y_edits')||'[]');
+        r.push({p:pg,t:txt,time:new Date().toLocaleString()});
+        localStorage.setItem('y_edits',JSON.stringify(r));
+        document.getElementById('_aiI').value='';
+        ai.classList.remove('show');
+        t('✅ 需求已保存！小助手下次对话自动处理');
       }
-      tbody.appendChild(tr);
-    })(d);
+    };
+    return;
   }
-
-  // 合计行
-  var totalTr = document.createElement('tr');
-  totalTr.className = 'tr';
-  var totalTh = document.createElement('th');
-  totalTh.textContent = '合计';
-  totalTr.appendChild(totalTh);
-  for(var m = 0; m < 13; m++){
-    (function(monthIdx){
-      var td = document.createElement('td');
-      td.id = 'mt-' + monthIdx;
-      totalTr.appendChild(td);
-    })(m);
-  }
-  tbody.appendChild(totalTr);
-  table.appendChild(tbody);
-  c.appendChild(table);
-
-  // Calculate totals
-  function calcTotals(){
-    for(var m = 0; m < 13; m++){
-      var sum = 0;
-      tbody.querySelectorAll('tr:not(.tr)').forEach(function(tr){
-        var tds = tr.querySelectorAll('td');
-        if(tds.length > m){
-          var v = parseFloat(tds[m].textContent);
-          if(!isNaN(v)) sum += v;
-        }
-      });
-      var mt = document.getElementById('mt-' + m);
-      if(mt) mt.textContent = '¥' + sum.toFixed(2);
-    }
-  }
-  calcTotals();
-
-  // ===== Add budget summary rows below total =====
-  var budgetLabels = ['每日预算','工资','房租','杂费','支付宝','京东','每日','剩余','余','存'];
-  var budgetRowVals = [150, 3800, 1200, 500, 0, 0, 0, 0, 0, 0];
-  var budgetRows = [];
-
-  for(var b = 0; b < budgetLabels.length; b++){
-    (function(bIdx){
-      var tr = document.createElement('tr');
-      tr.className = 'budget-row';
-      var labelTd = document.createElement('th');
-      labelTd.className = 'budget-label';
-      labelTd.textContent = budgetLabels[bIdx];
-      tr.appendChild(labelTd);
-
-      for(var m = 0; m < 13; m++){
-        (function(mIdx){
-          var td = document.createElement('td');
-          td.className = 'budget-val';
-          td.contentEditable = 'true';
-          // Default values for each category
-          var defaults = {0:'150',1:'3800',2:'1200',3:'500',4:'',5:'',6:'',7:'',8:'',9:''};
-          td.textContent = defaults[bIdx] || '';
-          if(bIdx >= 6) td.style.color = 'var(--txt3)';
-          if(bIdx === 7 || bIdx === 8 || bIdx === 9) td.style.fontWeight = '700';
-          tr.appendChild(td);
-        })(m);
-      }
-      tbody.appendChild(tr);
-      budgetRows.push(tr);
-    })(b);
-  }
-
-  // Update budget rows when data changes
-  function calcBudget(){
-    var monthTotals = [];
-    for(var m = 0; m < 13; m++){
-      var sum = 0;
-      tbody.querySelectorAll('tr:not(.tr):not(.budget-row)').forEach(function(tr){
-        var tds = tr.querySelectorAll('td');
-        if(tds.length > m){
-          var v = parseFloat(tds[m].textContent);
-          if(!isNaN(v)) sum += v;
-        }
-      });
-      monthTotals.push(sum);
-    }
-
-    budgetRows.forEach(function(tr, idx){
-      var tds = tr.querySelectorAll('td');
-      var label = budgetLabels[idx];
-      for(var m = 0; m < 13; m++){
-        if(tds.length <= m+1) continue;
-        var td = tds[m+1]; // skip first (label)
-        var spendTotal = monthTotals[m] || 0;
-        var budget = parseFloat(budgetRows[0].querySelectorAll('td')[m+1].textContent) * 30 || 0;
-        var salary = parseFloat(budgetRows[1].querySelectorAll('td')[m+1].textContent) || 0;
-        var rent = parseFloat(budgetRows[2].querySelectorAll('td')[m+1].textContent) || 0;
-        var misc = parseFloat(budgetRows[3].querySelectorAll('td')[m+1].textContent) || 0;
-
-        if(label === '每日'){
-          td.textContent = (spendTotal > 0 ? '¥' + (spendTotal/30).toFixed(2) : '¥0');
-        } else if(label === '剩余'){
-          var income = salary + rent;
-          var remaining = income - spendTotal;
-          td.textContent = '¥' + (remaining > 0 ? remaining.toFixed(2) : '0.00');
-          td.className = 'budget-val' + (remaining >= 0 ? ' pos' : ' neg');
-        } else if(label === '余'){
-          var income2 = salary + rent;
-          var rem2 = income2 - spendTotal;
-          td.textContent = rem2 > 0 ? '¥' + rem2.toFixed(2) : '¥0';
-          td.className = 'budget-val' + (rem2 >= 0 ? ' pos' : ' neg');
-        } else if(label === '存'){
-          var income3 = salary + rent;
-          var rem3 = income3 - spendTotal;
-          td.textContent = rem3 > 0 ? '¥' + (rem3 * 0.3).toFixed(0) : '¥0';
-        }
-      }
-    });
-  }
-
-  // Recalc budget whenever input changes
-  table.addEventListener('input', function(){
-    calcBudget();
-  });
-  calcBudget();
-
-  // Save on input
-  var saveTimer = null;
-  table.addEventListener('input', function(e){
-    var td = e.target;
-    if(td.tagName !== 'TD' || !td.hasAttribute('data-day')) return;
-    var day = td.getAttribute('data-day');
-    var m = td.getAttribute('data-m');
-    if(!day || m === null) return;
-    var all = loadAll();
-    if(!all[day]) all[day] = {};
-    all[day][m] = td.textContent;
-    try{ localStorage.setItem('y_spend_matrix', JSON.stringify(all)); }catch(e){}
-    // Debounce total calc
-    if(saveTimer) clearTimeout(saveTimer);
-    saveTimer = setTimeout(calcTotals, 300);
-  });
-
-  // Highlight current day
-  var today = new Date().getDate();
-  tbody.querySelectorAll('tr').forEach(function(tr){
-    var th = tr.querySelector('th');
-    if(th && parseInt(th.textContent) === today){
-      tr.style.background = 'rgba(139,115,85,0.06)';
-    }
-  });
-
-})();
-
-// ===== Book Functions =====
-function showBookNotes(name){
-  var s=document.querySelector('.sb-item[data-t="r-note"]');
-  if(s) s.click();
-}
-try {
-(function(){
-  var filter=document.getElementById('bkFilter');
-  if(!filter) return;
-  filter.addEventListener('change',function(){
-    var v=this.value;
-    document.querySelectorAll('#bkGrid .bk-c').forEach(function(c){
-      var st=c.getAttribute('data-status');
-      if(v==='all'||st===v) c.style.display='flex';
-      else c.style.display='none';
-    });
-  });
-  var dt=document.getElementById('noteDate');
-  if(dt) dt.addEventListener('change',function(){
-    var v=this.value;
-    if(!v) return;
-    document.querySelectorAll('#bookNotes .tl-i').forEach(function(i){
-      var t=i.querySelector('.tt');
-      if(t&&t.textContent.includes(v)) i.style.display='block';
-      else i.style.display='none';
-    });
-  });
-})();
-} catch(e){ window.__errors.push({m:'Book Functions: '+e.message}); }
-
-// ===== Perf Chart =====
-(function(){
-  var perfEl = document.getElementById('perfChart');
-  if(perfEl && typeof Chart !== 'undefined'){
-    try{
-      var pCtx = perfEl.getContext('2d');
-      new Chart(pCtx, {
-        type:'line',
-        data:{
-          labels:['1月','2月','3月','4月','5月','6月'],
-          datasets:[{label:'销售额',data:[320000,350000,330000,370000,380000,420000],
-            borderColor:'rgba(139,115,85,0.6)',backgroundColor:'rgba(139,115,85,0.05)',
-            fill:true,tension:0.3,pointBackgroundColor:'rgba(139,115,85,0.8)'
-          }]
-        },
-        options:{
-          responsive:true,maintainAspectRatio:false,
-          plugins:{legend:{display:false}},
-          scales:{y:{beginAtZero:true,grid:{color:'rgba(139,115,85,0.04)'},ticks:{color:'rgba(139,115,85,0.2)',font:{size:9}}},x:{grid:{display:false},ticks:{color:'rgba(139,115,85,0.2)',font:{size:9}}}}
-        }
-      });
-    }catch(e){}
-  }
-})();
-
-
-// ===== Monthly Plan Generator =====
-function genMonthPlan(){
-  var now=new Date();
-  var days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
-  var tbody=document.getElementById('monthPlanBody');
-  if(!tbody) return;
-  tbody.innerHTML='';
-  for(var d=1;d<=days;d++){
-    var tr=document.createElement('tr');
-    var td1=document.createElement('td');td1.contentEditable='true';td1.textContent=now.getMonth()+1+'/'+d;
-    var td2=document.createElement('td');td2.contentEditable='true';td2.textContent='';
-    var td3=document.createElement('td');td3.contentEditable='true';td3.textContent='';
-    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);
-    tbody.appendChild(tr);
-  }
-  calcPlanStats();
-}
-function calcPlanStats(){
-  var rows=document.querySelectorAll('#monthPlanBody tr');
-  var total=rows.length,totalDone=0;
-  rows.forEach(function(r){
-    var c=r.cells;
-    if(c.length>=3&&(c[2].textContent==='✅'||c[2].textContent==='✓'||c[2].textContent==='是')) totalDone++;
-  });
-  var rate=total>0?Math.round(totalDone/total*100):0;
-  var el=document.getElementById('mpRate');if(el)el.textContent=rate+'%';
-  var el2=document.getElementById('mpDone');if(el2)el2.textContent=totalDone;
-  var el3=document.getElementById('mpUndone');if(el3)el3.textContent=total-totalDone;
-  var bar=document.getElementById('mpBar');
-  if(bar){bar.style.width=rate+'%';bar.style.background=rate>=80?'#4a8c5c':rate>=50?'#d4a017':'#C0392B';}
-}
-// Listen for edits
-try {
-document.addEventListener('input',function(e){
-  var target=e.target;
-  if(target.closest('#monthPlanTbl')){calcPlanStats();}
-});
-} catch(e){ window.__errors.push({m:'Monthly Plan listener: '+e.message}); }
-
-
-// ===== Mood Counter =====
-(function(){
-  function countMoods(){
-    var table=document.querySelector('#l-mood table');
-    if(!table) return;
-    var moods={开心:0,平静:0,生气:0,焦虑:0};
-    table.querySelectorAll('tbody td').forEach(function(td){
-      var txt=td.textContent.trim();
-      if(moods[txt]!==undefined) moods[txt]++;
-    });
-    var h=document.getElementById('moodHappy');if(h)h.textContent=moods['开心'];
-    var c=document.getElementById('moodCalm');if(c)c.textContent=moods['平静'];
-    var a=document.getElementById('moodAngry');if(a)a.textContent=moods['生气'];
-    var ax=document.getElementById('moodAnxious');if(ax)ax.textContent=moods['焦虑'];
-  }
-  countMoods();
-  document.addEventListener('input',function(e){
-    if(e.target.closest('#l-mood table')) countMoods();
-  });
-})();
-
-try {
-// ===== WeChat Reading =====
-var wr = document.getElementById('wrBtn');
-if(wr) wr.addEventListener('click',function(){try{window.open('/Applications/微信读书.app');}catch(e){}});
-
-} catch(e){ window.__errors.push({m:'WeChat Reading: '+e.message}); }
-// ===== AI Edit + File Add =====
-(function(){
-  var modal = document.createElement('div'); modal.className='edit-modal'; modal.id='aiM';
-  modal.innerHTML='<div class="em"><h3>✏️ 修改内容</h3><textarea id="aiIn" placeholder="告诉我你想怎么修改...\n例如：删除第二行 / 添加一条数据 / 修改标题为..."></textarea><div class="em-b"><button class="emc" id="aiCa">取消</button><button class="ems" id="aiSb">✏️ 提交修改</button></div><div class="em-hint">提交后小助手会在下次对话时自动检测并处理</div></div>';
-  document.body.appendChild(modal);
-  var curP='';
-    var pendingDot = document.createElement('span');
-  pendingDot.style.cssText = 'display:none;width:6px;height:6px;border-radius:50%;background:#C0392B;margin-left:4px';
-  pendingDot.id = 'pendingDot';
-  document.querySelector('.tb-group') && document.querySelector('.tb-group').appendChild(pendingDot);
-
-  function checkPending(){
-    var r = [];
-    try{ r = JSON.parse(localStorage.getItem('y_edits')||'[]'); }catch(e){ r=[]; }
-    if(r.length > 0){pendingDot.style.display='inline-block';}else{pendingDot.style.display='none';}
-  }
-  checkPending();
-  setInterval(checkPending, 5000);
-
-  document.querySelectorAll('[data-ai]').forEach(function(b){
-    b.addEventListener('click',function(){curP=this.getAttribute('data-ai');modal.classList.add('open');var aiIn=document.getElementById('aiIn');if(aiIn)aiIn.focus();});
-  });
-  var aiCa = document.getElementById('aiCa');
-  if(aiCa) aiCa.addEventListener('click',function(){modal.classList.remove('open');});
-  var aiSb = document.getElementById('aiSb');
-  if(aiSb) aiSb.addEventListener('click',function(){
-    var aiIn = document.getElementById('aiIn');
-    if(!aiIn) return;
-    var t = aiIn.value.trim();
-    if(t){
-      var r = [];
-      try{ r = JSON.parse(localStorage.getItem('y_edits')||'[]'); }catch(e){ r=[]; }
-      r.push({p:curP,t:t,time:new Date().toLocaleString()});
-      try{ localStorage.setItem('y_edits',JSON.stringify(r)); }catch(e){}
-      modal.classList.remove('open');
-      aiIn.value='';
-      toast('修改需求已保存！小助手会自动检测并处理。','success');
-    }
-  });
-
-  // ===== Enhanced File Upload & Auto-Parse =====
-  (function(){
-    function showPreview(data, fileName, page) {
-      var modal = document.createElement('div');
-      modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(242,237,230,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center';
-      modal.innerHTML = '<div style="background:var(--card);border:1px solid var(--accent);padding:20px;max-width:600px;width:90%;max-height:80vh;overflow:auto">' +
-        '<h3 style="font-size:0.9rem;color:var(--accent);margin-bottom:10px">📄 ' + fileName + '</h3>' +
-        '<p style="font-size:0.7rem;color:var(--txt3);margin-bottom:10px">找到 ' + data.length + ' 行数据，点击插入到当前页面表格</p>' +
-        '<div style="max-height:300px;overflow:auto;border:1px solid var(--border);margin-bottom:12px">' +
-        '<table class="preview-table">' +
-        data.slice(0,20).map(function(row){
-          return '<tr>' + row.map(function(cell){
-            return '<td>' + (cell || '') + '</td>';
-          }).join('') + '</tr>';
-        }).join('') + '</table></div>' +
-        '<div style="display:flex;gap:8px;justify-content:center">' +
-        '<button id="previewCancel" style="padding:6px 16px;border:1px solid var(--border);background:var(--card);color:var(--txt2);cursor:pointer;font-size:0.7rem">取消</button>' +
-        '<button id="previewInsert" style="padding:6px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;font-size:0.7rem">插入到当前表格</button>' +
-        '</div></div>';
-      document.body.appendChild(modal);
-
-      document.getElementById('previewCancel').onclick = function(){ modal.remove(); };
-      document.getElementById('previewInsert').onclick = function(){
-        var visibleTables = document.querySelectorAll('.tb-wrap table, .c-card table, .sp-wrap table');
-        var targetTable = null;
-        visibleTables.forEach(function(t){
-          if(t.offsetParent !== null && t.closest('.cp-section.active, .cp-section')) {
-            var section = t.closest('.cp-section');
-            if(section && section.classList.contains('active')) {
-              targetTable = t;
-            }
-          }
-        });
-        
-        if(targetTable) {
-          var tbody = targetTable.querySelector('tbody');
-          if(tbody) {
-            data.forEach(function(row, ri){
-              var tr = document.createElement('tr');
-              row.forEach(function(cell, ci){
-                var td = document.createElement('td');
-                td.textContent = cell || '';
-                td.contentEditable = 'true';
-                tr.appendChild(td);
-              });
-              var delTd = document.createElement('td');
-              delTd.className = 'dr';
-              delTd.textContent = '✕';
-              delTd.onclick = function(){ tr.remove(); };
-              tr.appendChild(delTd);
-              tbody.appendChild(tr);
-            });
-          }
-          try{ localStorage.setItem('y_state', JSON.stringify({})); }catch(e){}
-        }
-        modal.remove();
-        toast('已插入 ' + data.length + ' 行数据到当前表格！','success');
+  el=e.target.closest('[f]');
+  if(el){
+    var pg2=el.getAttribute('f');
+    var inp=document.createElement('input');inp.type='file';inp.accept='.txt,.csv,.json';
+    inp.onchange=function(ev){
+      var f=ev.target.files[0];if(!f)return;
+      var r=new FileReader();
+      r.onload=function(ev2){
+        var fl=JSON.parse(localStorage.getItem('y_files')||'[]');
+        fl.push({name:f.name,size:f.size,type:f.type,content:ev2.target.result.substring(0,3000),page:pg2,time:new Date().toLocaleString()});
+        localStorage.setItem('y_files',JSON.stringify(fl));
+        t('✅ 文件已保存！');
       };
-    }
-
-    document.querySelectorAll('[data-file]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var page = this.getAttribute('data-file');
-        var inp = document.createElement('input');
-        inp.type = 'file';
-        inp.accept = '.txt,.csv,.xlsx,.xls,.json';
-        
-        inp.addEventListener('change', function(e){
-          var f = e.target.files[0];
-          if(!f) return;
-          var reader = new FileReader();
-          var ext = f.name.split('.').pop().toLowerCase();
-          
-          if(ext === 'xlsx' || ext === 'xls') {
-            reader.onload = function(ev){
-              try {
-                var wb = XLSX.read(ev.target.result, {type: 'array'});
-                var ws = wb.Sheets[wb.SheetNames[0]];
-                var data = XLSX.utils.sheet_to_json(ws, {header:1});
-                data = data.filter(function(r){ return r.some(function(c){ return c !== undefined && c !== ''; }); });
-                
-                var fl = JSON.parse(localStorage.getItem('y_files')||'[]');
-                fl.push({name:f.name, size:f.size, type:f.type, data:JSON.stringify(data), page:page, time:new Date().toLocaleString()});
-                localStorage.setItem('y_files', JSON.stringify(fl));
-                
-                if(data.length > 0) {
-                  showPreview(data, f.name, page);
-                } else {
-                  toast('文件已保存！没有找到可解析的数据行。','warning');
-                }
-              } catch(err) {
-                toast('文件解析失败：' + err.message,'error');
-              }
-            };
-            reader.readAsArrayBuffer(f);
-          } else if(ext === 'csv' || ext === 'txt') {
-            reader.onload = function(ev){
-              var text = ev.target.result;
-              var lines = text.split('\n').filter(function(l){ return l.trim(); });
-              var data = lines.map(function(line){ return line.split(',').map(function(c){ return c.trim(); }); });
-              
-              var fl = JSON.parse(localStorage.getItem('y_files')||'[]');
-              fl.push({name:f.name, size:f.size, type:f.type, data:JSON.stringify(data), page:page, time:new Date().toLocaleString()});
-              localStorage.setItem('y_files', JSON.stringify(fl));
-              
-              if(data.length > 0) {
-                showPreview(data, f.name, page);
-              }
-            };
-            reader.readAsText(f);
-          } else {
-            reader.onload = function(ev){
-              var fl = JSON.parse(localStorage.getItem('y_files')||'[]');
-              fl.push({name:f.name, size:f.size, type:f.type, content:ev.target.result.substring(0,5000), page:page, time:new Date().toLocaleString()});
-              localStorage.setItem('y_files', JSON.stringify(fl));
-              toast('文件已保存！','success');
-            };
-            reader.readAsText(f);
-          }
-        });
-        inp.click();
-      });
-    });
-  })();
-
-try {
-// ===== FastMoss =====
-var fm = document.getElementById('fmBtn');
-if(fm) fm.addEventListener('click',function(){
-  var bm = document.getElementById('bm');
-  if(bm){
-    bm.classList.add('open');
-    var bmUrl = document.getElementById('bmUrl');
-    if(bmUrl) bmUrl.value='https://www.fastmoss.com';
-    var bmIframe = document.getElementById('bmIframe');
-    if(bmIframe) bmIframe.src='https://www.fastmoss.com';
+      r.readAsText(f);
+    };
+    inp.click();
+    return;
+  }
+  el=e.target.closest('.dr');
+  if(el){
+    var tr=el.closest('tr');
+    if(tr) cf('确定删除此行？',function(){tr.remove();});
+    return;
   }
 });
 
-} catch(e){ window.__errors.push({m:'FastMoss: '+e.message}); }
-try {
-// ===== Chart.js =====
-var ctx = document.getElementById('sc');
-if(ctx && typeof Chart !== 'undefined'){
-  ctx = ctx.getContext('2d');
-  function gd(y){return y==='2025'?[28,31,34,32,36,38,35,37,39,41,43,46]:[32,35,33,37,38,42,44,0,0,0,0,0]}
-  var sel = document.getElementById('ys');
-  var ch = new Chart(ctx,{
-    type:'bar',
-    data:{
-      labels:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
-      datasets:[{label:'销售额(万元)',data:gd('2026'),
-        backgroundColor:function(c){var a=c.chart.chartArea;if(!a)return 'rgba(139,115,85,0.3)';var g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,'rgba(139,115,85,0.35)');g.addColorStop(1,'rgba(139,115,85,0.05)');return g},
-        borderColor:'rgba(139,115,85,0.2)',borderWidth:1.5,borderRadius:0,barPercentage:0.5
-      }]
-    },
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},
-        tooltip:{backgroundColor:'rgba(253,251,247,0.95)',titleColor:'#2C2C2C',bodyColor:'#666',borderColor:'rgba(139,115,85,0.1)',borderWidth:1,cornerRadius:0,padding:8,
-          callbacks:{label:function(c){return '¥'+c.parsed.y+' 万'}}}
-      },
-      scales:{
-        y:{beginAtZero:true,grid:{color:'rgba(139,115,85,0.04)'},
-          ticks:{callback:function(v){return '¥'+v},color:'rgba(139,115,85,0.2)',font:{size:9}}},
-        x:{grid:{display:false},ticks:{color:'rgba(139,115,85,0.2)',font:{size:9}}}
+// Make table cells editable
+try{
+  document.querySelectorAll('td[ce]').forEach(function(td){td.contentEditable='true';});
+}catch(e){}
+
+// Chart
+try{
+  var ctx=document.getElementById('sc');
+  if(ctx&&typeof Chart!=='undefined'){
+    ctx=ctx.getContext('2d');
+    var sel=document.getElementById('ys');
+    function gd(y){return y.value==='2025'?[28,31,34,32,36,38,35,37,39,41,43,46]:[32,35,33,37,38,42,44,0,0,0,0,0];}
+    var ch=new Chart(ctx,{
+      type:'bar',
+      data:{labels:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+        datasets:[{label:'销售额(万元)',data:gd({value:'2026'}),
+          backgroundColor:'rgba(139,115,85,0.25)',borderColor:'rgba(139,115,85,0.15)',borderWidth:1.5,barPercentage:0.5}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},
+          tooltip:{backgroundColor:'var(--c)',titleColor:'var(--t)',bodyColor:'var(--t2)',borderColor:'var(--b)',borderWidth:1,padding:8,callbacks:{label:function(c){return '¥'+c.parsed.y+'万'}}}},
+        scales:{y:{beginAtZero:true,grid:{color:'rgba(139,115,85,0.03)'},ticks:{callback:function(v){return '¥'+v}}},x:{grid:{display:false}}}
       }
-    }
-  });
-  if(sel) sel.addEventListener('change',function(){ch.data.datasets[0].data=gd(this.value);ch.update();});
-}
-
-} catch(e){ window.__errors.push({m:'Chart.js: '+e.message}); }
-// ===== Init Edit (contenteditable + add/delete) =====
-(function(){
-  // Make all table data cells editable
-  document.querySelectorAll('.tb-wrap td,.c-card td,.sp-g td[contenteditable]').forEach(function(td){
-    if(!td.getAttribute('contenteditable')) td.contentEditable='true';
-  });
-  // Add delete button to data rows (not header/not total)
-  document.querySelectorAll('.tb-wrap tbody tr,.crm-table tbody tr').forEach(function(tr){
-    if(tr.querySelector('.dr')||tr.classList.contains('tr')) return;
-    var del = document.createElement('td'); del.className='dr'; del.textContent='✕';
-    del.addEventListener('click',function(e){e.stopPropagation();var p=tr.parentNode;if(p&&p.querySelectorAll('tr').length>1){showConfirm('确定要删除这条数据吗？此操作不可撤销。',function(){tr.remove();saveState();})}});
-    tr.appendChild(del);
-  });
-  // Auto-save
-  function saveState(){
-  try{
-    var state = {};
-    document.querySelectorAll('table').forEach(function(tbl,i){
-      var rows=[];
-      tbl.querySelectorAll('tbody tr').forEach(function(tr){
-        var cells=[];
-        tr.querySelectorAll('td').forEach(function(td){cells.push(td.textContent);});
-        rows.push(cells);
-      });
-      state['t'+i]=rows;
     });
-    localStorage.setItem('y_state',JSON.stringify(state));
-  }catch(e){}
-}
-function toast(msg, type){
-  type = type || 'success';
-  var t = document.getElementById('_toast');
-  if(!t){
-    t = document.createElement('div');
-    t.id = '_toast';
-    t.className = 'toast';
-    document.body.appendChild(t);
+    if(sel) sel.addEventListener('change',function(){ch.data.datasets[0].data=gd(this);ch.update();});
   }
-  t.textContent = msg;
-  t.className = 'toast ' + type;
-  requestAnimationFrame(function(){ t.classList.add('show'); });
-  clearTimeout(t._timer);
-  t._timer = setTimeout(function(){ t.classList.remove('show'); }, 3000);
-}
-function showConfirm(msg, onOk){
-  var m = document.getElementById('_confirm');
-  if(!m){
-    m = document.createElement('div');
-    m.id = '_confirm';
-    m.className = 'confirm-modal';
-    m.innerHTML = '<div class="cm-box"><p id="_confirmMsg"></p><div class="cm-btns"><button class="cm-cancel" id="_confirmNo">\u53d6\u6d88</button><button class="cm-ok" id="_confirmYes">\u786e\u5b9a</button></div></div>';
-    document.body.appendChild(m);
-    document.getElementById('_confirmNo').onclick = function(){ m.classList.remove('show'); };
-  }
-  document.getElementById('_confirmMsg').textContent = msg;
-  m.classList.add('show');
-  document.getElementById('_confirmYes').onclick = function(){
-    m.classList.remove('show');
-    if(onOk) onOk();
-  };
-}
-function checkEmptyTables(){
-  document.querySelectorAll('.tb-wrap tbody').forEach(function(tbody){
-    if(tbody.querySelectorAll('tr').length === 0){
-      if(!tbody.parentElement.querySelector('.empty-state')){
-        var es = document.createElement('tr');
-        es.className = 'empty-state';
-        es.innerHTML = '<td colspan="10"><div class="icon">\ud83d\udced</div><p>\u6682\u65e0\u6570\u636e\uff0c\u70b9\u51fb\u300c\ud83d\udcc1 \u6dfb\u52a0\u6587\u4ef6\u300d\u4e0a\u4f20\u6216\u76f4\u63a5\u70b9\u51fb\u8f93\u5165</p></td>';
-        tbody.appendChild(es);
-      }
-    }
-  });
-}
-setInterval(function(){
-    var state = {};
-    document.querySelectorAll('table').forEach(function(tbl,i){
-      var rows=[];
-      tbl.querySelectorAll('tbody tr').forEach(function(tr){
-        var cells=[];
-        tr.querySelectorAll('td').forEach(function(td){cells.push(td.textContent);});
-        rows.push(cells);
-      });
-      state['t'+i]=rows;
-    });
-    try{localStorage.setItem('y_state',JSON.stringify(state));}catch(e){}
-  },15000);
-  checkEmptyTables();
-})();
+}catch(e){E.push('chart:'+e.message);}
 
-
-// ===== Diagnostics =====
+console.log('✅ Dashboard loaded');
 setTimeout(function(){
-  var modules = document.querySelectorAll('[data-m]').length;
-  var homes = document.querySelectorAll('[data-home]').length;
-  var tabs = document.querySelectorAll('.sb-item[data-t]').length;
-  console.log('\u2705 Dashboard loaded: '+modules+' modules, '+homes+' home buttons, '+tabs+' sidebar tabs');
-  if(window.__errors.length > 0){
-    console.warn('\u26a0\ufe0f Errors:', JSON.stringify(window.__errors));
-  }
-}, 500);
+  var mc=document.querySelectorAll('.mc').length;
+  var bh=document.querySelectorAll('[h]').length;
+  console.log('   '+mc+' modules, '+bh+' home buttons');
+  if(E.length>0) console.warn('⚠️',E.length,'errors:',E);
+},200);
 })();
 </script>
-</body>
-</html>
+</body></html>
