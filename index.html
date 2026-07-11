@@ -485,6 +485,61 @@ try{
 }catch(e){E.push('chart:'+e.message);}
 
 console.log('✅ Dashboard loaded');
+
+// ===== SELF-HEALING SYSTEM =====
+(function(){
+var DE = document.addEventListener;
+var _h = setInterval(function(){
+  // Check if main event delegation is alive
+  var mc = document.querySelectorAll('.mc').length;
+  if(mc === 0){
+    // Buttons missing - critical failure, reload
+    location.reload();
+    return;
+  }
+  // Check if landing page has module cards (sanity check)
+  var ld = document.getElementById('pg0');
+  if(ld && !ld.classList.contains('active')){
+    // Check if ANY page is active
+    var anyActive = false;
+    document.querySelectorAll('.p').forEach(function(p){if(p.classList.contains('active')) anyActive=true;});
+    if(!anyActive && ld) {
+      // No active page - reset to landing
+      ld.classList.add('active');
+    }
+  }
+}, 3000);
+
+// MutationObserver: auto-fix if DOM changes break things
+try {
+  var obs = new MutationObserver(function(){
+    // Re-attach ce attributes to new table cells
+    document.querySelectorAll('td:not([ce]):not(.dr)').forEach(function(td){
+      if(!td.getAttribute('ce') && td.closest('.tw')) {
+        td.setAttribute('ce','');
+        td.contentEditable = 'true';
+      }
+    });
+  });
+  obs.observe(document.body, {childList:true, subtree:true});
+} catch(e){}
+
+// Force-navigate helper: if data-m attributes exist but delegation fails
+document.querySelectorAll('.mc').forEach(function(el,i){
+  // Direct backup click handler
+  el.onclick = function(e){
+    var id = this.getAttribute('x');
+    if(id && !e._handled){
+      e._handled = true;
+      document.querySelectorAll('.p').forEach(function(p){p.classList.remove('active');});
+      var t = document.getElementById('pg'+id.charAt(0).toUpperCase()+id.slice(1));
+      if(t) t.classList.add('active');
+    }
+  };
+});
+console.log('🛡️ Self-healing active');
+})();
+
 setTimeout(function(){
   var mc=document.querySelectorAll('.mc').length;
   var bh=document.querySelectorAll('[h]').length;
