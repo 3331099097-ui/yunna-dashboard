@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>自然元素数据库</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.7/chart.umd.min.js';document.head.appendChild(s)"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600;700&display=swap');
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -628,6 +628,17 @@ a{text-decoration:none;color:inherit}
 'use strict';
 
 
+// Global JS error handler - catches errors silently
+window.onerror = function(msg, url, line, col, err) {
+  try {
+    var errors = JSON.parse(localStorage.getItem('y_js_errors')||'[]');
+    errors.push({msg:msg,url:url,line:line,col:col,time:new Date().toISOString()});
+    if(errors.length>50) errors=errors.slice(-50);
+    localStorage.setItem('y_js_errors',JSON.stringify(errors));
+  }catch(e){}
+  return true; // suppress default browser error handling
+};
+
 // ===== Product Detail Functions =====
 function showProdDetail(type,name,client,p1,p2){
   if(type==='need'){
@@ -755,12 +766,17 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
   bm.innerHTML='<div class="bm-h"><input id="bmUrl" placeholder="输入网址..." value="https://"><button id="bmGo">GO</button><button id="bmCl">✕</button></div><iframe id="bmIframe"></iframe>';
   document.body.appendChild(bm);
   var oc = document.getElementById('ocBtn');
-  oc.addEventListener('click',function(){bm.classList.add('open');document.getElementById('bmUrl').focus();});
-  document.getElementById('bmCl').addEventListener('click',function(){bm.classList.remove('open');});
-  document.getElementById('bmGo').addEventListener('click',function(){
-    var u = document.getElementById('bmUrl').value.trim();
-    if(!u.startsWith('http')) u='https://'+u;
-    document.getElementById('bmIframe').src=u;
+  if(oc) oc.addEventListener('click',function(){bm.classList.add('open');var u=document.getElementById('bmUrl');if(u)u.focus();});
+  var bmCl = document.getElementById('bmCl');
+  if(bmCl) bmCl.addEventListener('click',function(){bm.classList.remove('open');});
+  var bmGo = document.getElementById('bmGo');
+  if(bmGo) bmGo.addEventListener('click',function(){
+    var u = document.getElementById('bmUrl');
+    if(!u) return;
+    var val = u.value.trim();
+    if(!val.startsWith('http')) val='https://'+val;
+    var ifr = document.getElementById('bmIframe');
+    if(ifr) ifr.src=val;
   });
 })();
 
@@ -1003,6 +1019,31 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
 
 })();
 
+// ===== Perf Chart =====
+(function(){
+  var perfEl = document.getElementById('perfChart');
+  if(perfEl && typeof Chart !== 'undefined'){
+    try{
+      var pCtx = perfEl.getContext('2d');
+      new Chart(pCtx, {
+        type:'line',
+        data:{
+          labels:['1月','2月','3月','4月','5月','6月'],
+          datasets:[{label:'销售额',data:[320000,350000,330000,370000,380000,420000],
+            borderColor:'rgba(0,255,65,0.6)',backgroundColor:'rgba(0,255,65,0.05)',
+            fill:true,tension:0.3,pointBackgroundColor:'rgba(0,255,65,0.8)'
+          }]
+        },
+        options:{
+          responsive:true,maintainAspectRatio:false,
+          plugins:{legend:{display:false}},
+          scales:{y:{beginAtZero:true,grid:{color:'rgba(0,255,65,0.04)'},ticks:{color:'rgba(0,255,65,0.2)',font:{size:9}}},x:{grid:{display:false},ticks:{color:'rgba(0,255,65,0.2)',font:{size:9}}}}
+        }
+      });
+    }catch(e){}
+  }
+})();
+
 // ===== WeChat Reading =====
 
 
@@ -1018,24 +1059,30 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
   document.querySelector('.tb-group') && document.querySelector('.tb-group').appendChild(pendingDot);
 
   function checkPending(){
-    var r = JSON.parse(localStorage.getItem('y_edits')||'[]');
+    var r = [];
+    try{ r = JSON.parse(localStorage.getItem('y_edits')||'[]'); }catch(e){ r=[]; }
     if(r.length > 0){pendingDot.style.display='inline-block';}else{pendingDot.style.display='none';}
   }
   checkPending();
   setInterval(checkPending, 5000);
 
   document.querySelectorAll('[data-ai]').forEach(function(b){
-    b.addEventListener('click',function(){curP=this.getAttribute('data-ai');modal.classList.add('open');document.getElementById('aiIn').focus();});
+    b.addEventListener('click',function(){curP=this.getAttribute('data-ai');modal.classList.add('open');var aiIn=document.getElementById('aiIn');if(aiIn)aiIn.focus();});
   });
-  document.getElementById('aiCa').addEventListener('click',function(){modal.classList.remove('open');});
-  document.getElementById('aiSb').addEventListener('click',function(){
-    var t = document.getElementById('aiIn').value.trim();
+  var aiCa = document.getElementById('aiCa');
+  if(aiCa) aiCa.addEventListener('click',function(){modal.classList.remove('open');});
+  var aiSb = document.getElementById('aiSb');
+  if(aiSb) aiSb.addEventListener('click',function(){
+    var aiIn = document.getElementById('aiIn');
+    if(!aiIn) return;
+    var t = aiIn.value.trim();
     if(t){
-      var r = JSON.parse(localStorage.getItem('y_edits')||'[]');
+      var r = [];
+      try{ r = JSON.parse(localStorage.getItem('y_edits')||'[]'); }catch(e){ r=[]; }
       r.push({p:curP,t:t,time:new Date().toLocaleString()});
-      localStorage.setItem('y_edits',JSON.stringify(r));
+      try{ localStorage.setItem('y_edits',JSON.stringify(r)); }catch(e){}
       modal.classList.remove('open');
-      document.getElementById('aiIn').value='';
+      aiIn.value='';
       alert('✅ 已保存！下次与小助手沟通时将处理。');
     }
   });
@@ -1048,9 +1095,10 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
         var f = e.target.files[0]; if(!f) return;
         var r = new FileReader();
         r.onload=function(ev){
-          var fl = JSON.parse(localStorage.getItem('y_files')||'[]');
+          var fl = [];
+          try{ fl = JSON.parse(localStorage.getItem('y_files')||'[]'); }catch(e){ fl=[]; }
           fl.push({name:f.name,size:f.size,type:f.type,content:ev.target.result.substring(0,5000),page:b.getAttribute('data-file'),time:new Date().toLocaleString()});
-          localStorage.setItem('y_files',JSON.stringify(fl));
+          try{ localStorage.setItem('y_files',JSON.stringify(fl)); }catch(e){}
           alert('✅ 文件已添加！内容已保存。');
         };
         r.readAsText(f);
@@ -1064,12 +1112,18 @@ document.querySelectorAll('.sb-item[data-t]').forEach(function(item){
 var fm = document.getElementById('fmBtn');
 if(fm) fm.addEventListener('click',function(){
   var bm = document.getElementById('bm');
-  if(bm){bm.classList.add('open');document.getElementById('bmUrl').value='https://www.fastmoss.com';document.getElementById('bmIframe').src='https://www.fastmoss.com';}
+  if(bm){
+    bm.classList.add('open');
+    var bmUrl = document.getElementById('bmUrl');
+    if(bmUrl) bmUrl.value='https://www.fastmoss.com';
+    var bmIframe = document.getElementById('bmIframe');
+    if(bmIframe) bmIframe.src='https://www.fastmoss.com';
+  }
 });
 
 // ===== Chart.js =====
 var ctx = document.getElementById('sc');
-if(ctx){
+if(ctx && typeof Chart !== 'undefined'){
   ctx = ctx.getContext('2d');
   function gd(y){return y==='2025'?[28,31,34,32,36,38,35,37,39,41,43,46]:[32,35,33,37,38,42,44,0,0,0,0,0]}
   var sel = document.getElementById('ys');
